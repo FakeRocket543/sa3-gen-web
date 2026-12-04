@@ -711,6 +711,7 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
             "seconds": seconds, "steps": steps, "cfg": cfg,
             "negative": negative, "sigma": sigma,
             "seed_mode": seed_mode, "seeds": seeds,
+            "batch_count": batch_count,
             "inpaint": inpaint or None,
             "archive_dir": str(archive_dir),
             "files": [str(f) for f in files],
@@ -981,7 +982,7 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
                 il(d_cfg, "gen.cfg")
                 d_sigma = gr.Slider(0.01, 2.0, value=1.0, step=0.01, label=t("gen.sigma"))
                 il(d_sigma, "gen.sigma")
-                d_batch = gr.Slider(1, 6, value=1, step=1, label=t("gen.batch"))
+                d_batch = gr.Slider(1, 8, value=3, step=1, label=t("gen.batch"))
                 il(d_batch, "gen.batch")
             with gr.Row():
                 d_seed_mode, d_seed = _seed_row()
