@@ -44,6 +44,7 @@ HISTORY_FILE = OUTPUT_DIR / "history.jsonl"
 ARCHIVE_ROOT = OUTPUT_DIR / "archive"
 
 RUNTIME_SCRIPTS = ("sa3_mlx.py", "sa3_tflite.py")
+PYTORCH_SCRIPT = "cli.py"
 
 # ---------------------------------------------------------------------------
 # settings
@@ -1123,6 +1124,28 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         fn=change_language,
         inputs=[lang_radio],
         outputs=[comp for comp, _ in I18N_REGISTRY],
+    )
+
+    # --- refresh views on every page load -------------------------------------
+    # component initial values are frozen at server-boot build time: records
+    # created afterwards, mid-session language switches and mid-session theme
+    # switches would all be invisible to a fresh page load. Re-apply all three
+    # per session from live state.
+    def _language_on_load():
+        lang = get_language()
+        return [gr.update(**fn(lang)) for _, fn in I18N_REGISTRY]
+
+    demo.load(fn=_language_on_load, inputs=[], outputs=[comp for comp, _ in I18N_REGISTRY])
+
+    # theme is client-side only (documentElement dataset): push the live server
+    # value into a hidden textbox per load, its change event applies it via js.
+    theme_boot = gr.Textbox(visible=False, value="")
+    demo.load(fn=current_theme, inputs=[], outputs=[theme_boot])
+    theme_boot.change(
+        fn=lambda v: None,
+        inputs=[theme_boot],
+        outputs=[],
+        js="(t) => { if (t) { document.documentElement.dataset.theme = t; } return t; }",
     )
 
 
