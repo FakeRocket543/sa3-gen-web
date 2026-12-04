@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stable Audio 3（SA3）超級研究教學 — 操作方式、最佳實踐與實測</title>
+<style>
+:root{
+  --bg:#0b0f17;--panel:#121826;--panel2:#182132;--line:#26324a;--text:#e8edf7;--muted:#9fb0cc;--accent:#5eead4;--accent2:#60a5fa;--warn:#fbbf24;--bad:#f87171;--good:#4ade80;--code:#0f172a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent)}
+header.hero{padding:4rem 1.25rem 2.5rem;background:radial-gradient(1200px 500px at 15% 0%,#12324a 0%,transparent 60%),radial-gradient(900px 400px at 90% 10%,#1f2a44 0%,transparent 55%),var(--bg);border-bottom:1px solid var(--line)}
+.hero-inner{max-width:1200px;margin:0 auto}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.08em;font-size:.85rem;text-transform:uppercase}
+h1{font-size:clamp(2rem,4vw,3.4rem);margin:.4rem 0 1rem;line-height:1.15}
+.lead{font-size:1.15rem;color:var(--muted);max-width:900px}
+.badges{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem}
+.badge{border:1px solid var(--line);background:rgba(255,255,255,.04);padding:.35rem .7rem;border-radius:999px;font-size:.85rem;color:var(--muted)}
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(11,15,23,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:.6rem 1rem;overflow:auto;white-space:nowrap}
+nav.toc a{margin-right:1rem;font-size:.9rem;color:var(--muted);text-decoration:none}
+nav.toc a:hover{color:var(--accent)}
+main{max-width:1200px;margin:0 auto;padding:2rem 1.25rem 4rem}
+section{margin:3rem 0}
+h2{font-size:1.75rem;border-left:4px solid var(--accent);padding-left:.8rem;margin:0 0 1rem}
+h3{font-size:1.25rem;color:var(--accent2);margin:1.4rem 0 .5rem}
+p{margin:.7rem 0}
+ul,ol{padding-left:1.4rem}
+li{margin:.35rem 0}
+.grid{display:grid;gap:1rem}
+.grid2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem}
+.card h4{margin:.2rem 0 .5rem;color:var(--accent)}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:.65rem .75rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);text-align:left;color:var(--accent)}
+tr:hover td{background:rgba(255,255,255,.02)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.88rem}
+pre{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:1rem;overflow:auto;margin:.8rem 0}
+pre code{font-size:.85rem}
+.inline-code{background:rgba(94,234,212,.1);color:var(--accent);padding:.15rem .35rem;border-radius:6px}
+.callout{border-left:4px solid var(--warn);background:rgba(251,191,36,.08);padding:.9rem 1rem;border-radius:10px;margin:1rem 0}
+.callout.good{border-color:var(--good);background:rgba(74,222,128,.08)}
+.callout.bad{border-color:var(--bad);background:rgba(248,113,113,.08)}
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0;overflow:auto}
+svg text{font-family:inherit}
+.audio{width:100%;margin:.6rem 0}
+footer{border-top:1px solid var(--line);padding:2rem 1.25rem;color:var(--muted);text-align:center}
+.kbd{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:.1rem .4rem;background:var(--panel2);font-size:.8rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Stable Audio 3 · SA3 · MLX · Apple Silicon</div>
+    <h1>Stable Audio 3 超級研究教學<br><span style="color:var(--muted);font-size:.55em">操作方式、最佳實踐、參數與實測</span></h1>
+    <p class="lead">本頁整理 SA3（Stability AI Stable Audio 3）在 Apple Silicon 上的純 MLX 推論實作：三模型、三模式、完整參數、prompt 工程、LoRA 訓練、Web UI、Ableton 整合，以及本機實測數據與音檔範例。目標是讓你能從零開始穩定地产出可用配樂／音效，並知道每一個參數怎麼調、為什麼這樣調。</p>
+    <div class="badges">
+      <span class="badge">模型：sm-music / sm-sfx / medium</span>
+      <span class="badge">模式：T2A / A2A / Inpaint / CFG</span>
+      <span class="badge">採樣：pingpong RF, 8 steps 預設</span>
+      <span class="badge">輸出：44.1 kHz stereo 16-bit WAV</span>
+      <span class="badge">授權：Stability AI Community License</span>
+    </div>
+  </div>
+</header>
+<nav class="toc">
+  <a href="#overview">總覽</a><a href="#arch">架構流程</a><a href="#models">模型選擇</a><a href="#install">安裝</a><a href="#cli">CLI 操作</a><a href="#params">參數</a><a href="#modes">生成模式</a><a href="#prompt">Prompt 實戰</a><a href="#bench">實測數據</a><a href="#audio">音檔範例</a><a href="#post">後製流程</a><a href="#lora">LoRA 訓練</a><a href="#ui">Web UI</a><a href="#skills">相關 Skill</a><a href="#trouble">疑難排解</a><a href="#appendix">附錄</a>
+</nav>
+<main>
+
+<section id="overview">
+<h2>1. 總覽與定位</h2>
+<p>SA3 是 Stability AI 的音訊生成模型家族。本教學聚焦的實作是 <span class="inline-code">sa3_mlx</span>：在 Apple Silicon 上以純 MLX 執行，不依賴 PyTorch / transformers / stable-audio-tools。它把「文字描述 → 音訊」拆成五段管線：T5Gemma 文字編碼、DiT pingpong 採樣、SAME 解碼器、patched pretransform 還原、WAV 寫出。</p>
+<div class="grid grid2">
+  <div class="card"><h4>適合</h4><ul><li>電影／紀錄片／品牌片配樂主線 cue</li><li>音效（footsteps、ambience、foley）</li><li>以 prompt 控制情緒、配器、BPM、調性</li><li>需要本機、離線、可重現（seed）的生成</li></ul></div>
+  <div class="card"><h4>不適合</h4><ul><li>精確再現既有旋律（用 MIDI + samples）</li><li>需要人聲歌曲（用 YuE2）</li><li>需要精細 stem 拆分／repaint（用 ACE-Step base）</li><li>需要商用且年營收 ≥ US$1M（需另談授權）</li></ul></div>
+</div>
+<div class="callout good"><strong>分工原則（來自實戰）：</strong>SA3 當「電影配樂引擎」；ACE-Step 當「音樂編輯工具箱」；YuE2 只在確定要人聲時出場。SA3 的強項是聽感與電影感，不是 key/motif 的精準控制。</div>
+</section>
+
+<section id="arch">
+<h2>2. 架構與流程圖</h2>
+<div class="diagram">
+<svg viewBox="0 0 1080 360" width="100%" height="360" role="img" aria-label="SA3 pipeline">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#5eead4"/>
+    </marker>
+    <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#1f3b57"/><stop offset="1" stop-color="#12324a"/></linearGradient>
+  </defs>
+  <rect x="20" y="40" width="150" height="70" rx="12" fill="url(#g1)" stroke="#26324a"/>
+  <text x="95" y="70" text-anchor="middle" fill="#e8edf7" font-size="15" font-weight="700">Prompt</text>
+  <text x="95" y="92" text-anchor="middle" fill="#9fb0cc" font-size="12">文字 / negative</text>
+
+  <rect x="210" y="40" width="170" height="70" rx="12" fill="url(#g1)" stroke="#26324a"/>
+  <text x="295" y="70" text-anchor="middle" fill="#e8edf7" font-size="15" font-weight="700">T5Gemma</text>
+  <text x="295" y="92" text-anchor="middle" fill="#9fb0cc" font-size="12">encode → (1,256,768)</text>
+
+  <rect x="420" y="40" width="190" height="70" rx="12" fill="url(#g1)" stroke="#26324a"/>
+  <text x="515" y="70" text-anchor="middle" fill="#e8edf7" font-size="15" font-weight="700">Conditioner</text>
+  <text x="515" y="92" text-anchor="middle" fill="#9fb0cc" font-size="12">padding + seconds embed</text>
+
+  <rect x="650" y="40" width="200" height="70" rx="12" fill="url(#g1)" stroke="#26324a"/>
+  <text x="750" y="70" text-anchor="middle" fill="#e8edf7" font-size="15" font-weight="700">DiT pingpong</text>
+  <text x="750" y="92" text-anchor="middle" fill="#9fb0cc" font-size="12">8 steps, σmax→0</text>
+
+  <rect x="890" y="40" width="170" height="70" rx="12" fill="url(#g1)" stroke="#26324a"/>
+  <text x="975" y="70" text-anchor="middle" fill="#e8edf7" font-size="15" font-weight="700">SAME decoder</text>
+  <text x="975" y="92" text-anchor="middle" fill="#9fb0cc" font-size="12">S/L, FP32</text>
+
+  <line x1="170" y1="75" x2="210" y2="75" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="380" y1="75" x2="420" y2="75" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="610" y1="75" x2="650" y2="75" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="850" y1="75" x2="890" y2="75" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="300" y="180" width="240" height="60" rx="12" fill="#1b2436" stroke="#26324a"/>
+  <text x="420" y="208" text-anchor="middle" fill="#e8edf7" font-size="14" font-weight="700">Init audio encoder (A2A/Inpaint)</text>
+  <text x="420" y="228" text-anchor="middle" fill="#9fb0cc" font-size="12">WAV → SAME latents</text>
+  <line x1="420" y1="180" x2="515" y2="110" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+
+  <rect x="620" y="180" width="240" height="60" rx="12" fill="#1b2436" stroke="#26324a"/>
+  <text x="740" y="208" text-anchor="middle" fill="#e8edf7" font-size="14" font-weight="700">CFG + negative prompt</text>
+  <text x="740" y="228" text-anchor="middle" fill="#9fb0cc" font-size="12">cond/uncond batched</text>
+  <line x1="740" y1="180" x2="750" y2="110" stroke="#60a5fa" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+
+  <rect x="890" y="150" width="170" height="60" rx="12" fill="#1b2436" stroke="#26324a"/>
+  <text x="975" y="178" text-anchor="middle" fill="#e8edf7" font-size="14" font-weight="700">Unpatch</text>
+  <text x="975" y="198" text-anchor="middle" fill="#9fb0cc" font-size="12">→ 44.1k stereo WAV</text>
+  <line x1="975" y1="110" x2="975" y2="150" stroke="#5eead4" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="540" y="320" text-anchor="middle" fill="#9fb0cc" font-size="13">T_lat = ceil(seconds × 44100 / 4096)；最終音訊 trim 到剛好 --seconds。</text>
+</svg>
+</div>
+<p>重點：T_lat 只由 <span class="inline-code">--seconds</span> 決定，與 decoder 無關，因此同一 prompt/seed/seconds 在 same-s 與 same-l 會採樣相同 latent（音樂一致），只是解碼器不同。</p>
+</section>
+
+<section id="models">
+<h2>3. 模型選擇</h2>
+<div class="table-wrap">
+<table>
+<tr><th>旗標 --dit</th><th>模型</th><th>參數量</th><th>最佳用途</th><th>解碼器</th><th>峰值 RAM（10s）</th></tr>
+<tr><td><code>sm-music</code></td><td>sa3-sm-music</td><td>~50M block</td><td>快速音樂生成</td><td>same-s</td><td>~1.68 GB</td></tr>
+<tr><td><code>sm-sfx</code></td><td>sa3-sm-sfx</td><td>~50M block</td><td>音效（footsteps、ambience）</td><td>same-s</td><td>~1.7 GB</td></tr>
+<tr><td><code>medium</code></td><td>sa3-medium-ARC</td><td>1.4B</td><td>高品質音樂、電影感</td><td>same-l</td><td>~3.89 GB</td></tr>
+</table>
+</div>
+<div class="table-wrap" style="margin-top:1rem">
+<table>
+<tr><th>解碼器</th><th>配對</th><th>參數</th><th>chunk/overlap</th><th>特性</th></tr>
+<tr><td><code>same-s</code></td><td>sm-*</td><td>~210MB ×2</td><td>8 / 2</td><td>快速、8GB 機器友好</td></tr>
+<tr><td><code>same-l</code></td><td>medium</td><td>~1.7GB ×2</td><td>128 / 8</td><td>品質較佳，長片段 chunked 解碼</td></tr>
+</table>
+</div>
+<div class="callout">實戰路由：背景主線／純器樂電影配樂用 SA3 medium；拆 stem／補尾奏／repaint 用 ACE-Step base；要唱歌用 YuE2。SA3 的「好控」是功能控制，不是音色控制。</div>
+</section>
+
+<section id="install">
+<h2>4. 安裝與環境</h2>
+<p>本實作使用 <span class="inline-code">uv</span> + Python 3.11 + MLX，Apple Silicon only。</p>
+<pre><code># 已有 repo（/Users/fl/projets/ace-step/bench/sa3_repo/optimized/mlx）
+cd /Users/fl/projets/ace-step/bench/sa3_repo/optimized/mlx
+./install.sh --python 3.11 -y
+# 或預下載 bundle
+./install.sh --python 3.11 -y --download medium,sm-music,sm-sfx</code></pre>
+<ul>
+  <li>權重來自 <span class="inline-code">stabilityai/stable-audio-3-optimized</span>，首次使用自動下載並 symlink 至 <span class="inline-code">models/mlx/</span>（HF cache 單一副本）。</li>
+  <li>總權重約 8.4 GB（medium 5.9GB + sm-music 1.3GB + sm-sfx 1.3GB + 共享 T5Gemma 541MB）。</li>
+  <li>8 GB M1 可跑全部；<span class="inline-code">--free-models</span> 預設開啟，T5Gemma／DiT 用完即釋放。</li>
+  <li>ffmpeg 為軟依賴（exotic WAV fallback、MP3 demo）；主流程靠 libsndfile。</li>
+</ul>
+</section>
+
+<section id="cli">
+<h2>5. CLI 操作方式</h2>
+<p>包裝器 <span class="inline-code">./sa3</span> 會自動處理 <span class="inline-code">.venv</span> 與 uv。省略 <span class="inline-code">--dit/--decoder</span> 會出現箭頭選單；省略 <span class="inline-code">--prompt</span> 會從 stdin 詢問。</p>
+<pre><code># 文字生成音樂
+./sa3 --prompt "A beautiful piano arpeggio grows into a cinematic climax" \
+      --dit medium --decoder same-l --seconds 30 --out piano.wav
+
+# 音效
+./sa3 --prompt "footsteps on gravel" --dit sm-sfx --decoder same-s --out steps.wav
+
+# 生成並播放
+./sa3 --prompt "ambient drone" --dit medium --decoder same-l --seconds 10 --out drone.wav --play
+
+# 相對路徑落 output/；絕對路徑原樣使用</code></pre>
+<p>所有選項：<span class="inline-code">./sa3 --help</span>（會附範例區塊）。</p>
+</section>
+
+<section id="params">
+<h2>6. 參數介紹</h2>
+<div class="table-wrap">
+<table>
+<tr><th>參數</th><th>預設</th><th>說明與建議</th></tr>
+<tr><td><code>--prompt</code></td><td>互動詢問</td><td>描述文字；空字串 = 無條件生成（padding embedding 使其合理）</td></tr>
+<tr><td><code>--negative-prompt</code></td><td>—</td><td>CFG 的 uncond 分支；僅 <code>--cfg ≠ 1.0</code> 生效</td></tr>
+<tr><td><code>--dit</code></td><td>互動</td><td>sm-music / sm-sfx / medium</td></tr>
+<tr><td><code>--decoder</code></td><td>互動</td><td>same-s（配 sm-*）/ same-l（配 medium）</td></tr>
+<tr><td><code>--seconds</code></td><td>30</td><td>輸出長度；T_lat=ceil(s×44100/4096)，最終 trim 到剛好秒數</td></tr>
+<tr><td><code>--steps</code></td><td>8</td><td>pingpong 採樣步數；1 最快最低質；8 為 sweet spot；>8 邊際效益低</td></tr>
+<tr><td><code>--seed</code></td><td>random</td><td>可重現；最終 done 行會印出實際 seed</td></tr>
+<tr><td><code>--cfg</code></td><td>1.0</td><td>引導強度：1.0 關閉；>1 推向 prompt；[0,1) 偏向 uncond；<0 推離 prompt；≠1.0 成本 ~2×</td></tr>
+<tr><td><code>--apg</code></td><td>1.0</td><td>Adaptive Projected Guidance；高 CFG 防過飽和；0 = vanilla CFG</td></tr>
+<tr><td><code>--init-noise-level (σmax)</code></td><td>1.0</td><td>排程起始雜訊；A2A 變奏 0.4–0.8；1.0 = 完全再生；>1 = overshoot；<0.01 錯誤</td></tr>
+<tr><td><code>--init-audio</code></td><td>—</td><td>44.1k 16-bit PCM WAV 輸入，啟用 A2A 或 inpaint</td></tr>
+<tr><td><code>--inpaint-range</code></td><td>—</td><td><code>START,END</code> 秒；需搭配 --init-audio</td></tr>
+<tr><td><code>--dit-dtype</code></td><td>fp16</td><td>DiT 計算精度；decoder 永遠 FP32；T5Gemma 永遠 fp16</td></tr>
+<tr><td><code>--free-models / --no-free-models</code></td><td>on</td><td>用完釋放模型以降峰值 RAM</td></tr>
+<tr><td><code>--lora</code></td><td>—</td><td>LoRA adapter（可重複、可 strength=/steps=）</td></tr>
+<tr><td><code>--lora-strength</code></td><td>1.0</td><td>無 strength= adapter 的預設強度；0 = bit-exact bypass</td></tr>
+<tr><td><code>--out</code></td><td>自動命名</td><td>相對路徑 → output/；絕對路徑原樣；16-bit PCM stereo 44.1k</td></tr>
+<tr><td><code>--play</code></td><td>off</td><td>生成後 afplay 播放；Ctrl-C 停止</td></tr>
+</table>
+</div>
+</section>
+
+<section id="modes">
+<h2>7. 生成模式</h2>
+<h3>7.1 文字生成音訊（T2A）</h3>
+<pre><code>./sa3 --prompt "lofi house loop, 120 BPM" --dit sm-music --decoder same-s --seconds 15 --out lofi.wav</code></pre>
+<h3>7.2 音訊轉音訊（A2A）</h3>
+<pre><code>./sa3 --prompt "jazz fusion with electric piano" --dit sm-music --decoder same-s \
+      --init-audio funk.wav --init-noise-level 0.7 --out funk_jazz.wav</code></pre>
+<p>σmax 0.4–0.8 變奏；1.0 = 完全再生（init 被忽略）。</p>
+<h3>7.3 Inpainting</h3>
+<pre><code>./sa3 --prompt "explosive drum break" --dit sm-music --decoder same-s \
+      --init-audio funk.wav --inpaint-range "4,7" --out funk_drums.wav</code></pre>
+<p>只重生成指定秒數區間，其餘 paste-back 保證 bit-exact。</p>
+<h3>7.4 CFG + Negative Prompt</h3>
+<pre><code>./sa3 --prompt "ambient drone" --cfg 3.0 --negative-prompt "drums, vocals, distortion" \
+      --dit medium --decoder same-l --out clean_drone.wav</code></pre>
+<p>CFG 0 = negative prompt 接管；0.5 = 兩者中間；>1 = 外推。</p>
+<h3>7.5 LoRA 套用</h3>
+<pre><code>./sa3 --prompt "arabic maqam oud taqsim" --dit medium --decoder same-l \
+      --lora ./my_lora.safetensors --lora-strength 1.0 --out maqam.wav
+
+# 逐步 gating
+./sa3 --prompt "progressive metal instrumental" --dit medium --decoder same-l \
+      --lora myband.safetensors strength=0.8 steps=2- \
+      --lora rain_texture.safetensors steps=-4 --out prog.wav</code></pre>
+</section>
+
+<section id="prompt">
+<h2>8. Prompt 工程最佳實踐</h2>
+<div class="callout good"><strong>核心原則：</strong>情緒／戲劇功能優先選擇；調性優先驗收。模型會把 prompt 中的負面詞（tension、pressure、minor、muted、low drone、metallic tick）做成主角。</div>
+<h3>8.1 正面描述取代負面否定</h3>
+<ul>
+  <li>要正面：用 <code>warm, open, confident, resolved, forward-looking</code>、<code>major-key harmony, open voicings, rising sequences</code>、<code>all instruments present from the first bar</code>、<code>continuous ensemble texture, constant density</code>。</li>
+  <li>Negative prompt 只能部分壓制，不能取代正向描述。</li>
+  <li>避免 <code>long intro, solo piano intro, ambient breakdown, silence, stop-start, quiet sparse passage, dynamic drop</code>。</li>
+</ul>
+<h3>8.2 音量與密度</h3>
+<ul>
+  <li>Integrated LUFS ≠ 聽感平均；更接近的是 active median（只取 ≥ -40 dBFS 的 1 秒窗）。</li>
+  <li>03 原本 integrated 正常但 5 秒窗 range 41 dB，聽起來忽大忽小；移除 sparse/quiet 後降到 9.1–9.6 dB。</li>
+  <li>生成 raw，手動調 fader；不要自動增益／衰減／LUFS cap。</li>
+</ul>
+<h3>8.3 調性與情緒優先順序</h3>
+<ol>
+  <li>定義情緒與戲劇功能（正面、溫暖、自信、解題感、未來感）。</li>
+  <li>選調性與 mode（D major、D Lydian/Mixolydian；避免 minor-mode colour）。</li>
+  <li>控制編曲（避免 low drone、metallic tick、driving percussion、staccato bass）。</li>
+  <li>生成後驗收 key、低頻占比、onset density、5 秒音量範圍。</li>
+  <li>最後手動調 fader。</li>
+</ol>
+<h3>8.4 Prompt 範例</h3>
+<pre><code># 企業形象／品牌片（正面、溫暖）
+"corporate score, warm open confident resolved, D major, piano and strings,
+ all instruments from first bar, continuous ensemble, constant density, no minor colour"
+
+# 紀實訪談（sparse / layer）
+"doc reportage, solo cello and felt piano, dry close studio, sparse layers,
+ observe rather than announce, D major, no driving pulse"
+
+# 音效
+"footsteps on gravel, then a door slamming"
+
+# 電影配樂
+"Impending tribal, epic orchestral buildup"</code></pre>
+<div class="callout bad"><strong>重要：</strong>steps 20 與 8 在同 prompt/seed 下相關係數在 ±0.05 內，官方也說 >8 不保證變好。不同 seed 是完全不同 realization。不要用調 steps 修情緒。</div>
+</section>
+
+<section id="bench">
+<h2>9. 實測數據（本機）</h2>
+<h3>9.1 Benchmark（M4 Max / 128 GB）</h3>
+<div class="table-wrap">
+<table>
+<tr><th>model</th><th>decoder</th><th>seconds</th><th>wall(s)</th><th>×realtime</th><th>peak RAM</th></tr>
+<tr><td>sm-music</td><td>same-s</td><td>5</td><td>0.56</td><td>8.88×</td><td>1.62 GB</td></tr>
+<tr><td>sm-music</td><td>same-s</td><td>30</td><td>0.89</td><td>33.85×</td><td>1.94 GB</td></tr>
+<tr><td>sm-music</td><td>same-s</td><td>120</td><td>2.10</td><td>57.26×</td><td>2.38 GB</td></tr>
+<tr><td>sm-music</td><td>same-s</td><td>380</td><td>6.85</td><td>55.46×</td><td>2.55 GB</td></tr>
+<tr><td>medium</td><td>same-l</td><td>5</td><td>1.31</td><td>3.83×</td><td>3.82 GB</td></tr>
+<tr><td>medium</td><td>same-l</td><td>30</td><td>2.49</td><td>12.05×</td><td>3.89 GB</td></tr>
+<tr><td>medium</td><td>same-l</td><td>120</td><td>6.11</td><td>19.63×</td><td>5.04 GB</td></tr>
+<tr><td>medium</td><td>same-l</td><td>380</td><td>21.99</td><td>17.28×</td><td>4.88 GB</td></tr>
+</table>
+</div>
+<h3>9.2 單次生成 stage timings（medium, 10s, steps=8, seed=42）</h3>
+<div class="table-wrap">
+<table>
+<tr><th>Stage</th><th>時間</th><th>峰值</th></tr>
+<tr><td>T5Gemma encode</td><td>890 ms</td><td>748 MB</td></tr>
+<tr><td>Conditioning</td><td>41 ms</td><td>539 MB</td></tr>
+<tr><td>DiT load</td><td>0.3 s</td><td>2.71 GB</td></tr>
+<tr><td>DiT sample</td><td>3060 ms (382 ms/step)</td><td>3.89 GB ← max</td></tr>
+<tr><td>Decoder load</td><td>188 ms</td><td>1.59 GB</td></tr>
+<tr><td>Decode (un-chunked)</td><td>450 ms</td><td>2.99 GB</td></tr>
+<tr><td>Unpatch + WAV</td><td>3 ms</td><td>1.60 GB</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>5.03 s → 10.0s audio (1.99× realtime)</strong></td><td><strong>3.89 GB</strong></td></tr>
+</table>
+</div>
+<h3>9.3 全組態測試（test_all_configs.py）</h3>
+<p>17 個 CLI 組態（steps=4, 3s clips）全部通過：text-to-audio（music/sfx/medium）、cross-pairing、audio-to-audio、inpainting、CFG 變體、fp32、steps 1/16、no-free、empty prompt。品質閘門：duration 誤差 ≤0.1s、finite、peak ≥0.005、rms ≥0.0005。</p>
+<div class="callout good">代表結果：t2a-music 0.5s peak=0.563 rms=0.053；t2a-medium 2.1s peak=0.301 rms=0.051；cfg3-neg 0.6s peak=0.918 rms=0.139；steps16 0.8s peak=0.344 rms=0.013。</div>
+</section>
+
+<section id="audio">
+<h2>10. 音檔範例（本機生成）</h2>
+<p>以下為本機實際生成的 10 秒音檔，可直接播放驗證 SA3 聽感。</p>
+<div class="card">
+  <h4>medium / same-l — "Impending tribal, epic orchestral buildup" (seed 42, steps 8)</h4>
+  <audio class="audio" controls src="assets/audio/sa3_medium_10s.wav"></audio>
+  <p class="muted" style="color:var(--muted);font-size:.85rem">wall 5.03s, peak 0.971, rms 0.161, peak RAM 3.89 GB</p>
+</div>
+<div class="card" style="margin-top:1rem">
+  <h4>sm-music / same-s — "lofi house loop, 120 BPM" (seed 7, steps 8)</h4>
+  <audio class="audio" controls src="assets/audio/sa3_sm_music_10s.wav"></audio>
+  <p style="color:var(--muted);font-size:.85rem">wall 0.77s, peak 1.046, rms 0.169, peak RAM 1.68 GB, 13.02× realtime</p>
+</div>
+</section>
+
+<section id="post">
+<h2>11. 後製與交付流程</h2>
+<ol>
+  <li>SA3 生成主線 cue（raw，不自動增益）。</li>
+  <li>保留真實停頓；人工試聽檢查不準音／漏人聲／提前結束。</li>
+  <li>48 kHz 重採樣 + loudnorm（目標 -16 LUFS）。</li>
+  <li>手動調 fader；不要用自動增益掩蓋情緒問題。</li>
+</ol>
+<div class="callout">模型路由：SA3 生成主線 cue → 保留真实停頓 → ACE 只做必要編輯 → YuE2 只做有聲歌曲 → 人工試聽 → 48k + loudnorm -16 LUFS。</div>
+</section>
+
+<section id="lora">
+<h2>12. LoRA 訓練（MLX，無 PyTorch）</h2>
+<p>三步：pre-encode → train → generate。使用 BASE checkpoint（rectified_flow），非 ARC 推論權重。</p>
+<pre><code># 1. Pre-encode
+uv run python scripts/pre_encode_mlx.py \
+    --audio-dir ~/my-clips --output-dir ~/my-latents --codec same-s
+
+# 2. Train
+uv run python scripts/lora_train_mlx.py \
+    --dit sm-music --latents-dir ~/my-latents --lr 1e-4 --name my-lora \
+    --adapter-type dora-rows --rank 16 --max-steps 2000
+
+# 3. Generate
+./sa3 --dit sm-music --decoder same-s --prompt "..." --out finetuned.wav \
+      --lora "output/runs/my-lora/"*"/checkpoints/my-lora-step=2000-epoch="*.safetensors</code></pre>
+<p>支援 9 種 LoRA/DoRA/BoRA/-XS 類型；checkpoint 與 underfit 格式互通；可逐步 gating（steps=）。</p>
+</section>
+
+<section id="ui">
+<h2>13. Web UI（Gradio）</h2>
+<pre><code>./sa3-gradio                  # 公開 share 連結
+./sa3-gradio --no-share       # 本機 http://127.0.0.1:7860
+./sa3-gradio --dit medium     # 初始模型（UI 可切換）</code></pre>
+<ul>
+  <li>所有模式皆已接線：T2A、CFG 0–10、A2A（guide audio + σmax）、Inpainting（reference + 範圍）。</li>
+  <li>每個 clip 顯示 3 頻段著色 stereo mel spectrogram（bass=red / mid=green / high=blue）。</li>
+  <li>模型 hot-swap 並快取於 unified memory；WAV 落 <span class="inline-code">output/gradio/</span>。</li>
+  <li>需額外 <span class="inline-code">gradio</span>、<span class="inline-code">pillow</span>（首次執行會提示安裝）。</li>
+</ul>
+<h3>13.1 其他 Web UI 選項（Mac / Windows）</h3>
+<div class="table-wrap">
+<table>
+<tr><th>方案</th><th>平台</th><th>後端</th><th>啟動</th><th>特色</th></tr>
+<tr><td>官方 MLX Gradio</td><td>Apple Silicon Mac</td><td>Metal GPU</td><td><code>./sa3-gradio --no-share</code></td><td>本機 7860，模型 hot-swap，所有模式</td></tr>
+<tr><td>官方 TFLite Gradio</td><td>macOS / Linux / Windows (x64)</td><td>CPU (LiteRT/XNNPACK)</td><td><code>./sa3-gradio</code> 或 <code>sa3.bat</code></td><td>CPU 推論，Windows 原生，所有模式</td></tr>
+<tr><td>Pinokio Launcher</td><td>Apple Silicon Mac + NVIDIA Windows/Linux</td><td>MLX 或 PyTorch</td><td>Pinokio Install → Start</td><td>一鍵安裝，含中文界面，history/spectrogram</td></tr>
+<tr><td>Audio Studio MCP</td><td>Apple Silicon Mac / NVIDIA Windows</td><td>MLX 或 PyTorch</td><td><code>uvx --python 3.11 audio-studio-mcp --web 8765</code></td><td>Web UI + MCP，中/日/英，loop/normalize/export</td></tr>
+</table>
+</div>
+<div class="callout">Windows 建議：NVIDIA GPU 8GB+ 用 Audio Studio MCP 或 Pinokio；無獨立 GPU 用 TFLite CPU（速度較慢）。Mac Apple Silicon 優先用 MLX。</div>
+</section>
+
+<section id="ableton">
+<h2>14. Ableton Live 整合（實驗性）</h2>
+<pre><code>mkdir -p ~/Music/Ableton/User\ Library/Remote\ Scripts
+cp -r AudioInserter ~/Music/Ableton/User\ Library/Remote\ Scripts/AudioInserter
+python3 ableton/insert_audio.py --ping
+python3 ableton/insert_audio.py out.wav
+python3 ableton/insert_audio.py --watch /path/to/sa3/output/dir</code></pre>
+<p>Remote Script 監聽本地 socket，可把生成直接插入目前 playhead；watch 模式自動插入新檔。</p>
+</section>
+
+<section id="skills">
+<h2>15. 相關 Skill 與使用方式</h2>
+<div class="grid grid2">
+  <div class="card"><h4>media-use（音訊/BGM/SFX）</h4><p>用於 BGM、SFX、voice、captions 等媒體操作。載入後依其 references/audio.md 流程選曲、混音、字幕。SA3 產出可作為 BGM 素材餵入。</p><pre><code>skill id="media-use"</code></pre></div>
+  <div class="card"><h4>hyperframes-audio</h4><p>在 HyperFrames composition 中處理已放置的音訊（ducking、mix、timing）。SA3 生成的 cue 可直接作為 composition 音軌。</p><pre><code>skill id="hyperframes-audio"</code></pre></div>
+  <div class="card"><h4>video-shotcraft</h4><p>將前端／網頁轉為影片時的 shot card 與音效節奏規劃；可引用 SA3 生成的 SFX。</p><pre><code>skill id="video-shotcraft"</code></pre></div>
+  <div class="card"><h4>childrens-fr-zh-audio</h4><p>兒童有聲書管線；SA3 可作為 BGM 底樂，但人聲仍需 TTS/錄音。</p><pre><code>skill id="childrens-fr-zh-audio"</code></pre></div>
+  <div class="card"><h4>audiocraft-audio-generation</h4><p>Meta AudioCraft（MusicGen/AudioGen）替代方案；其文件明確把 Stable Audio 列為更長商用音樂的替代。可用於對照或快速原型。</p><pre><code>skill id="audiocraft-audio-generation"</code></pre></div>
+</div>
+<p>載入 skill 後，依其 SKILL.md 的 phased workflow 執行；SA3 只負責生成音訊素材，後續混音／剪輯／字幕由對應 skill 處理。</p>
+</section>
+
+<section id="trouble">
+<h2>16. 疑難排解</h2>
+<ul>
+  <li><strong>Setup incomplete — missing .venv</strong>：執行 <span class="inline-code">./install.sh --python 3.11 -y</span>。</li>
+  <li><strong>權重下載慢／限流</strong>：設定 <span class="inline-code">HF_TOKEN</span> 或 <span class="inline-code">hf auth login</span>。</li>
+  <li><strong>σmax &lt; 0.01</strong>：模型在 t≈0 未定義，會 NaN；使用 1.0 或 0.4–0.8。</li>
+  <li><strong>ffmpeg 問題</strong>：用 <span class="inline-code">/opt/homebrew/bin/ffmpeg</span>，避免精簡版。</li>
+  <li><strong>記憶體不足</strong>：保持 <span class="inline-code">--free-models</span>；8GB 機器可跑全部。</li>
+  <li><strong>音訊全靜音</strong>：檢查 prompt 是否過度負面；提高 steps 或換 seed。</li>
+  <li><strong>key 不穩</strong>：SA3 已知特性；需 key correction 或 MIDI 補層。</li>
+</ul>
+</section>
+
+<section id="appendix">
+<h2>17. 附錄：檔案結構與來源</h2>
+<pre><code>sa3_mlx/
+├── sa3                         # shell wrapper
+├── install.sh                  # uv bootstrap
+├── README.md
+├── TRAINING_CONVENTIONS.md
+├── requirements.txt
+├── output/                     # 生成 WAV 落地
+├── scripts/
+│   ├── sa3_mlx.py              # orchestrator CLI
+│   ├── weights.py              # manifest + HF auto-download
+│   ├── examples.py             # 範例區塊
+│   ├── test_all_configs.py     # 全組態自測
+│   ├── benchmark.py            # wall-time + peak-RAM matrix
+│   ├── lora_train_mlx.py
+│   ├── pre_encode_mlx.py
+│   ├── sa3_gradio.py
+│   └── test_lora_merge.py
+└── models/
+    ├── defs/                   # pipeline / t5gemma / dit / same codec / lora / training
+    └── mlx/                    # .npz 權重（auto-download）</code></pre>
+<h3>來源</h3>
+<ul>
+  <li><span class="inline-code">/Users/fl/projets/ace-step/bench/sa3_repo/optimized/mlx/README.md</span></li>
+  <li><span class="inline-code">scripts/sa3_mlx.py</span>、<span class="inline-code">scripts/weights.py</span>、<span class="inline-code">scripts/test_all_configs.py</span>、<span class="inline-code">scripts/benchmark.py</span></li>
+  <li>GBrain：notes/soundtrack-model-selection-2026-11-28、projects/daqing-v21-bgm-2026-12-01、notes/daqian-bgm-sa3-versions-2026-12-03</li>
+  <li>本機實測：M4 Max 128GB，2026-12-04</li>
+</ul>
+</section>
+
+</main>
+<footer>
+  Stable Audio 3 超級研究教學 · 本機 HTML · 生成日期 2026-12-04 · 授權：Stability AI Community License
+</footer>
+</body>
+</html>

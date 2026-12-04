@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA3 Studio — History & Library Mock</title>
+<style>
+:root{
+  --color-primary-50:#eef2ff;--color-primary-500:#4f46e5;--color-primary-600:#4338ca;--color-primary-900:#1e1b4b;
+  --color-neutral-50:#f8fafc;--color-neutral-200:#e2e8f0;--color-neutral-500:#64748b;--color-neutral-900:#0f172a;
+  --color-success:#059669;--color-warning:#d97706;--color-error:#dc2626;--color-info:#0284c7;
+  --spacing-1:4px;--spacing-2:8px;--spacing-3:12px;--spacing-4:16px;--spacing-5:20px;--spacing-6:24px;--spacing-8:32px;--spacing-12:48px;
+  --font-sans:Inter,"Noto Sans TC",system-ui,sans-serif;
+  --font-size-xs:.75rem;--font-size-sm:.875rem;--font-size-base:1rem;--font-size-lg:1.125rem;--font-size-xl:1.25rem;--font-size-2xl:1.5rem;
+  --radius-sm:6px;--radius-md:10px;--radius-lg:14px;--radius-xl:18px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06);--shadow-md:0 6px 16px rgba(15,23,42,.08);--shadow-lg:0 12px 28px rgba(15,23,42,.12);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-neutral-900);background:var(--color-neutral-50);line-height:1.5}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--color-neutral-900);color:var(--color-neutral-50);padding:var(--spacing-4) var(--spacing-6);display:flex;align-items:center;gap:var(--spacing-6);flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.02em}
+.nav{display:flex;gap:var(--spacing-2);flex-wrap:wrap}
+.nav button{background:transparent;color:var(--color-neutral-200);border:0;padding:var(--spacing-3) var(--spacing-4);border-radius:var(--radius-md);cursor:pointer;min-height:44px;min-width:44px;font-size:var(--font-size-sm)}
+.nav button.active{background:var(--color-primary-500);color:#fff}
+.nav button:focus-visible{outline:2px solid var(--color-primary-500);outline-offset:2px}
+main{flex:1;padding:var(--spacing-6);max-width:1280px;margin:0 auto;width:100%}
+.page{display:none}
+.page.active{display:block}
+h1{font-size:var(--font-size-2xl);margin:0 0 var(--spacing-2)}
+.sub{color:var(--color-neutral-500);margin-bottom:var(--spacing-6)}
+.toolbar{background:#fff;border:1px solid var(--color-neutral-200);border-radius:var(--radius-lg);padding:var(--spacing-4);display:grid;gap:var(--spacing-3);grid-template-columns:repeat(auto-fit,minmax(160px,1fr));box-shadow:var(--shadow-sm);margin-bottom:var(--spacing-6)}
+.toolbar label{font-size:var(--font-size-xs);color:var(--color-neutral-500);display:block;margin-bottom:var(--spacing-1)}
+.toolbar select,.toolbar input{width:100%;min-height:44px;padding:var(--spacing-2) var(--spacing-3);border:1px solid var(--color-neutral-200);border-radius:var(--radius-md);font-size:var(--font-size-sm);background:#fff}
+.cards{display:grid;gap:var(--spacing-4);grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.card{background:#fff;border:1px solid var(--color-neutral-200);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
+.card__body{padding:var(--spacing-4);display:flex;flex-direction:column;gap:var(--spacing-2)}
+.card__title{font-weight:700;font-size:var(--font-size-base)}
+.card__meta{display:flex;gap:var(--spacing-2);flex-wrap:wrap}
+.tag{background:var(--color-primary-50);color:var(--color-primary-600);border-radius:999px;padding:2px 10px;font-size:var(--font-size-xs);font-weight:600}
+.tag--muted{background:var(--color-neutral-200);color:var(--color-neutral-500)}
+.card__prompt{color:var(--color-neutral-500);font-size:var(--font-size-sm);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card__actions{margin-top:auto;padding:var(--spacing-4);border-top:1px solid var(--color-neutral-200);display:flex;gap:var(--spacing-2);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-md);font-weight:600;cursor:pointer;border:1px solid transparent;min-height:44px;min-width:44px;padding:var(--spacing-2) var(--spacing-4);font-size:var(--font-size-sm);background:var(--color-neutral-50);color:var(--color-neutral-900)}
+.btn--primary{background:var(--color-primary-500);color:#fff}
+.btn--primary:hover{background:var(--color-primary-600)}
+.btn--ghost{background:#fff;border-color:var(--color-neutral-200)}
+.btn--danger{background:#fff;color:var(--color-error);border-color:#fecaca}
+.btn--danger:hover{background:#fef2f2}
+.btn:focus-visible{outline:2px solid var(--color-primary-500);outline-offset:2px}
+.batchbar{background:#fff;border:1px solid var(--color-neutral-200);border-radius:var(--radius-lg);padding:var(--spacing-3) var(--spacing-4);display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-4);flex-wrap:wrap;margin-bottom:var(--spacing-4);box-shadow:var(--shadow-sm)}
+.batchbar__left{display:flex;align-items:center;gap:var(--spacing-3)}
+.check{display:inline-flex;align-items:center;gap:var(--spacing-2);font-size:var(--font-size-sm)}
+.detail{background:#fff;border:1px solid var(--color-neutral-200);border-radius:var(--radius-lg);padding:var(--spacing-6);box-shadow:var(--shadow-md)}
+.grid2{display:grid;gap:var(--spacing-6);grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.kv{display:grid;gap:var(--spacing-2);font-size:var(--font-size-sm)}
+.kv div{display:flex;gap:var(--spacing-3)}
+.kv dt{color:var(--color-neutral-500);min-width:96px}
+.kv dd{margin:0}
+.file{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-3);padding:var(--spacing-3) 0;border-bottom:1px solid var(--color-neutral-200)}
+.file:last-child{border-bottom:0}
+.file__name{font-size:var(--font-size-sm)}
+@media (max-width:640px){ main{padding:var(--spacing-4)} .topbar{padding:var(--spacing-4)} }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">🎵 SA3 Studio</div>
+    <nav class="nav" id="nav">
+      <button data-page="generate">Generate</button>
+      <button data-page="history" class="active">History</button>
+      <button data-page="library">Library</button>
+    </nav>
+  </header>
+  <main>
+
+    <section class="page active" id="page-history">
+      <h1>使用歷程</h1>
+      <p class="sub">點任一筆可開啟明細，一鍵接續使用或匯出。</p>
+      <div class="cards">
+        <article class="card">
+          <div class="card__body">
+            <div class="card__title">2026-12-04 10:22</div>
+            <div class="card__meta"><span class="tag">企業形象</span><span class="tag tag--muted">medium</span><span class="tag tag--muted">10s</span><span class="tag tag--muted">3 files</span></div>
+            <div class="card__prompt">corporate score, warm open confident resolved, D major, piano and strings…</div>
+          </div>
+          <div class="card__actions">
+            <button class="btn btn--primary">開啟明細</button>
+            <button class="btn btn--ghost">接續使用</button>
+            <button class="btn btn--ghost">匯出</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <div class="card__title">2026-12-04 09:58</div>
+            <div class="card__meta"><span class="tag">音效</span><span class="tag tag--muted">sm-sfx</span><span class="tag tag--muted">5s</span><span class="tag tag--muted">2 files</span></div>
+            <div class="card__prompt">footsteps on gravel, then a door slamming</div>
+          </div>
+          <div class="card__actions">
+            <button class="btn btn--primary">開啟明細</button>
+            <button class="btn btn--ghost">接續使用</button>
+            <button class="btn btn--ghost">匯出</button>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <div class="card__title">2026-12-03 18:41</div>
+            <div class="card__meta"><span class="tag">Lo-fi</span><span class="tag tag--muted">sm-music</span><span class="tag tag--muted">12s</span><span class="tag tag--muted">1 file</span></div>
+            <div class="card__prompt">lofi house loop, 120 BPM, warm bass, soft drums, vinyl crackle</div>
+          </div>
+          <div class="card__actions">
+            <button class="btn btn--primary">開啟明細</button>
+            <button class="btn btn--ghost">接續使用</button>
+            <button class="btn btn--ghost">匯出</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-detail">
+      <h1>歷程明細</h1>
+      <p class="sub">可直接帶回 Generate 頁調整，或匯出 JSON/CSV。</p>
+      <div class="detail grid2">
+        <div>
+          <div class="card__title">Prompt</div>
+          <p class="card__prompt" style="-webkit-line-clamp:unset">corporate score, warm open confident resolved, D major, piano and strings, all instruments from first bar, continuous ensemble, constant density, no minor colour</p>
+          <dl class="kv" style="margin-top:var(--spacing-4)">
+            <div><dt>時間</dt><dd>2026-12-04 10:22</dd></div>
+            <div><dt>模型</dt><dd>medium</dd></div>
+            <div><dt>解碼器</dt><dd>same-l</dd></div>
+            <div><dt>長度</dt><dd>10s</dd></div>
+            <div><dt>Steps</dt><dd>8</dd></div>
+            <div><dt>CFG</dt><dd>1.0</dd></div>
+            <div><dt>Seed</dt><dd>42 / random</dd></div>
+          </dl>
+          <div style="display:flex;gap:var(--spacing-2);margin-top:var(--spacing-5);flex-wrap:wrap">
+            <button class="btn btn--primary">接續使用</button>
+            <button class="btn btn--ghost">匯出 JSON</button>
+            <button class="btn btn--ghost">匯出 CSV</button>
+          </div>
+        </div>
+        <div>
+          <div class="card__title">產出檔案</div>
+          <div class="file"><div class="file__name">corporate_42_1796_1.wav</div><button class="btn btn--ghost">播放</button></div>
+          <div class="file"><div class="file__name">corporate_42_1796_2.wav</div><button class="btn btn--ghost">播放</button></div>
+          <div class="file"><div class="file__name">corporate_42_1796_3.wav</div><button class="btn btn--ghost">播放</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-library">
+      <h1>Library</h1>
+      <p class="sub">已完成檔案庫，可篩選、批次選取、批次刪除。</p>
+      <div class="toolbar">
+        <div><label>風格</label><select><option>全部</option><option>企業形象</option><option>音效</option><option>Lo-fi</option><option>Ambient</option></select></div>
+        <div><label>長度</label><select><option>全部</option><option>≤5s</option><option>6–15s</option><option>16–30s</option><option>＞30s</option></select></div>
+        <div><label>模型</label><select><option>全部</option><option>sm-music</option><option>sm-sfx</option><option>medium</option></select></div>
+        <div><label>關鍵字</label><input placeholder="prompt / 檔名"></div>
+      </div>
+      <div class="batchbar">
+        <div class="batchbar__left"><label class="check"><input type="checkbox">全選</label><span>已選 3 筆</span></div>
+        <div style="display:flex;gap:var(--spacing-2);flex-wrap:wrap">
+          <button class="btn btn--ghost">匯出選取</button>
+          <button class="btn btn--danger">批次刪除</button>
+        </div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card__body">
+            <div class="card__title">corporate_42_1796_1.wav</div>
+            <div class="card__meta"><span class="tag">企業形象</span><span class="tag tag--muted">10s</span><span class="tag tag--muted">medium</span></div>
+            <div class="card__prompt">corporate score, warm open confident resolved…</div>
+          </div>
+          <div class="card__actions"><label class="check"><input type="checkbox" checked>選取</label><button class="btn btn--ghost">播放</button><button class="btn btn--ghost">接續使用</button></div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <div class="card__title">footsteps_7_1801_1.wav</div>
+            <div class="card__meta"><span class="tag">音效</span><span class="tag tag--muted">5s</span><span class="tag tag--muted">sm-sfx</span></div>
+            <div class="card__prompt">footsteps on gravel, then a door slamming</div>
+          </div>
+          <div class="card__actions"><label class="check"><input type="checkbox" checked>選取</label><button class="btn btn--ghost">播放</button><button class="btn btn--ghost">接續使用</button></div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <div class="card__title">lofi_7_1805_1.wav</div>
+            <div class="card__meta"><span class="tag">Lo-fi</span><span class="tag tag--muted">12s</span><span class="tag tag--muted">sm-music</span></div>
+            <div class="card__prompt">lofi house loop, 120 BPM, warm bass…</div>
+          </div>
+          <div class="card__actions"><label class="check"><input type="checkbox">選取</label><button class="btn btn--ghost">播放</button><button class="btn btn--ghost">接續使用</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-generate">
+      <h1>Generate</h1>
+      <p class="sub">接續使用會把參數帶回本頁。</p>
+      <div class="detail">這頁在真實產品中就是目前的生成介面，此 mock 僅示意連結。</div>
+    </section>
+
+  </main>
+</div>
+<script>
+const nav=document.getElementById('nav');
+const pages=['generate','history','detail','library'];
+function show(p){document.querySelectorAll('.page').forEach(s=>s.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.page);});
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.goto)));
+document.querySelectorAll('.card__actions .btn--primary').forEach(b=>b.addEventListener('click',()=>show('detail')));
+</script>
+</body>
+</html>

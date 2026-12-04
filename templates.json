@@ -1,0 +1,43 @@
+{
+  "music": {
+    "自訂需求": {"prompt": "", "seconds": 10, "steps": 8, "cfg": 1.0, "negative": "", "hint": "請描述你想要的音樂氛圍與用途。"},
+    "企業形象／品牌片（正面溫暖）": {"prompt": "corporate score, warm open confident resolved, D major, piano and strings, all instruments from first bar, continuous ensemble, constant density, no minor colour", "seconds": 10, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合品牌影片、公司介紹。"},
+    "紀錄片訪談（沉穩）": {"prompt": "doc reportage, solo cello and felt piano, dry close studio, sparse layers, observe rather than announce, D major, no driving pulse", "seconds": 10, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合訪談、紀實、旁白。"},
+    "電影配樂（史詩 buildup）": {"prompt": "Impending tribal, epic orchestral buildup", "seconds": 12, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合預告、高潮、轉折。"},
+    "Lo-fi / 輕鬆背景": {"prompt": "lofi house loop, 120 BPM, warm bass, soft drums, vinyl crackle", "seconds": 10, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合 vlog、學習、輕鬆內容。"},
+    "Ambient / 冥想": {"prompt": "ambient drone, evolving pads, no drums, no vocals, spacious reverb", "seconds": 15, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合冥想、空間、科技感。"},
+    "企業新聞／播報底樂": {"prompt": "news bed, steady pulse, clean synth, neutral tone, no dramatic hits", "seconds": 10, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合新聞、播報、資訊節目。"},
+    "Podcast 片頭": {"prompt": "podcast intro, bright acoustic guitar, light percussion, upbeat and friendly", "seconds": 8, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合 podcast、頻道片頭。"},
+    "浪漫鋼琴": {"prompt": "romantic piano solo, gentle arpeggios, warm reverb, emotional but restrained", "seconds": 12, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合情感、回憶、浪漫。"},
+    "電子舞曲": {"prompt": "upbeat electronic dance music, synth leads, punchy drums, energetic", "seconds": 10, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合派對、運動、高能量。"},
+    "爵士三重奏": {"prompt": "jazz trio, upright bass, brushed drums, piano comping, smoky club", "seconds": 15, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合咖啡館、夜間、質感。"},
+    "民謠吉他": {"prompt": "acoustic folk guitar, warm strumming, light percussion, heartfelt", "seconds": 12, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合溫馨、自然、故事。"},
+    "科幻太空": {"prompt": "sci-fi space ambience, evolving synths, distant pulses, vast reverb", "seconds": 15, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合科幻、太空、科技。"},
+    "恐怖懸疑": {"prompt": "suspenseful strings, dissonant clusters, low rumble, tension without jump scares", "seconds": 12, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合驚悚、懸疑、緊張。"},
+    "兒童活潑": {"prompt": "playful children's music, xylophone, pizzicato strings, bright major key", "seconds": 8, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合兒童、教育、輕鬆。"},
+    "遊戲 Boss 戰": {"prompt": "epic boss battle, heavy percussion, brass stabs, fast tempo, intense", "seconds": 10, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合遊戲、戰鬥、高潮。"},
+    "復古 80s 合成器": {"prompt": "retro 80s synthwave, analog synth, gated reverb drums, neon mood", "seconds": 12, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合復古、賽博龐克。"}
+  },
+  "sfx": {
+    "自訂需求": {"prompt": "", "seconds": 5, "steps": 8, "cfg": 1.0, "negative": "", "hint": "請描述你想要的音效類型與場景。"},
+    "腳步與关门": {"prompt": "footsteps on gravel, then a door slamming", "seconds": 5, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合遊戲 foley。"},
+    "雨聲環境": {"prompt": "rain on roof, distant thunder, calm ambience", "seconds": 8, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合環境、ASMR。"},
+    "風聲空間": {"prompt": "wind ambience, soft gusts, open space", "seconds": 6, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合環境、過場。"},
+    "機械按鍵": {"prompt": "mechanical keyboard typing, crisp clicks", "seconds": 3, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合 UI/打字音效。"},
+    "滑鼠點擊": {"prompt": "mouse click, soft UI tap", "seconds": 3, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合 UI 互動。"},
+    "電話鈴聲": {"prompt": "telephone ring, classic bell, short", "seconds": 3, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合通知、復古。"},
+    "汽車引擎": {"prompt": "car engine idle, low rumble, street ambience", "seconds": 5, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合交通、賽車。"},
+    "人群環境": {"prompt": "crowd ambience, distant chatter, city", "seconds": 8, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合城市、社交。"},
+    "火堆燃燒": {"prompt": "campfire crackle, warm fire, night ambience", "seconds": 8, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合營火、夜間。"},
+    "倒水聲": {"prompt": "water pouring into glass, splashes", "seconds": 3, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合生活 foley。"},
+    "玻璃破碎": {"prompt": "glass shattering, sharp impact", "seconds": 3, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合動作、打擊。"},
+    "爆炸": {"prompt": "explosion, deep boom, debris", "seconds": 4, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合動作、特效。"},
+    "科幻雷射": {"prompt": "sci-fi laser shot, zap, electronic", "seconds": 3, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合科幻、射擊。"},
+    "UI 提示音": {"prompt": "short UI beep, clean, modern", "seconds": 3, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合介面、通知。"},
+    "狗吠": {"prompt": "dog barking, outdoor", "seconds": 4, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合動物、生活。"},
+    "鳥鳴": {"prompt": "bird chirping, morning, light reverb", "seconds": 6, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合自然、早晨。"},
+    "海浪": {"prompt": "ocean waves, surf, calm", "seconds": 8, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合海邊、放鬆。"},
+    "森林環境": {"prompt": "forest ambience, birds, wind in trees", "seconds": 8, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合自然、戶外。"},
+    "城市交通": {"prompt": "city traffic, horns distant, urban", "seconds": 8, "steps": 8, "cfg": 1.0, "negative": "", "hint": "適合都市、背景。"}
+  }
+}

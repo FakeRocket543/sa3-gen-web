@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA3 Studio — Refined Mock v2</title>
+<style>
+:root{
+  --ink:#0b1220;--ink-2:#4b5563;--paper:#f6f7fb;--card:#ffffff;
+  --accent:#4f46e5;--accent-600:#4338ca;--accent-soft:#eef2ff;
+  --line:#e5e7eb;--ok:#059669;--danger:#dc2626;
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:20px;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;
+  --shadow-1:0 1px 2px rgba(11,18,32,.06);--shadow-2:0 8px 24px rgba(11,18,32,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:Inter,"Noto Sans TC",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--ink);color:#fff;padding:var(--sp-4) var(--sp-6);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.01em}
+.brand span{color:#c7d2fe}
+.nav{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.nav button{background:transparent;color:#d1d5db;border:0;border-radius:999px;padding:10px 16px;min-height:44px;min-width:44px;font-size:.875rem;cursor:pointer}
+.nav button.active{background:#fff;color:var(--ink)}
+.nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{flex:1;padding:var(--sp-6);max-width:1240px;margin:0 auto;width:100%}
+.hero{margin-bottom:var(--sp-6)}
+.hero h1{font-size:1.625rem;font-weight:800;letter-spacing:-.01em;margin:0 0 6px}
+.hero p{margin:0;color:var(--ink-2);font-size:.925rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:var(--sp-4) 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:.8rem;color:var(--ink-2)}
+.chip.is-on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;gap:var(--sp-4);grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--card);border-radius:var(--r-lg);padding:var(--sp-5);box-shadow:var(--shadow-1);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.card:hover{box-shadow:var(--shadow-2)}
+.card__top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card__time{font-size:.8rem;color:var(--ink-2)}
+.badge{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:4px 10px;font-size:.7rem;font-weight:700}
+.muted{color:var(--ink-2);font-size:.8rem}
+.prompt{font-size:.9rem;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta span{background:#f3f4f6;border-radius:6px;padding:4px 8px;font-size:.7rem;color:var(--ink-2)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{border-radius:10px;border:1px solid transparent;padding:10px 16px;min-height:44px;min-width:44px;font-size:.85rem;font-weight:700;cursor:pointer;background:#f3f4f6;color:var(--ink)}
+.btn--primary{background:var(--accent);color:#fff}
+.btn--primary:hover{background:var(--accent-600)}
+.btn--ghost{background:#fff;border-color:var(--line)}
+.btn--danger{background:#fff;color:var(--danger);border-color:#fecaca}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.drawer{position:fixed;inset:0;background:rgba(11,18,32,.45);backdrop-filter:blur(2px);display:none;z-index:40}
+.drawer.is-open{display:flex;justify-content:flex-end}
+.sheet{background:#fff;width:min(720px,100%);height:100%;padding:var(--sp-6);box-shadow:-12px 0 40px rgba(11,18,32,.18);display:flex;flex-direction:column;gap:var(--sp-5);overflow:auto}
+.sheet__head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sheet__title{font-size:1.25rem;font-weight:800}
+.close{background:#f3f4f6;border:0;border-radius:10px;width:44px;height:44px;cursor:pointer}
+.close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid2{display:grid;gap:var(--sp-6);grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.kv{display:grid;gap:10px;font-size:.875rem}
+.kv div{display:flex;gap:12px}
+.kv dt{color:var(--ink-2);min-width:96px}
+.kv dd{margin:0}
+.file{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.file + .file{margin-top:10px}
+.file__name{font-size:.85rem}
+@media (max-width:640px){main{padding:var(--sp-4)}.sheet{padding:var(--sp-4)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">🎵 SA3 <span>Studio</span></div>
+    <nav class="nav" id="nav">
+      <button data-page="generate">Generate</button>
+      <button data-page="history" class="active">History</button>
+      <button data-page="library">Library</button>
+    </nav>
+  </header>
+  <main>
+    <section class="page" id="page-history">
+      <div class="hero">
+        <h1>使用歷程</h1>
+        <p>快速回看過去的生成，點任一筆開啟側邊抽屜，接續使用。</p>
+      </div>
+      <div class="chips">
+        <button class="chip is-on">全部</button>
+        <button class="chip">音樂</button>
+        <button class="chip">音效</button>
+        <button class="chip">medium</button>
+        <button class="chip">今日</button>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card__top"><div class="card__time">2026-12-04 10:22</div><span class="badge">音樂</span></div>
+          <div class="prompt">corporate score, warm open confident resolved, D major, piano and strings…</div>
+          <div class="meta"><span>medium</span><span>10s</span><span>3 files</span></div>
+          <div class="actions"><button class="btn btn--primary" data-open="1">開啟明細</button><button class="btn btn--ghost">接續使用</button><button class="btn btn--ghost">匯出</button></div>
+        </article>
+        <article class="card">
+          <div class="card__top"><div class="card__time">2026-12-04 09:58</div><span class="badge">音效</span></div>
+          <div class="prompt">footsteps on gravel, then a door slamming</div>
+          <div class="meta"><span>sm-sfx</span><span>5s</span><span>2 files</span></div>
+          <div class="actions"><button class="btn btn--primary" data-open="1">開啟明細</button><button class="btn btn--ghost">接續使用</button><button class="btn btn--ghost">匯出</button></div>
+        </article>
+        <article class="card">
+          <div class="card__top"><div class="card__time">2026-12-03 18:41</div><span class="badge">Lo-fi</span></div>
+          <div class="prompt">lofi house loop, 120 BPM, warm bass, soft drums, vinyl crackle</div>
+          <div class="meta"><span>sm-music</span><span>12s</span><span>1 file</span></div>
+          <div class="actions"><button class="btn btn--primary" data-open="1">開啟明細</button><button class="btn btn--ghost">接續使用</button><button class="btn btn--ghost">匯出</button></div>
+        </article>
+      </div>
+    </section>
+    <section class="page" id="page-library">
+      <div class="hero"><h1>Library</h1><p>已完成檔案庫，可篩選、批次選取、批次刪除。</p></div>
+      <div class="chips"><button class="chip is-on">全部</button><button class="chip">企業形象</button><button class="chip">音效</button><button class="chip">Lo-fi</button><button class="chip">≤5s</button><button class="chip">6–15s</button></div>
+      <div class="grid">
+        <article class="card">
+          <div class="card__top"><div class="card__time">corporate_42_1796_1.wav</div><span class="badge">10s</span></div>
+          <div class="prompt">corporate score, warm open confident resolved…</div>
+          <div class="meta"><span>medium</span><span>seed 42</span></div>
+          <div class="actions"><label><input type="checkbox">選取</label><button class="btn btn--ghost">播放</button><button class="btn btn--ghost">接續使用</button></div>
+        </article>
+        <article class="card">
+          <div class="card__top"><div class="card__time">footsteps_7_1801_1.wav</div><span class="badge">5s</span></div>
+          <div class="prompt">footsteps on gravel, then a door slamming</div>
+          <div class="meta"><span>sm-sfx</span><span>seed 7</span></div>
+          <div class="actions"><label><input type="checkbox">選取</label><button class="btn btn--ghost">播放</button><button class="btn btn--ghost">接續使用</button></div>
+        </article>
+        <article class="card">
+          <div class="card__top"><div class="card__time">lofi_7_1805_1.wav</div><span class="badge">12s</span></div>
+          <div class="prompt">lofi house loop, 120 BPM, warm bass…</div>
+          <div class="meta"><span>sm-music</span><span>seed 7</span></div>
+          <div class="actions"><label><input type="checkbox">選取</label><button class="btn btn--ghost">播放</button><button class="btn btn--ghost">接續使用</button></div>
+        </article>
+      </div>
+    </section>
+    <section class="page" id="page-generate">
+      <div class="hero"><h1>Generate</h1><p>接續使用會把參數帶回本頁。</p></div>
+    </section>
+  </main>
+</div>
+<div class="drawer" id="drawer">
+  <aside class="sheet">
+    <div class="sheet__head">
+      <div>
+        <div class="muted">2026-12-04 10:22</div>
+        <div class="sheet__title">歷程明細</div>
+      </div>
+      <button class="close" data-close>×</button>
+    </div>
+    <div class="grid2">
+      <div>
+        <div class="muted">Prompt</div>
+        <p class="prompt" style="-webkit-line-clamp:unset">corporate score, warm open confident resolved, D major, piano and strings, all instruments from first bar, continuous ensemble, constant density, no minor colour</p>
+        <dl class="kv" style="margin-top:16px">
+          <div><dt>模型</dt><dd>medium</dd></div>
+          <div><dt>解碼器</dt><dd>same-l</dd></div>
+          <div><dt>長度</dt><dd>10s</dd></div>
+          <div><dt>Steps</dt><dd>8</dd></div>
+          <div><dt>CFG</dt><dd>1.0</dd></div>
+          <div><dt>Seed</dt><dd>42 / random</dd></div>
+        </dl>
+        <div class="actions" style="margin-top:20px"><button class="btn btn--primary">接續使用</button><button class="btn btn--ghost">匯出 JSON</button><button class="btn btn--ghost">匯出 CSV</button></div>
+      </div>
+      <div>
+        <div class="muted">產出檔案</div>
+        <div class="file"><div class="file__name">corporate_42_1796_1.wav</div><button class="btn btn--ghost">播放</button></div>
+        <div class="file"><div class="file__name">corporate_42_1796_2.wav</div><button class="btn btn--ghost">播放</button></div>
+        <div class="file"><div class="file__name">corporate_42_1796_3.wav</div><button class="btn btn--ghost">播放</button></div>
+      </div>
+    </div>
+  </aside>
+</div>
+<script>
+const drawer=document.getElementById('drawer');
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>drawer.classList.add('is-open')));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>drawer.classList.remove('is-open')));
+drawer.addEventListener('click',e=>{if(e.target===drawer)drawer.classList.remove('is-open')});
+const nav=document.getElementById('nav');
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.page').forEach(p=>p.style.display='none');document.getElementById('page-'+b.dataset.page).style.display='block';nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));});
+document.querySelector('#page-library').style.display='none';
+document.querySelector('#page-generate').style.display='none';
+</script>
+</body>
+</html>
