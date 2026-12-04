@@ -1062,6 +1062,8 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         repo_status = gr.Markdown(
             t("settings.repo_ok", script=rt["script_name"]) if rt else t("settings.repo_unset")
         )
+        hf_note = gr.Markdown(t("settings.hf_note"))
+        reg(hf_note, lambda lang: {"value": t("settings.hf_note", lang)})
         outdir_md = gr.Markdown(f"**{t('settings.output_dir')}**: `{OUTPUT_DIR}`")
         reg(outdir_md, lambda lang: {"value": f"**{t('settings.output_dir', lang)}**: `{OUTPUT_DIR}`"})
 

@@ -76,6 +76,7 @@
   "settings.repo_ok": "✅ Found {script} — ready to use.",
   "settings.repo_bad": "❌ Inference script not found. The path should point to optimized/mlx or optimized/tflite inside the upstream repo.",
   "settings.repo_unset": "Not configured. Run install.sh / install.ps1 first, or set the path manually.",
+  "settings.hf_note": "Hugging Face: medium model is gated. Accept the license at huggingface.co/stabilityai/stable-audio-3-medium, then run `uvx --from huggingface_hub hf auth login` (or enter a token during install.ps1).",
   "settings.output_dir": "Output directory",
   "settings.saved": "Saved.",
   "settings.mode": "Appearance",
