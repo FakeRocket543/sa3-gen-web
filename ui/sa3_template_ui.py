@@ -1007,8 +1007,8 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         reg(ltitle, lambda lang: {"value": f"### {t('library.title', lang)}\n{t('library.desc', lang)}"})
 
         lf = _filter_row("library")
-        files_cg = gr.CheckboxGroup(label="", choices=library_choices(), value=[])
-        reg(files_cg, lambda lang: {"choices": library_choices()})  # library_choices() re-reads at call time
+        files_cg = gr.CheckboxGroup(label=t("library.files"), choices=library_choices(), value=[])
+        reg(files_cg, lambda lang: {"label": t("library.files", lang), "choices": library_choices()})  # library_choices() re-reads at call time
 
         preview_md = gr.Markdown(f"**{t('library.preview')}**")
         reg(preview_md, lambda lang: {"value": f"**{t('library.preview', lang)}**"})

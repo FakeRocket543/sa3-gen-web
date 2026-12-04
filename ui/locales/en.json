@@ -82,5 +82,6 @@
   "settings.theme_section": "Theme",
   "settings.theme": "Color theme",
   "unit.seconds": "{n}s",
-  "files.count": "{n} file(s)"
+  "files.count": "{n} file(s)",
+  "library.files": "Files"
 }

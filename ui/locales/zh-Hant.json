@@ -82,5 +82,6 @@
   "settings.theme_section": "佈景主題",
   "settings.theme": "色系",
   "unit.seconds": "{n}s",
-  "files.count": "{n} 個檔案"
+  "files.count": "{n} 個檔案",
+  "library.files": "檔案"
 }
