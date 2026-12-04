@@ -4,4 +4,7 @@ __pycache__/
 .venv/
 node_modules/
 out/
+output/
 *.log
+settings.json
+.sa3-ui.env

@@ -25,7 +25,7 @@
 - 復古 80s：`retro 80s synthwave, analog synth, gated reverb drums, neon mood`
 
 ## 音效模板
-- 腳步與关门：`footsteps on gravel, then a door slamming`
+- 腳步與關門：`footsteps on gravel, then a door slamming`
 - 雨聲環境：`rain on roof, distant thunder, calm ambience`
 - 風聲空間：`wind ambience, soft gusts, open space`
 - 機械按鍵：`mechanical keyboard typing, crisp clicks`

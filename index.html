@@ -57,7 +57,7 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;color:var(--muted);
   <div class="hero-inner">
     <div class="kicker">Stable Audio 3 · SA3 · MLX · Apple Silicon</div>
     <h1>Stable Audio 3 超級研究教學<br><span style="color:var(--muted);font-size:.55em">操作方式、最佳實踐、參數與實測</span></h1>
-    <p class="lead">本頁整理 SA3（Stability AI Stable Audio 3）在 Apple Silicon 上的純 MLX 推論實作：三模型、三模式、完整參數、prompt 工程、LoRA 訓練、Web UI、Ableton 整合，以及本機實測數據與音檔範例。目標是讓你能從零開始穩定地产出可用配樂／音效，並知道每一個參數怎麼調、為什麼這樣調。</p>
+    <p class="lead">本頁整理 SA3（Stability AI Stable Audio 3）在 Apple Silicon 上的純 MLX 推論實作：三模型、三模式、完整參數、prompt 工程、LoRA 訓練、Web UI、Ableton 整合，以及本機實測數據與音檔範例。目標是讓你能從零開始穩定地產出可用配樂／音效，並知道每一個參數怎麼調、為什麼這樣調。</p>
     <div class="badges">
       <span class="badge">模型：sm-music / sm-sfx / medium</span>
       <span class="badge">模式：T2A / A2A / Inpaint / CFG</span>
@@ -161,8 +161,9 @@ footer{border-top:1px solid var(--line);padding:2rem 1.25rem;color:var(--muted);
 <section id="install">
 <h2>4. 安裝與環境</h2>
 <p>本實作使用 <span class="inline-code">uv</span> + Python 3.11 + MLX，Apple Silicon only。</p>
-<pre><code># 已有 repo（/Users/fl/projets/ace-step/bench/sa3_repo/optimized/mlx）
-cd /Users/fl/projets/ace-step/bench/sa3_repo/optimized/mlx
+<pre><code># 從上游 repo 安裝
+git clone https://github.com/Stability-AI/stable-audio-3.git
+cd stable-audio-3/optimized/mlx
 ./install.sh --python 3.11 -y
 # 或預下載 bundle
 ./install.sh --python 3.11 -y --download medium,sm-music,sm-sfx</code></pre>
@@ -264,7 +265,7 @@ cd /Users/fl/projets/ace-step/bench/sa3_repo/optimized/mlx
   <li>定義情緒與戲劇功能（正面、溫暖、自信、解題感、未來感）。</li>
   <li>選調性與 mode（D major、D Lydian/Mixolydian；避免 minor-mode colour）。</li>
   <li>控制編曲（避免 low drone、metallic tick、driving percussion、staccato bass）。</li>
-  <li>生成後驗收 key、低頻占比、onset density、5 秒音量範圍。</li>
+  <li>生成後驗收 key、低頻佔比、onset density、5 秒音量範圍。</li>
   <li>最後手動調 fader。</li>
 </ol>
 <h3>8.4 Prompt 範例</h3>
@@ -342,7 +343,7 @@ cd /Users/fl/projets/ace-step/bench/sa3_repo/optimized/mlx
   <li>48 kHz 重採樣 + loudnorm（目標 -16 LUFS）。</li>
   <li>手動調 fader；不要用自動增益掩蓋情緒問題。</li>
 </ol>
-<div class="callout">模型路由：SA3 生成主線 cue → 保留真实停頓 → ACE 只做必要編輯 → YuE2 只做有聲歌曲 → 人工試聽 → 48k + loudnorm -16 LUFS。</div>
+<div class="callout">模型路由：SA3 生成主線 cue → 保留真實停頓 → ACE 只做必要編輯 → YuE2 只做有聲歌曲 → 人工試聽 → 48k + loudnorm -16 LUFS。</div>
 </section>
 
 <section id="lora">
@@ -446,9 +447,9 @@ python3 ableton/insert_audio.py --watch /path/to/sa3/output/dir</code></pre>
     └── mlx/                    # .npz 權重（auto-download）</code></pre>
 <h3>來源</h3>
 <ul>
-  <li><span class="inline-code">/Users/fl/projets/ace-step/bench/sa3_repo/optimized/mlx/README.md</span></li>
+  <li>上游 stable-audio-3 程式碼與文件以 MIT 授權釋出（© Stability AI），本頁部分內容改編自其 README 與 docs。</li>
+  <li><span class="inline-code">https://github.com/Stability-AI/stable-audio-3/blob/main/optimized/mlx/README.md</span></li>
   <li><span class="inline-code">scripts/sa3_mlx.py</span>、<span class="inline-code">scripts/weights.py</span>、<span class="inline-code">scripts/test_all_configs.py</span>、<span class="inline-code">scripts/benchmark.py</span></li>
-  <li>GBrain：notes/soundtrack-model-selection-2026-11-28、projects/daqing-v21-bgm-2026-12-01、notes/daqian-bgm-sa3-versions-2026-12-03</li>
   <li>本機實測：M4 Max 128GB，2026-12-04</li>
 </ul>
 </section>
