@@ -78,6 +78,7 @@
   "settings.repo_unset": "尚未設定。請先執行 install.sh / install.ps1，或手動指定路徑。",
   "settings.output_dir": "輸出目錄",
   "settings.saved": "已儲存。",
+  "settings.mode": "外觀模式",
   "settings.theme_section": "佈景主題",
   "settings.theme": "色系",
   "unit.seconds": "{n}s",

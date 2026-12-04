@@ -88,6 +88,27 @@ def _venv_python(repo: Path) -> str | None:
 # persisted in settings.json.
 # ---------------------------------------------------------------------------
 
+def _hexmix(base: str, target: tuple, frac: float) -> str:
+    b = tuple(int(base[i:i + 2], 16) for i in (1, 3, 5))
+    return "#" + "".join(f"{round(c + (t - c) * frac):02x}" for c, t in zip(b, target))
+
+
+def _make_scale(base: str) -> list[str]:
+    """Derive an 11-stop 50..950 scale from a single 500-level base color."""
+    white, black = (255, 255, 255), (0, 0, 0)
+    light = {50: .90, 100: .78, 200: .62, 300: .44, 400: .24}
+    dark = {600: .16, 700: .32, 800: .48, 900: .62, 950: .74}
+    out = []
+    for step in (50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950):
+        if step == 500:
+            out.append(base.lower())
+        elif step < 500:
+            out.append(_hexmix(base, white, light[step]))
+        else:
+            out.append(_hexmix(base, black, dark[step]))
+    return out
+
+
 THEMES = {
     "fuchsia": {
         "label": {"en": "Fuchsia", "zh-Hant": "品紅"},
@@ -105,6 +126,18 @@ THEMES = {
         "label": {"en": "Forest", "zh-Hant": "森林"},
         "scale": ["#ecfdf5", "#d1fae5", "#a7f3d0", "#6ee7b7", "#34d399", "#10b981", "#059669", "#047857", "#065f46", "#064e3b", "#022c22"],
     },
+    "croq-red": {
+        "label": {"en": "Classic Red", "zh-Hant": "經典紅"},
+        "scale": _make_scale("#ca4053"),
+    },
+    "croq-honey": {
+        "label": {"en": "Honey Amber", "zh-Hant": "蜂蜜琥珀"},
+        "scale": _make_scale("#b16315"),
+    },
+    "croq-matcha": {
+        "label": {"en": "Matcha Latte", "zh-Hant": "抹茶拿鐵"},
+        "scale": _make_scale("#4f824f"),
+    },
 }
 DEFAULT_THEME = "fuchsia"
 _SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
@@ -113,6 +146,34 @@ _SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 def current_theme() -> str:
     theme = load_settings().get("theme")
     return theme if theme in THEMES else DEFAULT_THEME
+
+
+MODES = {
+    "system": {"en": "System", "zh-Hant": "跟隨系統"},
+    "light": {"en": "Light", "zh-Hant": "淺色"},
+    "dark": {"en": "Dark", "zh-Hant": "深色"},
+}
+DEFAULT_MODE = "system"
+
+# shared client-side applier: Gradio keys every brightness variable off
+# body.dark, so toggling the class is the whole job. Explicit modes win over
+# the system preference; "system" defers to it.
+MODE_APPLY_JS = (
+    "(m) => {"
+    " const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;"
+    " document.body.classList.toggle('dark', m === 'dark' || (m !== 'light' && sysDark));"
+    " return m; }"
+)
+
+
+def current_mode() -> str:
+    mode = load_settings().get("mode")
+    return mode if mode in MODES else DEFAULT_MODE
+
+
+def mode_choices(lang: str | None = None) -> list[tuple[str, str]]:
+    lang = lang or get_language()
+    return [(spec.get(lang) or spec["en"], key) for key, spec in MODES.items()]
 
 
 def theme_css() -> str:
@@ -166,7 +227,17 @@ def _probe_runtime_dir(repo: Path) -> dict | None:
             if env_py and Path(env_py).exists() and Path(env_py).is_relative_to(repo):
                 py = env_py
             py = py or _venv_python(repo) or (env_py if env_py and Path(env_py).exists() else None)
-            return {"repo": str(repo), "script": str(sp), "script_name": script, "python": py}
+            return {"repo": str(repo), "script": str(sp), "script_name": script, "python": py, "backend": "optimized"}
+    # Upstream PyTorch / CUDA runtime (Windows GPU capable).
+    sp = repo / "stable_audio_3" / PYTORCH_SCRIPT
+    if sp.exists():
+        env_py = os.environ.get("SA3_PYTHON")
+        py = None
+        if env_py and Path(env_py).exists() and Path(env_py).is_relative_to(repo):
+            py = env_py
+        venv_py = repo / ".venv" / ("Scripts" if os.name == "nt" else "bin") / ("python.exe" if os.name == "nt" else "python")
+        py = py or (str(venv_py) if venv_py.exists() else None) or (env_py if env_py and Path(env_py).exists() else None) or shutil.which("python") or shutil.which("python3")
+        return {"repo": str(repo), "script": str(sp), "script_name": PYTORCH_SCRIPT, "python": py, "backend": "pytorch"}
     return None
 
 
@@ -188,6 +259,7 @@ def check_runtime_path(path: str | os.PathLike) -> dict | None:
         hit = _probe_runtime_dir(repo / "optimized" / sub)
         if hit:
             return hit
+    # Upstream repo root may contain optimized/*; already covered above.
     return None
 
 
@@ -200,10 +272,20 @@ def resolve_runtime() -> dict | None:
     settings_repo = load_settings().get("sa3_repo")
     if settings_repo:
         candidates.append(settings_repo)
-    prefer = "mlx" if platform.system() == "Darwin" and platform.machine() == "arm64" else "tflite"
-    other = "tflite" if prefer == "mlx" else "mlx"
+    system = platform.system()
+    machine = platform.machine()
+    if system == "Darwin" and machine == "arm64":
+        prefer, other = "mlx", "tflite"
+    else:
+        prefer, other = "tflite", "mlx"
+
+    # Windows GPU path: prefer upstream PyTorch/CUDA when available.
+    if system == "Windows":
+        candidates.append(str(Path.home() / "stable-audio-3"))
     candidates.append(str(Path.home() / "stable-audio-3" / "optimized" / prefer))
     candidates.append(str(Path.home() / "stable-audio-3" / "optimized" / other))
+    if system != "Windows":
+        candidates.append(str(Path.home() / "stable-audio-3"))
     for cand in candidates:
         rt = check_runtime_path(cand)
         if rt:
@@ -488,6 +570,33 @@ INPAINT_RE = re.compile(r"^\s*\d+(?:\.\d+)?\s*,\s*\d+(?:\.\d+)?\s*$")
 
 def build_command(runtime, prompt, model, decoder, seconds, steps, seed, cfg, negative, sigma,
                   out_path, init_audio=None, inpaint=None):
+    backend = runtime.get("backend") or ("pytorch" if Path(runtime["script"]).name == "cli.py" else "optimized")
+    if backend == "pytorch":
+        model_map = {"sm-music": "small-music", "sm-sfx": "small-sfx", "medium": "medium"}
+        cmd = [runtime["python"], str(runtime["script"]),
+               "--model", model_map.get(model, model),
+               "-p", prompt,
+               "--duration", str(seconds),
+               "--steps", str(int(steps)),
+               "--cfg-scale", str(cfg),
+               "--seed", str(int(seed)),
+               "-o", str(out_path)]
+        if negative and negative.strip():
+            cmd += ["--negative-prompt", negative.strip()]
+        if init_audio:
+            cmd += ["--init-audio", str(init_audio)]
+            if inpaint:
+                start, end = [x.strip() for x in inpaint.split(",", 1)]
+                cmd += ["--inpaint-audio", str(init_audio),
+                        "--inpaint-start", start, "--inpaint-end", end]
+            elif sigma != 1.0:
+                cmd += ["--init-noise-level", str(sigma)]
+        elif sigma != 1.0:
+            cmd += ["--init-noise-level", str(sigma)]
+        else:
+            cmd += ["--init-noise-level", "1.0"]
+        return cmd
+
     cmd = [runtime["python"], str(runtime["script"]),
            "--prompt", prompt,
            "--dit", model,
@@ -758,7 +867,7 @@ def build_generate_tab(model_key, tab_label_key, desc_key, kind, default_seconds
         with gr.Row():
             seconds = gr.Slider(3, 120, value=default_seconds, step=1, label=t("gen.seconds"))
             il(seconds, "gen.seconds")
-            batch = gr.Slider(1, 6, value=1, step=1, label=t("gen.batch"))
+            batch = gr.Slider(1, 8, value=3, step=1, label=t("gen.batch"))
             il(batch, "gen.batch")
         refs["seconds"] = seconds
         refs["batch"] = batch
@@ -935,6 +1044,8 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         reg(theme_radio, lambda lang: {"label": t("settings.theme", lang), "choices": theme_choices(lang), "value": current_theme()})  # value restore: choices rebuild on lang switch must not clear selection
         theme_preview = gr.HTML(theme_preview_html())
         reg(theme_preview, lambda lang: {"value": theme_preview_html(lang)})
+        mode_radio = gr.Radio(choices=mode_choices(), value=current_mode(), label=t("settings.mode"))
+        reg(mode_radio, lambda lang: {"label": t("settings.mode", lang), "choices": mode_choices(lang), "value": current_mode()})
 
 
         rt = resolve_runtime()
@@ -1112,6 +1223,17 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         js="(theme) => { document.documentElement.dataset.theme = theme; return theme; }",
     )
 
+    def change_mode(mode):
+        if mode in MODES:  # same guard as change_theme: ignore choices-rebuild noise
+            save_settings({"mode": mode})
+
+    mode_radio.change(
+        fn=change_mode,
+        inputs=[mode_radio],
+        outputs=[],
+        js=MODE_APPLY_JS,
+    )
+
 
 
 
@@ -1146,6 +1268,16 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         inputs=[theme_boot],
         outputs=[],
         js="(t) => { if (t) { document.documentElement.dataset.theme = t; } return t; }",
+    )
+
+    # brightness mode is client-side too (body.dark class): same boot pattern.
+    mode_boot = gr.Textbox(visible=False, value="")
+    demo.load(fn=current_mode, inputs=[], outputs=[mode_boot])
+    mode_boot.change(
+        fn=lambda v: None,
+        inputs=[mode_boot],
+        outputs=[],
+        js="(m) => { if (!m) { return m; }" + MODE_APPLY_JS[len('(m) => {'):-len(' return m; }')] + " return m; }",
     )
 
 
