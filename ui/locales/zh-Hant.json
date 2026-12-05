@@ -78,11 +78,10 @@
   "settings.repo_unset": "尚未設定。請先執行 install.sh / install.ps1，或手動指定路徑。",
   "settings.hf_note": "Hugging Face：medium 模型為 gated。請先至 huggingface.co/stabilityai/stable-audio-3-medium 接受授權，再執行 `uvx --from huggingface_hub hf auth login`（或在 install.ps1 執行時貼上 token）。",
   "settings.output_dir": "輸出目錄",
-  "settings.saved": "已儲存。",
   "settings.mode": "外觀模式",
   "settings.theme_section": "佈景主題",
   "settings.theme": "色系",
   "unit.seconds": "{n}s",
-  "files.count": "{n} 個檔案",
-  "library.files": "檔案"
+  "library.files": "檔案",
+  "files.download": "下載"
 }

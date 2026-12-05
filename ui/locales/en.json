@@ -78,11 +78,10 @@
   "settings.repo_unset": "Not configured. Run install.sh / install.ps1 first, or set the path manually.",
   "settings.hf_note": "Hugging Face: medium model is gated. Accept the license at huggingface.co/stabilityai/stable-audio-3-medium, then run `uvx --from huggingface_hub hf auth login` (or enter a token during install.ps1).",
   "settings.output_dir": "Output directory",
-  "settings.saved": "Saved.",
   "settings.mode": "Appearance",
   "settings.theme_section": "Theme",
   "settings.theme": "Color theme",
   "unit.seconds": "{n}s",
-  "files.count": "{n} file(s)",
-  "library.files": "Files"
+  "library.files": "Files",
+  "files.download": "Download"
 }

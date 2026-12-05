@@ -908,7 +908,8 @@ def build_generate_tab(model_key, tab_label_key, desc_key, kind, default_seconds
 
         status = gr.Markdown("")
         player = gr.HTML(value=t("player.empty"))
-        download = gr.Files(label="Download")
+        download = gr.Files(label=t("files.download"))
+        il(download, "files.download")
         with gr.Accordion(t("gen.log"), open=False) as log_acc:
             reg(log_acc, lambda lang: {"label": t("gen.log", lang)})
             log = gr.Textbox(label=t("gen.log"), lines=10)
@@ -992,7 +993,8 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
             iv(d_generate, "history.regen_button")
             d_status = gr.Markdown("")
             d_player = gr.HTML(label="")
-            d_download = gr.Files(label="Download")
+            d_download = gr.Files(label=t("files.download"))
+            il(d_download, "files.download")
             with gr.Accordion(t("gen.log"), open=False) as d_log_acc:
                 reg(d_log_acc, lambda lang: {"label": t("gen.log", lang)})
                 d_log = gr.Textbox(label=t("gen.log"), lines=10)
@@ -1018,7 +1020,7 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
             iv(zip_btn, "library.download_zip")
             del_btn = gr.Button(t("library.delete"), variant="stop")
             iv(del_btn, "library.delete")
-        lib_status = gr.Markdown("")
+        lib_status = gr.Markdown("" if library_entries() else t("library.empty"))
         zip_file = gr.File(label="zip", interactive=False)
         with gr.Accordion(t("gen.log"), open=False) as lib_log_acc:
             reg(lib_log_acc, lambda lang: {"label": t("gen.log", lang)})
@@ -1157,12 +1159,13 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
     # --- library ---
     def refresh_library(style, model, length, keyword):
         recs = apply_filters(read_history(), style, model, length, keyword)
-        return library_update(recs), recs
+        empty = t("library.empty") if not library_entries(recs) else ""
+        return library_update(recs), recs, empty
 
     lf["apply"].click(
         fn=refresh_library,
         inputs=[lf["style"], lf["model"], lf["length"], lf["keyword"]],
-        outputs=[files_cg, l_filtered_state],
+        outputs=[files_cg, l_filtered_state, lib_status],
     )
 
     def preview_selected(paths):
