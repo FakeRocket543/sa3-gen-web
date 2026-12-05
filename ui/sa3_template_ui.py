@@ -299,7 +299,12 @@ def resolve_runtime() -> dict | None:
 
 
 def load_templates() -> dict:
-    raw = json.loads(TEMPLATES_FILE.read_text(encoding="utf-8"))
+    # A broken templates.json must not take the whole app down: degrade to an
+    # empty library instead of crashing at import time.
+    try:
+        raw = json.loads(TEMPLATES_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        raw = {}
     return {"music": list(raw.get("music", [])), "sfx": list(raw.get("sfx", []))}
 
 
@@ -654,7 +659,11 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
         if not init_audio:
             return "", [], t("status.inpaint_needs_audio", lang), "", *refresh()
 
+    if init_audio and not Path(init_audio).is_file():
+        return "", [], t("gen.init_audio_missing", lang), "", *refresh()
+
     batch_count = max(1, min(int(batch_count or 1), 8))
+    seconds = 10 if seconds is None else max(3, min(int(seconds), 120))
     ts = int(time.time())
     slug = _slugify(prompt)
     archive_dir = OUTPUT_DIR / "archive" / f"{ts}_{slug}"
@@ -671,7 +680,7 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
             init_audio_copy = None
 
     if seed_mode == "fixed":
-        base_seed = int(seed) if seed is not None else 42
+        base_seed = max(0, min(int(seed), 2**31 - 1)) if seed is not None else 42
         seeds = [base_seed + i for i in range(batch_count)]
     else:
         seeds = [random.randint(0, 2**31 - 1) for _ in range(batch_count)]

@@ -4,7 +4,8 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
 if [ -f "$REPO_ROOT/.sa3-ui.env" ]; then
   # shellcheck disable=SC1091
-  source "$REPO_ROOT/.sa3-ui.env"
+  # tr strips CR so a CRLF-re-saved env file cannot poison the paths.
+  source <(tr -d '\r' < "$REPO_ROOT/.sa3-ui.env")
 fi
 
 SA3_REPO="${SA3_REPO:-$HOME/stable-audio-3/optimized/tflite}"

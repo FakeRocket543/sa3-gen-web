@@ -83,5 +83,6 @@
   "settings.theme": "Color theme",
   "unit.seconds": "{n}s",
   "library.files": "Files",
-  "files.download": "Download"
+  "files.download": "Download",
+  "gen.init_audio_missing": "Reference audio file not found. Please upload it again."
 }
