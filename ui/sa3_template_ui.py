@@ -37,9 +37,12 @@ import gradio as gr
 from i18n import t, set_language, get_language, available_languages, language_names
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+# SA3_DATA_DIR relocates output/history/settings (tests and portable installs);
+# templates.json always ships with the code.
+PROJECT_ROOT = Path(os.environ.get("SA3_DATA_DIR", PROJECT_ROOT)).resolve()
 OUTPUT_DIR = (PROJECT_ROOT / "output").resolve()
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-TEMPLATES_FILE = PROJECT_ROOT / "templates.json"
+TEMPLATES_FILE = Path(__file__).resolve().parents[1] / "templates.json"
 SETTINGS_FILE = PROJECT_ROOT / "settings.json"
 HISTORY_FILE = OUTPUT_DIR / "history.jsonl"
 ARCHIVE_ROOT = OUTPUT_DIR / "archive"

@@ -8,3 +8,5 @@ output/
 *.log
 settings.json
 .sa3-ui.env
+test-results/
+test-artifacts/
