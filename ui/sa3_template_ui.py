@@ -24,6 +24,7 @@ import json
 import os
 import platform
 import random
+import sys
 import re
 import shutil
 import subprocess
@@ -303,7 +304,10 @@ def load_templates() -> dict:
     # empty library instead of crashing at import time.
     try:
         raw = json.loads(TEMPLATES_FILE.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
+    except (OSError, ValueError) as exc:
+        # Say so on stderr: a silent empty library is indistinguishable from
+        # "no templates installed" during troubleshooting.
+        print(f"WARNING: {TEMPLATES_FILE}: {exc} — continuing with no templates", file=sys.stderr)
         raw = {}
     return {"music": list(raw.get("music", [])), "sfx": list(raw.get("sfx", []))}
 
