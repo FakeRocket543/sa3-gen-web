@@ -4,12 +4,14 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Tests are ORDER-DEPENDENT: boot.spec → generate.spec → visual.spec run in
-// declaration order with a single worker against ONE shared Gradio server,
+// Tests are ORDER-DEPENDENT: boot.spec → continue.spec → generate.spec →
+// visual.spec run in declaration order (alphabetical file order) with a
+// single worker against ONE shared Gradio server,
 // whose state (history records, library files, settings) accumulates across
 // specs. visual.spec switches the UI language last, after the other specs
-// have run — and generate.spec relies on zh-Hant being the default language
-// of a fresh data dir (it matches zh-Hant strings like 生成 / 完成 N 個檔案).
+// have run — and continue.spec/generate.spec rely on zh-Hant being the
+// default language of a fresh data dir (they match zh-Hant strings like
+// 生成 / 完成 N 個檔案).
 // Do not reorder the specs or parallelize.
 
 const PORT = 7862;

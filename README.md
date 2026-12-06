@@ -45,8 +45,6 @@ Requirements: Python 3.11, uv, ~8 GB disk for model weights. Apple Silicon uses 
 
 **Settings** — interface language (English / 繁體中文, live switch), color theme (4 palettes, live preview), SA3 runtime path.
 
-**Known limitation** — "continue" from History does not restore reference audio / inpaint range: audio-to-audio and inpaint generations restart as plain text-to-audio.
-
 ## Configuration
 
 Runtime resolution order:
@@ -104,8 +102,6 @@ The sample WAVs in `assets/audio/` were generated locally with Stable Audio 3 an
 - **History / Library**：每次生成完整留存參數，可播放、接續生成、批次 zip 下載、批次刪除。
 - **本機執行**：Apple Silicon 走 MLX（Metal GPU），Windows/Linux 走 TFLite（CPU）。無雲端、無 API key。
 - **佈景主題**：4 組色系即時切換。
-
-已知限制：從 History「接續生成」不會還原參考音訊 / inpaint 範圍 —— audio-to-audio 與 inpaint 生成會以純 text-to-audio 重新開始。
 
 安裝見 [INSTALL.md](INSTALL.md)；深度教學（管線、參數、prompt 工程、實測數據）請用瀏覽器開啟 [`index.html`](index.html)。
 

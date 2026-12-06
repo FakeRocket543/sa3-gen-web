@@ -32,7 +32,11 @@ echo "→ Using runtime: $RUNTIME"
 # 4. Install runtime
 if [ "$RUNTIME" = "pytorch-gpu" ]; then
   cd "$SA3_REPO"
-  uv sync --extra ui --torch-backend cu126
+  # upstream-documented command: the pyproject already pins torch to the
+  # cu126 index on linux x86_64, so plain `uv sync` IS the CUDA install.
+  # (`uv sync` has no --torch-backend flag — that flag only exists on
+  # `uv pip install`; passing it here hard-errors.)
+  uv sync --extra ui
   RUNTIME_DIR="$SA3_REPO"
 elif [ "$RUNTIME" = "mlx" ]; then
   RUNTIME_DIR="$SA3_REPO/optimized/mlx"
@@ -44,7 +48,9 @@ else
   ./install.sh --python 3.11 -y
 fi
 
-# 5. Install UI extras into runtime venv (TFLite only; PyTorch already has gradio)
+# 5. Install UI extras into the optimized-runtime venv (mlx/tflite — both use
+# `uv venv --seed`, so pip exists; the pytorch-gpu venv already has gradio
+# via the `ui` extra)
 if [ "$RUNTIME" != "pytorch-gpu" ]; then
   "$RUNTIME_DIR/.venv/bin/python" -m pip install -q "gradio>=6" pillow soundfile
 fi

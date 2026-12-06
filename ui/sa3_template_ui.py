@@ -1005,6 +1005,11 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
                 d_seed_mode, d_seed = _seed_row()
             d_negative = gr.Textbox(label=t("gen.negative"), lines=2)
             il(d_negative, "gen.negative")
+            with gr.Row():
+                d_init_audio = gr.Audio(sources=["upload"], type="filepath", label=t("gen.init_audio"))
+                il(d_init_audio, "gen.init_audio")
+                d_inpaint = gr.Textbox(label=t("gen.inpaint"), placeholder=t("gen.inpaint_placeholder"), lines=1)
+                ivl(d_inpaint, label_key="gen.inpaint", ph_key="gen.inpaint_placeholder")
             d_generate = gr.Button(t("history.regen_button"), variant="primary")
             iv(d_generate, "history.regen_button")
             d_status = gr.Markdown("")
@@ -1136,12 +1141,21 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         outputs=[history_view, record_dd, h_filtered_state],
     )
 
+    def _archived_input_copy(r):
+        # generate() copies the reference audio into the archive as input.<ext>;
+        # restoring that copy is what makes a2a/inpaint continuable.
+        adir = r.get("archive_dir")
+        if not adir:
+            return None
+        copies = sorted(Path(adir).glob("input.*"))
+        return str(copies[0]) if copies else None
+
     def load_detail(key, records):
         r = next((x for x in records if record_key(x) == key), None)
         if not r:
             lang = get_language()
             return (t("history.no_selection", lang), "", "custom", "medium", "same-l", 10, 8, 1.0, 1.0,
-                    "random", 42, 1, "")
+                    "random", 42, 1, "", None, "")
         return (
             detail_html(r),
             r.get("prompt", ""),
@@ -1156,20 +1170,22 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
             int((r.get("seeds") or [42])[0]),
             max(1, min(int(r.get("batch_count") or 1), 8)),
             r.get("negative", "") or "",
+            _archived_input_copy(r),
+            r.get("inpaint") or "",
         )
 
     record_dd.change(
         fn=load_detail,
         inputs=[record_dd, h_filtered_state],
         outputs=[detail, d_prompt, d_template, d_model, d_decoder, d_seconds, d_steps, d_cfg, d_sigma,
-                 d_seed_mode, d_seed, d_batch, d_negative],
+                 d_seed_mode, d_seed, d_batch, d_negative, d_init_audio, d_inpaint],
     )
 
     def regen(prompt, tmpl, seconds, model, decoder, steps, seed_mode, seed, cfg, neg, sigma, batch,
-              h_style, h_model, h_length, h_keyword):
+              init_audio, inpaint, h_style, h_model, h_length, h_keyword):
         players, files, status, log, lib_upd = generate(
             prompt, tmpl, seconds, model, decoder, steps, seed_mode, seed, cfg, neg, sigma,
-            None, "", batch)
+            init_audio, inpaint, batch)
         # history outputs are recomputed here under the active filters
         recs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
         return (players, files, status, log, history_table_html(recs),
@@ -1178,7 +1194,8 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
     d_generate.click(
         fn=regen,
         inputs=[d_prompt, d_template, d_seconds, d_model, d_decoder, d_steps, d_seed_mode, d_seed,
-                d_cfg, d_negative, d_sigma, d_batch, hf["style"], hf["model"], hf["length"], hf["keyword"]],
+                d_cfg, d_negative, d_sigma, d_batch, d_init_audio, d_inpaint,
+                hf["style"], hf["model"], hf["length"], hf["keyword"]],
         outputs=[d_player, d_download, d_status, d_log, history_view, record_dd, h_filtered_state, files_cg],
     )
 

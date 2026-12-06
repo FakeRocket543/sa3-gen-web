@@ -78,7 +78,18 @@ if ($hasGpu -or $Backend -eq "gpu") {
   Ensure-HuggingFaceLogin
   Write-Host "→ Using Windows GPU (PyTorch/CUDA) route"
   Push-Location $Sa3Repo
-  uv sync --extra ui --torch-backend cu126
+  # `uv sync` has no --torch-backend flag (it exists only on `uv pip install`)
+  # — passing it hard-errors. And upstream's cu126 index is linux-x86_64-only
+  # (pyproject marker), so on Windows torch resolves from PyPI: the 216 MB
+  # CPU-only wheel. Sync first, then replace torch with the CUDA build from
+  # the PyTorch index, per upstream README's "CUDA Version" guidance.
+  # Keep the versions in sync with upstream pyproject.toml (torch==2.7.1).
+  # NOTE: a later plain `uv sync` reverts torch to the PyPI build — re-run
+  # the uv pip line afterwards if you ever re-sync.
+  uv sync --extra ui
+  uv pip install torch==2.7.1 torchaudio==2.7.1 `
+    --index-url https://download.pytorch.org/whl/cu126 `
+    --reinstall-package torch --reinstall-package torchaudio
   Pop-Location
   $runtimeDir = $Sa3Repo
   $venvPython = Join-Path $runtimeDir ".venv\Scripts\python.exe"
@@ -89,7 +100,7 @@ if ($hasGpu -or $Backend -eq "gpu") {
   .\install.bat
   Pop-Location
   $venvPython = Join-Path $runtimeDir ".venv\Scripts\python.exe"
-  & $venvPython -m pip install gradio pillow soundfile
+  & $venvPython -m pip install "gradio>=6" pillow soundfile
 }
 
 $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
