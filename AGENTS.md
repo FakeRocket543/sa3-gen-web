@@ -15,6 +15,19 @@ Windows+nvidia → upstream pytorch  (CUDA)        — fixed-by-inspection, neve
 anything else → optimized/tflite   (CPU)         — viable by inspection
 ```
 
+### Windows options matrix (researched 2026-12-06)
+
+| Route | Accelerator | Status | Wired into this UI? |
+|---|---|---|---|
+| tflite CPU (official) | CPU/XNNPACK | native Windows x64, py 3.10–3.13 wheels | ✅ yes |
+| pytorch CUDA (official) | NVIDIA | fixed-but-unverified | ✅ yes |
+| ComfyUI | NVIDIA (PyTorch) | community mainline — `Comfy-Org/stable-audio-3` repack has ~6× the downloads of the official repo | no — separate ecosystem |
+| SeasonAudio (.NET/ONNX) | CPU / **DirectML** / CUDA | community; the ONLY non-NVIDIA GPU path on Windows (DirectML covers AMD/Intel) | no — .NET lib, needs a host |
+| HOT-Step-CPP (GGUF/ONNX, C++) | CUDA/Vulkan/CPU | author measured GGUF faster + smaller than ONNX/TRT (5.8 vs 10.9 GB); it is a post-processing app, not a tool | no |
+| tensorRT (official) | NVIDIA | upstream runtime is Linux-only | no |
+
+Key facts: official ONNX weights DO exist in `stabilityai/stable-audio-3-optimized/onnx/` (23.5 GB, incl. fp8lin) but ship as **tensorRT build feedstock** — there is no official ONNX-Runtime inference implementation, "ONNX version" is half a product. **Windows-on-ARM is a vacuum**: tflite ships x64 wheels only and no other official route applies.
+
 **Hugging Face auth is only needed for the pytorch route.** Facts verified 2026-12-06:
 
 - `stabilityai/stable-audio-3-optimized` (weights for mlx/tflite) — **NOT gated**, anonymous download works
