@@ -19,7 +19,7 @@ Companions: the research/tutorial page [`index.html`](index.html) (zh-Hant) expl
 
 ## Install
 
-See [INSTALL.md](INSTALL.md). Short version:
+See [INSTALL.md](INSTALL.md) (humans) or [AGENTS.md](AGENTS.md) (AI-agent bootstrap: non-interactive paths, auth matrix, verification commands, known traps). Short version:
 
 ```bash
 # macOS / Linux

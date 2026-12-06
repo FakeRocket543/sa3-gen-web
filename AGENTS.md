@@ -1,0 +1,107 @@
+# AGENTS.md — agent install & operate guide
+
+Machine-oriented bootstrap guide for this repo (SA3 template-first Gradio UI). Written for AI agents performing unattended installation. Every claim here was verified against the upstream repo or this machine on 2026-12-06 — see `docs/REPORT-continue-and-installer-audit-2026-12-06.md` for evidence.
+
+## 1. What you are installing
+
+A Gradio web UI (`ui/sa3_template_ui.py`) that shells out to a **separately installed** Stable Audio 3 runtime. This repo contains no model code and no weights. The UI **requires Gradio >= 6** — on Gradio 5 it boots but audio players silently 404 (`/gradio_api/file=` URLs).
+
+## 2. Platform decision tree
+
+```
+macOS arm64  → optimized/mlx       (Metal GPU)   — verified working
+Linux+nvidia → upstream pytorch    (CUDA)        — viable after the fix below
+Windows+nvidia → upstream pytorch  (CUDA)        — fixed-by-inspection, never executed end-to-end
+anything else → optimized/tflite   (CPU)         — viable by inspection
+```
+
+**Hugging Face auth is only needed for the pytorch route.** Facts verified 2026-12-06:
+
+- `stabilityai/stable-audio-3-optimized` (weights for mlx/tflite) — **NOT gated**, anonymous download works
+- `stabilityai/stable-audio-3-medium` / `-small-music` (pytorch route) — **gated: auto**; user must click "Agree" on the HF page, then auth via `HF_TOKEN` env var or `uvx --from huggingface_hub hf auth login`
+
+## 3. Install
+
+### macOS arm64 (the verified path)
+
+```bash
+./install.sh    # clones upstream to ~/stable-audio-3, runs optimized/mlx/install.sh, writes .sa3-ui.env
+./run.sh        # serves http://127.0.0.1:7860
+```
+
+Non-interactive-safety notes for agents:
+
+- `install.sh` passes `-y` to the upstream installer (answers its uv prompt); the bundle "picker" is **non-blocking** — without `--download` it prints a note and weights auto-download on first generation instead.
+- Upstream venv is created with `uv venv --seed`, so `pip` exists inside it (the UI's step 5 depends on this).
+- To pre-download weights instead of first-use download (~8 GB): after install, run
+  `cd ~/stable-audio-3/optimized/mlx && ./install.sh --python 3.11 -y --download medium,sm-music,sm-sfx`
+
+### Linux + NVIDIA GPU
+
+```bash
+git clone https://github.com/Stability-AI/stable-audio-3.git ~/stable-audio-3
+cd ~/stable-audio-3 && uv sync --extra ui     # cu126 torch is the default on linux x86_64
+```
+
+then write `.sa3-ui.env` pointing at the repo root (see §5).
+
+**Never pass `--torch-backend` to `uv sync` — the flag does not exist there** (it belongs to `uv pip install`); it hard-errors. This repo's installers used to do exactly that and the GPU route never once ran. Already fixed in `install.sh`/`install.ps1` — do not reintroduce.
+
+### Windows
+
+`.\install.ps1` handles both routes. GPU-route caveats the agent must know:
+
+- PyPI's Windows torch wheel is **CPU-only** (216 MB vs 821 MB on Linux). `install.ps1` reinstalls torch/torchaudio from `https://download.pytorch.org/whl/cu126` after `uv sync` — without that step the "GPU route" is a CPU route.
+- A later plain `uv sync` **reverts** torch to the CPU wheel; the cu126 reinstall must be re-applied.
+- torch version pins (`==2.7.1`) must track upstream `pyproject.toml` — check for drift if upstream bumped.
+- This route has never been executed on a real Windows machine. Verify with `python -c "import torch; print(torch.cuda.is_available())"` inside the venv before claiming success.
+
+### TFLite (CPU fallback, all platforms)
+
+`optimized/tflite/install.sh` (POSIX) and `install.bat` (Windows) both exist upstream; the repo installers invoke them. Nothing agent-specific beyond the above.
+
+## 4. Runtime resolution (how the UI finds SA3)
+
+Order: `SA3_REPO`/`SA3_PYTHON` env ← `.sa3-ui.env` sourced by run scripts → `settings.json` `sa3_repo` → `~/stable-audio-3/optimized/<mlx|tflite>` platform default. A valid runtime dir either directly contains `scripts/sa3_mlx.py` or `scripts/sa3_tflite.py` (optimized), or is the upstream repo root with `stable_audio_3/cli.py` (pytorch). `.sa3-ui.env` format:
+
+```
+SA3_REPO=/path/to/stable-audio-3/optimized/mlx
+SA3_PYTHON=/path/to/stable-audio-3/optimized/mlx/.venv/bin/python
+```
+
+## 5. Verify the install (do all three)
+
+```bash
+# 1. boot check — server responds
+./run.sh &  sleep 8;  curl -sf -o /dev/null -w "%{http_code}\n" http://127.0.0.1:7860   # expect 200
+
+# 2. real generation smoke test (bypasses the UI, proves weights+runtime)
+cd ~/stable-audio-3/optimized/mlx
+.venv/bin/python scripts/sa3_mlx.py --prompt "test tone" --dit sm-music --decoder same-s \
+  --seconds 3 --steps 8 --seed 1 --out /tmp/sa3_smoke.wav   # expect exit 0, wav exists
+# (--dit choices are sm-music / sm-sfx / medium — the help text says "small" loosely)
+
+# 3. full UI E2E (boots isolated instance, real generations, 9 tests)
+cd <this repo> && npm install && npx playwright install chromium && npm test   # expect "9 passed"
+```
+
+E2E runtime resolution order for tests: `SA3_REPO`/`SA3_PYTHON` env → repo `settings.json` → `~/stable-audio-3/optimized/mlx`. Tests use an isolated `SA3_DATA_DIR` in /tmp — they never touch real `output/`. Tests are order-dependent (`boot → continue → generate → visual`, alphabetical, single worker) and the generation specs assume zh-Hant is the default UI language of a fresh data dir.
+
+## 6. Traps already stepped on — do not repeat
+
+- `uv sync --torch-backend` → hard error (see §3).
+- Windows PyPI torch = CPU-only (see §3).
+- `gradio>=6` is mandatory; `<6` degrades audio playback silently.
+- inpaint range must satisfy `0 <= start < end <= seconds`; init audio is trimmed/zero-padded to `--seconds` on the mlx backend.
+- σ (`--init-noise-level`) is spec'd 0.0–1.0 on the pytorch backend; the UI slider allows up to 2.0 for the optimized runtimes.
+- `run.bat` parsing: `.sa3-ui.env` must stay LF-only or be CR-stripped (run.bat already strips; do not "fix" the file to CRLF).
+- Backend probe: a directory containing only `optimized/` (a partial clone) is still a valid runtime for the UI — don't "repair" it by recloning.
+
+## 7. Data layout
+
+```
+output/archive/<epoch>_<slug>/   # per-generation: wavs + prompt.txt + meta.json + input.<ext> copy
+output/history.jsonl             # one record per generation (template/params/seeds/files)
+settings.json                    # theme/mode/language/sa3_repo — gitignored, per-machine
+SA3_DATA_DIR                     # env var relocating all of the above (tests, portable installs)
+```
