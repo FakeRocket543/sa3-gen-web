@@ -46,7 +46,7 @@ fi
 
 # 5. Install UI extras into runtime venv (TFLite only; PyTorch already has gradio)
 if [ "$RUNTIME" != "pytorch-gpu" ]; then
-  "$RUNTIME_DIR/.venv/bin/python" -m pip install -q gradio pillow soundfile
+  "$RUNTIME_DIR/.venv/bin/python" -m pip install -q "gradio>=6" pillow soundfile
 fi
 
 # 6. Write a local launcher config

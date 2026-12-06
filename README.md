@@ -45,6 +45,8 @@ Requirements: Python 3.11, uv, ~8 GB disk for model weights. Apple Silicon uses 
 
 **Settings** — interface language (English / 繁體中文, live switch), color theme (4 palettes, live preview), SA3 runtime path.
 
+**Known limitation** — "continue" from History does not restore reference audio / inpaint range: audio-to-audio and inpaint generations restart as plain text-to-audio.
+
 ## Configuration
 
 Runtime resolution order:
@@ -54,6 +56,17 @@ Runtime resolution order:
 3. `~/stable-audio-3/optimized/<mlx|tflite>` platform default
 
 Generated audio lands in `output/archive/<timestamp>_<slug>/` together with `prompt.txt` and `meta.json`, so every clip is reproducible. `output/` and `settings.json` are gitignored.
+
+## Development
+
+E2E tests (Playwright 1.64) live in `tests/e2e`:
+
+```bash
+npm install && npx playwright install chromium
+npm test
+```
+
+Tests boot the UI against an isolated data dir (fresh `SA3_DATA_DIR` in `/tmp` per run) — your real `output/` and `settings.json` are never touched. The generation test needs a working SA3 runtime (resolved from `SA3_REPO`/`SA3_PYTHON`, `settings.json`, or `~/stable-audio-3/optimized/mlx` — see `playwright.config.mjs`); boot/visual tests pass without one. Tests are order-dependent and run single-worker against one shared server.
 
 ## License stack — read before use
 
@@ -92,6 +105,10 @@ The sample WAVs in `assets/audio/` were generated locally with Stable Audio 3 an
 - **本機執行**：Apple Silicon 走 MLX（Metal GPU），Windows/Linux 走 TFLite（CPU）。無雲端、無 API key。
 - **佈景主題**：4 組色系即時切換。
 
+已知限制：從 History「接續生成」不會還原參考音訊 / inpaint 範圍 —— audio-to-audio 與 inpaint 生成會以純 text-to-audio 重新開始。
+
 安裝見 [INSTALL.md](INSTALL.md)；深度教學（管線、參數、prompt 工程、實測數據）請用瀏覽器開啟 [`index.html`](index.html)。
+
+E2E 測試：`npm install && npx playwright install chromium`，然後 `npm test`（Playwright 1.64）。測試使用隔離資料目錄，不會動到真正的 `output/`；生成測試需要可用的 SA3 runtime。
 
 授權注意：本 repo 為 MIT，但模型權重受 [Stability AI Community License](https://stability.ai/license) 約束（年營收 US$1M 以下免費、商用需註冊），T5Gemma 另有 [Gemma 條款](https://ai.google.dev/gemma/terms)。

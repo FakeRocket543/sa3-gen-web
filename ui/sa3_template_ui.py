@@ -162,12 +162,11 @@ DEFAULT_MODE = "system"
 # shared client-side applier: Gradio keys every brightness variable off
 # body.dark, so toggling the class is the whole job. Explicit modes win over
 # the system preference; "system" defers to it.
-MODE_APPLY_JS = (
-    "(m) => {"
+MODE_BODY_JS = (
     " const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;"
     " document.body.classList.toggle('dark', m === 'dark' || (m !== 'light' && sysDark));"
-    " return m; }"
 )
+MODE_APPLY_JS = "(m) => {" + MODE_BODY_JS + " return m; }"
 
 
 def current_mode() -> str:
@@ -648,26 +647,27 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
              negative, sigma, init_audio, inpaint, batch_count=1):
     lang = get_language()
     runtime = resolve_runtime()
-    refresh = (lambda: (history_table_html(), gr.update(choices=record_choices()), library_update()))
+    # returns (players, files, status, log, library update): history outputs
+    # are the caller's job — only callers know the active filters.
 
     if runtime is None or not runtime.get("python"):
-        return "", [], t("status.not_configured", lang), "", *refresh()
+        return "", [], t("status.not_configured", lang), "", library_update()
 
     tpl = TEMPLATE_BY_ID.get(template_id)
     if tpl and tpl.get("prompt") and not (prompt or "").strip():
         prompt = tpl["prompt"]
     if not (prompt or "").strip():
-        return "", [], t("status.empty_prompt", lang), "", *refresh()
+        return "", [], t("status.empty_prompt", lang), "", library_update()
 
     inpaint = (inpaint or "").strip()
     if inpaint:
         if not INPAINT_RE.match(inpaint):
-            return "", [], t("status.bad_inpaint", lang), "", *refresh()
+            return "", [], t("status.bad_inpaint", lang), "", library_update()
         if not init_audio:
-            return "", [], t("status.inpaint_needs_audio", lang), "", *refresh()
+            return "", [], t("status.inpaint_needs_audio", lang), "", library_update()
 
     if init_audio and not Path(init_audio).is_file():
-        return "", [], t("gen.init_audio_missing", lang), "", *refresh()
+        return "", [], t("gen.init_audio_missing", lang), "", library_update()
 
     batch_count = max(1, min(int(batch_count or 1), 8))
     seconds = 10 if seconds is None else max(3, min(int(seconds), 120))
@@ -735,12 +735,12 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
 
     log_text = "\n\n".join(logs)
     if not files:
-        return "", [], t("status.failed", lang), log_text, *refresh()
+        return "", [], t("status.failed", lang), log_text, library_update()
     if failed:
         status = t("status.partial", lang, ok=len(files), total=batch_count, failed=failed)
     else:
         status = t("status.done", lang, n=len(files))
-    return players_html(files), [str(f) for f in files], status, log_text, *refresh()
+    return players_html(files), [str(f) for f in files], status, log_text, library_update()
 
 
 # ---------------------------------------------------------------------------
@@ -805,7 +805,7 @@ def make_zip(paths) -> str | None:
     zpath = zdir / f"sa3_batch_{int(time.time())}.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for p in valid:
-            z.write(p, arcname=p.name)
+            z.write(p, arcname=f"{p.parent.name}/{p.name}")
     return str(zpath)
 
 
@@ -816,7 +816,7 @@ def make_zip(paths) -> str | None:
 LANG = get_language()
 
 
-def _filter_row(state_key):
+def _filter_row():
     """Build one filter row; returns dict of components. Caller wires events."""
     lang = get_language()
     with gr.Row():
@@ -963,7 +963,7 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         htitle = gr.Markdown(f"### {t('history.title')}\n{t('history.desc')}")
         reg(htitle, lambda lang: {"value": f"### {t('history.title', lang)}\n{t('history.desc', lang)}"})
 
-        hf = _filter_row("history")
+        hf = _filter_row()
         history_view = gr.HTML(history_table_html())
         reg(history_view, lambda lang: {"value": history_table_html(lang=lang)})  # history_table_html() re-reads file at call time
 
@@ -1024,7 +1024,7 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         ltitle = gr.Markdown(f"### {t('library.title')}\n{t('library.desc')}")
         reg(ltitle, lambda lang: {"value": f"### {t('library.title', lang)}\n{t('library.desc', lang)}"})
 
-        lf = _filter_row("library")
+        lf = _filter_row()
         files_cg = gr.CheckboxGroup(label=t("library.files"), choices=library_choices(), value=[])
         reg(files_cg, lambda lang: {"label": t("library.files", lang), "choices": library_choices()})  # library_choices() re-reads at call time
 
@@ -1102,18 +1102,23 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         )
 
         def make_gen_fn(mk):
-            def fn(prompt, tmpl, seconds, decoder, steps, seed_mode, seed, cfg, neg, sigma, init_audio, inpaint, batch):
-                players, files, status, log, hist_html, dd_upd, lib_upd = generate(
+            def fn(prompt, tmpl, seconds, decoder, steps, seed_mode, seed, cfg, neg, sigma, init_audio, inpaint, batch,
+                   h_style, h_model, h_length, h_keyword):
+                players, files, status, log, lib_upd = generate(
                     prompt, tmpl, seconds, mk, decoder, steps, seed_mode, seed, cfg, neg, sigma,
                     init_audio, inpaint, batch)
-                return players, files, status, log, hist_html, dd_upd, read_history(), lib_upd
+                # history outputs are recomputed here under the active filters
+                recs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
+                return (players, files, status, log, history_table_html(recs),
+                        gr.update(choices=record_choices(recs)), recs, lib_upd)
             return fn
 
         refs["btn"].click(
             fn=make_gen_fn(model_key),
             inputs=[refs["prompt"], refs["template"], refs["seconds"], refs["decoder"], refs["steps"],
                     refs["seed_mode"], refs["seed"], refs["cfg"], refs["negative"], refs["sigma"],
-                    refs["init_audio"], refs["inpaint"], refs["batch"]],
+                    refs["init_audio"], refs["inpaint"], refs["batch"],
+                    hf["style"], hf["model"], hf["length"], hf["keyword"]],
             outputs=[refs["player"], refs["download"], refs["status"], refs["log"],
                      history_view, record_dd, h_filtered_state, files_cg],
         )
@@ -1121,8 +1126,9 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
     # --- history ---
     def refresh_history_filters(style, model, length, keyword):
         recs = apply_filters(read_history(), style, model, length, keyword)
-        return (history_table_html(recs), gr.update(choices=record_choices(recs),
-                value=record_choices(recs)[0][1] if record_choices(recs) else None), recs)
+        choices = record_choices(recs)
+        return (history_table_html(recs), gr.update(choices=choices,
+                value=choices[0][1] if choices else None), recs)
 
     hf["apply"].click(
         fn=refresh_history_filters,
@@ -1148,7 +1154,7 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
             float(r.get("sigma", 1.0) or 1.0),
             "fixed" if r.get("seed_mode") == "fixed" else "random",
             int((r.get("seeds") or [42])[0]),
-            1,
+            max(1, min(int(r.get("batch_count") or 1), 8)),
             r.get("negative", "") or "",
         )
 
@@ -1159,16 +1165,20 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
                  d_seed_mode, d_seed, d_batch, d_negative],
     )
 
-    def regen(prompt, tmpl, seconds, model, decoder, steps, seed_mode, seed, cfg, neg, sigma, batch):
-        players, files, status, log, hist_html, dd_upd, lib_upd = generate(
+    def regen(prompt, tmpl, seconds, model, decoder, steps, seed_mode, seed, cfg, neg, sigma, batch,
+              h_style, h_model, h_length, h_keyword):
+        players, files, status, log, lib_upd = generate(
             prompt, tmpl, seconds, model, decoder, steps, seed_mode, seed, cfg, neg, sigma,
             None, "", batch)
-        return players, files, status, log, hist_html, dd_upd, read_history(), lib_upd
+        # history outputs are recomputed here under the active filters
+        recs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
+        return (players, files, status, log, history_table_html(recs),
+                gr.update(choices=record_choices(recs)), recs, lib_upd)
 
     d_generate.click(
         fn=regen,
         inputs=[d_prompt, d_template, d_seconds, d_model, d_decoder, d_steps, d_seed_mode, d_seed,
-                d_cfg, d_negative, d_sigma, d_batch],
+                d_cfg, d_negative, d_sigma, d_batch, hf["style"], hf["model"], hf["length"], hf["keyword"]],
         outputs=[d_player, d_download, d_status, d_log, history_view, record_dd, h_filtered_state, files_cg],
     )
 
@@ -1204,21 +1214,25 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
 
     zip_btn.click(fn=zip_selected, inputs=[files_cg], outputs=[zip_file, lib_status, lib_log])
 
-    def delete_files(paths, style, model, length, keyword):
+    def delete_files(paths, style, model, length, keyword, h_style, h_model, h_length, h_keyword):
         lang = get_language()
         if not paths:
             recs = apply_filters(read_history(), style, model, length, keyword)
+            hrecs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
             return (library_update(recs), recs, t("library.confirm_none", lang), "", None,
-                    history_table_html(), gr.update(choices=record_choices()), read_history())
+                    history_table_html(hrecs), gr.update(choices=record_choices(hrecs)), hrecs)
         removed = delete_selected(paths)
         recs = apply_filters(read_history(), style, model, length, keyword)
+        # history outputs honor the history tab's own filters, not the library's
+        hrecs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
         log_text = t("library.delete_log", lang) + "\n" + "\n".join(removed) if removed else ""
         return (library_update(recs), recs, t("library.deleted", lang, n=len(removed)), log_text, None,
-                history_table_html(), gr.update(choices=record_choices()), read_history())
+                history_table_html(hrecs), gr.update(choices=record_choices(hrecs)), hrecs)
 
     del_btn.click(
         fn=delete_files,
-        inputs=[files_cg, lf["style"], lf["model"], lf["length"], lf["keyword"]],
+        inputs=[files_cg, lf["style"], lf["model"], lf["length"], lf["keyword"],
+                hf["style"], hf["model"], hf["length"], hf["keyword"]],
         outputs=[files_cg, l_filtered_state, lib_status, lib_log, preview, history_view, record_dd, h_filtered_state],
     )
 
@@ -1259,6 +1273,7 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
 
 
 
+    # language is server-global by design: single-user local app, one active language at a time
     def change_language(lang):
         set_language(lang)
         save_settings({"language": lang})
@@ -1299,7 +1314,7 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         fn=lambda v: None,
         inputs=[mode_boot],
         outputs=[],
-        js="(m) => { if (!m) { return m; }" + MODE_APPLY_JS[len('(m) => {'):-len(' return m; }')] + " return m; }",
+        js="(m) => { if (!m) { return m; }" + MODE_BODY_JS + " return m; }",
     )
 
 

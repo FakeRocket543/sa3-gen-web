@@ -1,4 +1,4 @@
 # UI dependencies — install into the SA3 runtime venv (install.sh does this).
-gradio>=5.0
+gradio>=6
 pillow
 soundfile
