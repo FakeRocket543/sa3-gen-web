@@ -11,7 +11,8 @@ A Gradio web UI (`ui/sa3_template_ui.py`) that shells out to a **separately inst
 ```
 macOS arm64  → optimized/mlx       (Metal GPU)   — verified working
 Linux+nvidia → upstream pytorch    (CUDA)        — viable after the fix below
-Windows+nvidia → upstream pytorch  (CUDA)        — fixed-by-inspection, never executed end-to-end
+Windows+nvidia → upstream pytorch  (CUDA)        — VERIFIED 2026-12-07: RTX 4080
+ Laptop, torch 2.7.1+cu126, real generation OK
 anything else → optimized/tflite   (CPU)         — viable by inspection
 ```
 
@@ -20,7 +21,7 @@ anything else → optimized/tflite   (CPU)         — viable by inspection
 | Route | Accelerator | Status | Wired into this UI? |
 |---|---|---|---|
 | tflite CPU (official) | CPU/XNNPACK | native Windows x64, py 3.10–3.13 wheels | ✅ yes |
-| pytorch CUDA (official) | NVIDIA | fixed-but-unverified | ✅ yes |
+| pytorch CUDA (official) | NVIDIA | ✅ verified end-to-end 2026-12-07 | ✅ yes |
 | ComfyUI | NVIDIA (PyTorch) | community mainline — `Comfy-Org/stable-audio-3` repack has ~6× the downloads of the official repo | no — separate ecosystem |
 | SeasonAudio (.NET/ONNX) | CPU / **DirectML** / CUDA | community; the ONLY non-NVIDIA GPU path on Windows (DirectML covers AMD/Intel) | no — .NET lib, needs a host |
 | HOT-Step-CPP (GGUF/ONNX, C++) | CUDA/Vulkan/CPU | author measured GGUF faster + smaller than ONNX/TRT (5.8 vs 10.9 GB); it is a post-processing app, not a tool | no |
@@ -67,7 +68,8 @@ then write `.sa3-ui.env` pointing at the repo root (see §5).
 - PyPI's Windows torch wheel is **CPU-only** (216 MB vs 821 MB on Linux). `install.ps1` reinstalls torch/torchaudio from `https://download.pytorch.org/whl/cu126` after `uv sync` — without that step the "GPU route" is a CPU route.
 - A later plain `uv sync` **reverts** torch to the CPU wheel; the cu126 reinstall must be re-applied.
 - torch version pins (`==2.7.1`) must track upstream `pyproject.toml` — check for drift if upstream bumped.
-- This route has never been executed on a real Windows machine. Verify with `python -c "import torch; print(torch.cuda.is_available())"` inside the venv before claiming success.
+- **Verified end-to-end 2026-12-07** (Win11, RTX 4080 Laptop 12GB, driver 621.47): `torch.cuda.is_available()=True`, real `small-music` generation via `stable_audio_3/cli.py` produced a valid WAV in ~3s on GPU; UI boots on :7860. The tflite CPU route also passed the full Playwright suite (9/9) on the same machine.
+- HF gate lesson: `hf auth whoami` succeeding does NOT prove repo access — all three `stable-audio-3-*` repos are `gated:auto` and 403 until the account clicks "Agree" on each repo page. Verify with an actual `hf_hub_download`, not the API metadata.
 
 ### TFLite (CPU fallback, all platforms)
 

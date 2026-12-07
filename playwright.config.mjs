@@ -68,14 +68,14 @@ if (!python || !fs.existsSync(python)) {
 
 const quote = (p) => `"${String(p).replace(/"/g, '\\"')}"`;
 
-const dataDir = process.env.SA3_E2E_DATA_DIR || `/tmp/sa3_pw_e2e_${Date.now()}`;
+const dataDir = process.env.SA3_E2E_DATA_DIR || path.join(os.tmpdir(), `sa3_pw_e2e_${Date.now()}`);
 
-const envPrefix = [
-  repo ? `SA3_REPO=${quote(repo)}` : null,
-  python ? `SA3_PYTHON=${quote(python)}` : null,
-  `SA3_DATA_DIR=${quote(dataDir)}`,
-  `GRADIO_SERVER_PORT=${PORT}`,
-].filter(Boolean).join(' ');
+const serverEnv = {
+  SA3_DATA_DIR: dataDir,
+  GRADIO_SERVER_PORT: String(PORT),
+};
+if (repo) serverEnv.SA3_REPO = repo;
+if (python) serverEnv.SA3_PYTHON = python;
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -94,7 +94,8 @@ export default defineConfig({
   webServer: {
     // Isolated data dir: tests never touch the real output/, history.jsonl,
     // or settings.json. Fresh dir per run.
-    command: `${envPrefix} ${quote(launchPython)} ui/sa3_template_ui.py`,
+    command: `${quote(launchPython)} ui/sa3_template_ui.py`,
+    env: serverEnv,
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
     timeout: 60_000,

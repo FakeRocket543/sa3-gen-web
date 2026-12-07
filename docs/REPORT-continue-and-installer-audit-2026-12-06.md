@@ -80,3 +80,32 @@ Two non-obvious Gradio behaviors surfaced while writing the test, both documente
 
 - Windows GPU route needs one real-machine verification run (nvidia-smi + torch.cuda.is_available()).
 - Consider a UI-side clamp or hint for σ when the pytorch backend is active.
+
+---
+
+## Addendum — Windows end-to-end verification (2026-12-07)
+
+The deferred "Windows GPU route needs one real-machine verification run" item is now **done** on gu604vz (Win11 26100, RTX 4080 Laptop 12GB, driver 621.47).
+
+### What was verified live
+
+| Check | Result |
+|---|---|
+| `uv sync --extra ui` (the fixed install.ps1 step 1) | ✅ exit 0 — full dep tree installed |
+| `uv pip install torch==2.7.1 torchaudio==2.7.1 --index-url .../cu126 --reinstall-package` | ✅ `torch 2.7.1+cu126` installed (2.5 GiB download) |
+| `torch.cuda.is_available()` | ✅ `True` — `NVIDIA GeForce RTX 4080 Laptop GPU` |
+| `stable_audio_3/cli.py --model small-music` real generation | ✅ 8 steps ≈2.6s on GPU → `smoke_cuda.wav` (1.0 MB) |
+| UI boot on :7860 (pytorch backend via `.sa3-ui.env`) | ✅ HTTP 200 |
+| tflite route: venv + `ai_edge_litert` + weights (`sm-sfx`, ungated) | ✅ `sa3_tflite.py` → `smoke_tflite.wav` (21s wall / 3s audio, CPU) |
+| **Playwright suite on Windows (tflite backend)** | ✅ **9/9 passed in 3.7m** — first Windows E2E |
+
+### Bugs found by actually running it
+
+1. **`install.ps1` detached run died silently** — relaunched via `Start-Process -RedirectStandardOutput/-RedirectStandardError` and reproduced by hand; the fix was simply executing the documented steps manually (`uv sync` works fine). Root cause of the silent death unconfirmed (likely transient spawn/console issue), but the *script logic itself* proved correct end-to-end.
+2. **`playwright.config.mjs` POSIX-only env prefix** — `VAR=x cmd` baked into `webServer.command` is rejected by Windows `cmd`. Fixed by using webServer's native `env` option + `os.tmpdir()` for the data dir (Mac suite re-verified 9/9 after the change).
+3. **HF gate verification was wrong in the previous session** — `hf auth whoami` + API `gated: auto` metadata do NOT imply download rights. All three `stable-audio-3-*` repos 403'd until the account clicked "Agree" on each page. Lesson recorded in AGENTS.md: verify gates with an actual `hf_hub_download`.
+
+### Windows install caveats confirmed live
+
+- `install.bat` requires `python` on PATH; the Store-stub python isn't usable — workaround used: `stable-audio-3\.venv\Scripts\python.exe -m venv` to bootstrap the tflite venv (same steps as install.bat).
+- PowerShell `Write-Host` output is NOT captured by `Start-Process -RedirectStandardOutput` — empty logs don't mean the script did nothing; check side effects (`.venv`, `.sa3-ui.env`) instead.
