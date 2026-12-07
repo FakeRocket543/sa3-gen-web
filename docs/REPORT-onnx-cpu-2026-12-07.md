@@ -60,6 +60,32 @@ Cannot parse data from external tensors ... tensor: /Constant_output_0
 - Working test harness left on the machine: `C:\Users\felix\sa3-onnx-test\`
   (Program.cs uses FromFiles; Models/ has junctions to `C:\Users\felix\sa3-onnx\{small-sfx,medium}`).
 
+## Retry round — official ONNX weights (same day, later)
+
+Retried with **official** `stabilityai/stable-audio-3-optimized/onnx/` files
+(ungated) instead of the SeasonEngine-converted bundle:
+
+| Combination | Result |
+|---|---|
+| official small-sfx (`dit_fp16.onnx` + `same-s/dec_bf16_limiter.onnx` + `t5gemma/encoder.onnx`) | model **loads** in ORT (init ~28 s), then **same decoder latent-length bug** — proves Blocker 1 is in SeasonAudio code, not the weights |
+| official medium `dit_fp16.onnx` (4 MB graph + 2.9 GB `.data`) | ✅ **loads in ORT 1.32** — official export has external initializers but zero external Constant tensors, unlike the SeasonEngine export that ORT rejects |
+| official `same-l/dec_fp16_limiter.onnx` | ❌ custom op `samel:diff_attn_swa` not registered — official SAME-L decoder cannot run on vanilla ORT |
+| official medium DiT + SeasonEngine `same-l/dec_dynamic_triton_swa.onnx` | test staged, not yet run (terminal session died mid-retry) |
+
+Note the official onnx/ tree also has precision variants per model
+(`dit.onnx`/`dit_bf16.onnx`/`dit_fp16.onnx`/`dit_fp8*.onnx`, `dec/enc_*_limiter.onnx`,
+`legacy/` subdirs) — the earlier "23.5 GB feedstock" description undersells it;
+these look like a real multi-precision ONNX release, just without a runtime.
+
+### Bonus discovery: official `cpu-amx/` engines
+
+The same repo ships **`cpu-amx/`** — Stability's own torch-free C++/Intel-AMX
+inference engines (`.so` + weight blobs, bf16/int8 DiT/decoder/encoder/T5).
+**Linux x86-64 only, requires AMX (Xeon Sapphire Rapids/EMR, `amx_tile`+`amx_int8`+`amx_bf16`)**;
+non-AMX CPUs fall back to fp32-class speed and the README says rebuild from
+`optimized/cpu-amx/build/` for other ISAs. i9-13900H has no AMX → not applicable
+to gu604vz, but it IS the official answer for Xeon CPU servers.
+
 ## AVX2 / AVX-512 answer
 
 - i9-13900H has AVX2 and AVX-512; ONNX Runtime CPU EP picks kernels via CPUID automatically
