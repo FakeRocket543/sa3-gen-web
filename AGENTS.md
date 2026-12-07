@@ -23,7 +23,7 @@ anything else → optimized/tflite   (CPU)         — viable by inspection
 | tflite CPU (official) | CPU/XNNPACK | native Windows x64, py 3.10–3.13 wheels | ✅ yes |
 | pytorch CUDA (official) | NVIDIA | ✅ verified end-to-end 2026-12-07 | ✅ yes |
 | ComfyUI | NVIDIA (PyTorch) | community mainline — `Comfy-Org/stable-audio-3` repack has ~6× the downloads of the official repo | no — separate ecosystem |
-| SeasonAudio (.NET/ONNX) | CPU / **DirectML** / CUDA | community; the ONLY non-NVIDIA GPU path on Windows (DirectML covers AMD/Intel) | no — .NET lib, needs a host |
+| SeasonAudio (.NET/ONNX) | CPU / **DirectML** / CUDA | ❌ tested 2026-12-07 on i9-13900H: broken — small-* decoder latent-length bug, medium DiT external-data rejected by ORT (see `docs/REPORT-onnx-cpu-2026-12-07.md`) | no — .NET lib, needs a host |
 | HOT-Step-CPP (GGUF/ONNX, C++) | CUDA/Vulkan/CPU | author measured GGUF faster + smaller than ONNX/TRT (5.8 vs 10.9 GB); it is a post-processing app, not a tool | no |
 | tensorRT (official) | NVIDIA | upstream runtime is Linux-only | no |
 
@@ -111,6 +111,8 @@ E2E runtime resolution order for tests: `SA3_REPO`/`SA3_PYTHON` env → repo `se
 - σ (`--init-noise-level`) is spec'd 0.0–1.0 on the pytorch backend; the UI slider allows up to 2.0 for the optimized runtimes.
 - `run.bat` parsing: `.sa3-ui.env` must stay LF-only or be CR-stripped (run.bat already strips; do not "fix" the file to CRLF).
 - Backend probe: a directory containing only `optimized/` (a partial clone) is still a valid runtime for the UI — don't "repair" it by recloning.
+- On Windows WDDM laptops `nvidia-smi` reports `0 MiB / 0%` even while PyTorch CUDA is actively computing — it cannot see WDDM compute apps. Verify GPU use via torch (`torch.cuda.is_available()`, tensor `.device`) or Windows `\GPU Engine(*)\Utilization Percentage` counters, never nvidia-smi alone.
+- pytorch `cli.py` runs one process per output file — each seed pays full model-load + T5-encode cost again (~2 min/seed for medium on RTX 4080 Laptop; the 8-step DiT sampling itself is only ~2 s). Perceived "slow CUDA" is reload overhead, not compute.
 
 ## 7. Data layout
 
