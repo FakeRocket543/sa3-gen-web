@@ -84,5 +84,10 @@
   "unit.seconds": "{n}s",
   "library.files": "Files",
   "files.download": "Download",
-  "gen.init_audio_missing": "Reference audio file not found. Please upload it again."
+  "gen.init_audio_missing": "Reference audio file not found. Please upload it again.",
+  "gen.cancel": "Cancel",
+  "gen.seed_num": "Seed value",
+  "gen.advanced_hint": "These are model parameters — when in doubt, keep the defaults. Higher steps = slower but potentially finer detail; CFG controls how closely the prompt is followed.",
+  "status.progress": "⏳ Generating {i}/{total} (seed {seed} · {elapsed}s) {detail}",
+  "library.confirm_delete": "Delete the selected files? This cannot be undone."
 }

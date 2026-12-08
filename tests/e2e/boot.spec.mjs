@@ -7,8 +7,8 @@ test.describe('boot & layout', () => {
   test('app hydrates with all tabs and no skeletons', async ({ page }) => {
     await page.goto('/');
     // Gradio shows a 1.4s skeleton placeholder before hydration
-    await expect(page.getByRole('tab', { name: 'Generate' })).toBeVisible({ timeout: 30_000 });
-    for (const name of ['History', 'Library', 'Settings']) {
+    await expect(page.getByRole('tab', { name: '生成' })).toBeVisible({ timeout: 30_000 });
+    for (const name of ['歷程', '音檔庫', '設定']) {
       await expect(page.getByRole('tab', { name })).toBeVisible();
     }
     for (const re of SUBTABS) {
@@ -22,7 +22,7 @@ test.describe('boot & layout', () => {
 
   test('batch defaults to 3, seconds slider exists', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('tab', { name: 'Generate' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('tab', { name: '生成' })).toBeVisible({ timeout: 30_000 });
     const numbers = page.locator('input[type="number"]');
     await expect(numbers).toHaveCount(2);
     await expect(numbers.nth(0)).toHaveValue(/^\d+$/); // seconds

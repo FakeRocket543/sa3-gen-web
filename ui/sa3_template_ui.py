@@ -113,37 +113,31 @@ def _make_scale(base: str) -> list[str]:
     return out
 
 
+# Dual-hue theme families: each theme carries a primary base plus a shifted
+# secondary base (the croq.date pattern — primary × terracotta × tint × accent
+# conversing instead of one flat hue everywhere). Scales are derived, so a
+# theme is two hex values of hand-tuned intent.
+def _theme(label_en, label_zh, base, secondary):
+    return {
+        "label": {"en": label_en, "zh-Hant": label_zh},
+        "scale": _make_scale(base),
+        "secondary_scale": _make_scale(secondary),
+    }
+
+
 THEMES = {
-    "fuchsia": {
-        "label": {"en": "Fuchsia", "zh-Hant": "品紅"},
-        "scale": ["#fdf4ff", "#fae8ff", "#f5d0fe", "#f0abfc", "#e879f9", "#d946ef", "#c026d3", "#a21caf", "#86198f", "#701a75", "#4a044e"],
-    },
-    "ocean": {
-        "label": {"en": "Ocean", "zh-Hant": "海洋"},
-        "scale": ["#f0f9ff", "#e0f2fe", "#bae6fd", "#7dd3fc", "#38bdf8", "#0ea5e9", "#0284c7", "#0369a1", "#075985", "#0c4a6e", "#082f49"],
-    },
-    "sunset": {
-        "label": {"en": "Sunset", "zh-Hant": "日落"},
-        "scale": ["#fffbeb", "#fef3c7", "#fde68a", "#fcd34d", "#fbbf24", "#f59e0b", "#d97706", "#b45309", "#92400e", "#78350f", "#451a03"],
-    },
-    "forest": {
-        "label": {"en": "Forest", "zh-Hant": "森林"},
-        "scale": ["#ecfdf5", "#d1fae5", "#a7f3d0", "#6ee7b7", "#34d399", "#10b981", "#059669", "#047857", "#065f46", "#064e3b", "#022c22"],
-    },
-    "croq-red": {
-        "label": {"en": "Classic Red", "zh-Hant": "經典紅"},
-        "scale": _make_scale("#ca4053"),
-    },
-    "croq-honey": {
-        "label": {"en": "Honey Amber", "zh-Hant": "蜂蜜琥珀"},
-        "scale": _make_scale("#b16315"),
-    },
-    "croq-matcha": {
-        "label": {"en": "Matcha Latte", "zh-Hant": "抹茶拿鐵"},
-        "scale": _make_scale("#4f824f"),
-    },
+    # croq editorial family — muted, warm, sophisticated; croq-red IS the
+    # croq.date primary (202 64 83) with its terracotta primary-2 (184 86 60).
+    "croq-red": _theme("Classic Red", "經典紅", "#ca4053", "#b8563c"),
+    "croq-honey": _theme("Honey Amber", "蜂蜜琥珀", "#b16315", "#8a6d3b"),
+    "croq-matcha": _theme("Matcha Latte", "抹茶拿鐵", "#4f824f", "#8a6d3b"),
+    "croq-teal": _theme("Celadon", "青瓷", "#2f9e8f", "#3d7a8c"),
+    "croq-clay": _theme("Clay", "陶土", "#b8563c", "#ca4053"),
+    # brighter generic pair, desaturated one notch from the old tailwind scales
+    "ocean": _theme("Ocean", "海洋", "#2563eb", "#0891b2"),
+    "sunset": _theme("Sunset", "日落", "#d97706", "#c2410c"),
 }
-DEFAULT_THEME = "fuchsia"
+DEFAULT_THEME = "croq-red"
 _SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
 
 
@@ -189,6 +183,8 @@ def theme_css() -> str:
         decls = []
         for step, hexv in zip(_SCALE_STEPS, spec["scale"]):
             decls.append(f"--primary-{step}:{hexv}")
+        for step, hexv in zip(_SCALE_STEPS, spec["secondary_scale"]):
+            decls.append(f"--secondary-{step}:{hexv}")
         mid = spec["scale"][5]   # 500
         dark = spec["scale"][6]  # 600
         decls.append(f"--color-accent:{mid}")
@@ -197,6 +193,9 @@ def theme_css() -> str:
         decls.append(f"--button-primary-background-fill-hover:{dark}")
         body = ";".join(decls)
         parts.append(f'html[data-theme="{key}"], html[data-theme="{key}"] .dark{{{body}}}')
+    # Native controls (especially the <audio> player) follow color-scheme;
+    # without this they stay glaring white in dark mode.
+    parts.append("body.dark{color-scheme:dark}")
     return "\n".join(parts)
 
 
@@ -209,13 +208,17 @@ def theme_preview_html(lang: str | None = None) -> str:
     chips_per = []
     for key, spec in THEMES.items():
         label = spec["label"].get(lang or get_language()) or spec["label"]["en"]
-        chips = "".join(
-            f'<div style="width:22px;height:22px;border-radius:6px;background:{c};border:1px solid rgba(127,127,127,.3)"></div>'
-            for c in spec["scale"][3:9]
-        )
+
+        def chip(c):
+            return (f'<div style="width:20px;height:20px;border-radius:6px;background:{c};'
+                    f'border:1px solid rgba(127,127,127,.3)"></div>')
+
+        primary = "".join(chip(c) for c in spec["scale"][3:9])
+        secondary = "".join(chip(c) for c in spec["secondary_scale"][4:8])
         chips_per.append(
-            f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">'
-            f'<div style="min-width:70px;font-size:13px">{esc(label)}</div>{chips}</div>'
+            f'<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">'
+            f'<div style="min-width:82px;font-size:13px">{esc(label)}</div>{primary}'
+            f'<div style="width:4px"></div>{secondary}</div>'
         )
     return "".join(chips_per)
 
@@ -635,39 +638,62 @@ def _slugify(text, limit=40):
     return "".join(c if c.isalnum() else "_" for c in text.lower())[:limit].strip("_") or "out"
 
 
-def _run_one(runtime, cmd, timeout):
-    proc = subprocess.run(cmd, cwd=runtime["repo"], capture_output=True, text=True, timeout=timeout)
-    log = "cmd:\n" + " ".join(cmd) + "\n\n" + (proc.stdout or "")
-    if proc.stderr:
-        log += "\n[stderr]\n" + proc.stderr
-    return proc.returncode, log
+def _tail_line(path, limit=110):
+    """Last live fragment of a subprocess log — tqdm redraws with \\r, so the
+    displayable progress is whatever follows the final carriage return."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, 2)
+            size = f.tell()
+            f.seek(max(0, size - 4096))
+            data = f.read().decode("utf-8", "ignore")
+    except OSError:
+        return ""
+    lines = [
+        ln.strip()
+        for ln in data.replace("\r", "\n").splitlines()
+        # our own trailing metadata is archival, not progress — never display it
+        if ln.strip() and not ln.startswith("# cmd:") and not ln.startswith("# exit code:")
+    ]
+    if not lines:
+        return ""
+    return lines[-1][:limit]
 
 
 def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, seed, cfg,
              negative, sigma, init_audio, inpaint, batch_count=1):
+    """Generator: yields (players, files, status, log, library update) —
+    a live progress tuple per poll tick while each seed's subprocess runs,
+    and the final result tuple at the end. Cancellation (client navigates
+    away or the cancel event fires) closes this generator; the finally block
+    then kills the in-flight subprocess so no orphan keeps burning GPU."""
     lang = get_language()
     runtime = resolve_runtime()
-    # returns (players, files, status, log, library update): history outputs
-    # are the caller's job — only callers know the active filters.
+    # history outputs are the caller's job — only callers know the active filters.
 
     if runtime is None or not runtime.get("python"):
-        return "", [], t("status.not_configured", lang), "", library_update()
+        yield "", [], t("status.not_configured", lang), "", library_update(), True
+        return
 
     tpl = TEMPLATE_BY_ID.get(template_id)
     if tpl and tpl.get("prompt") and not (prompt or "").strip():
         prompt = tpl["prompt"]
     if not (prompt or "").strip():
-        return "", [], t("status.empty_prompt", lang), "", library_update()
+        yield "", [], t("status.empty_prompt", lang), "", library_update(), True
+        return
 
     inpaint = (inpaint or "").strip()
     if inpaint:
         if not INPAINT_RE.match(inpaint):
-            return "", [], t("status.bad_inpaint", lang), "", library_update()
+            yield "", [], t("status.bad_inpaint", lang), "", library_update(), True
+            return
         if not init_audio:
-            return "", [], t("status.inpaint_needs_audio", lang), "", library_update()
+            yield "", [], t("status.inpaint_needs_audio", lang), "", library_update(), True
+            return
 
     if init_audio and not Path(init_audio).is_file():
-        return "", [], t("gen.init_audio_missing", lang), "", library_update()
+        yield "", [], t("gen.init_audio_missing", lang), "", library_update(), True
+        return
 
     batch_count = max(1, min(int(batch_count or 1), 8))
     seconds = 10 if seconds is None else max(3, min(int(seconds), 120))
@@ -703,44 +729,87 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
 
     files, logs, failed = [], [], 0
     timeout = max(600, float(seconds or 10) * 30)
-    for i, seed_i in enumerate(seeds):
-        suffix = f"{slug}_{seed_i}_{ts}_{i+1}" if batch_count > 1 else f"{slug}_{seed_i}_{ts}"
-        out_path = archive_dir / f"{suffix}.wav"
-        cmd = build_command(runtime, prompt, model, decoder, seconds, steps, seed_i, cfg,
-                            negative, sigma, out_path, init_audio, inpaint or None)
-        try:
-            code, log = _run_one(runtime, cmd, timeout)
-        except subprocess.TimeoutExpired:
-            code, log = 1, f"cmd:\n{' '.join(cmd)}\n\n[timeout after {timeout:.0f}s]"
-        logs.append(log)
-        if code != 0 or not out_path.exists():
-            failed += 1
-            continue
-        files.append(out_path)
 
-    if files:
-        append_history({
-            "ts": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ts)),
-            "prompt": prompt,
-            "template": template_id,
-            "model": model, "decoder": decoder,
-            "seconds": seconds, "steps": steps, "cfg": cfg,
-            "negative": negative, "sigma": sigma,
-            "seed_mode": seed_mode, "seeds": seeds,
-            "batch_count": batch_count,
-            "inpaint": inpaint or None,
-            "archive_dir": str(archive_dir),
-            "files": [str(f) for f in files],
-        })
+    def progress_status(i, seed_i, elapsed):
+        detail = _tail_line(archive_dir / f"run_{i + 1}.log")
+        return t("status.progress", lang, i=i + 1, total=len(seeds), seed=seed_i,
+                 elapsed=elapsed, detail=detail)
+
+    try:
+        for i, seed_i in enumerate(seeds):
+            suffix = f"{slug}_{seed_i}_{ts}_{i+1}" if batch_count > 1 else f"{slug}_{seed_i}_{ts}"
+            out_path = archive_dir / f"{suffix}.wav"
+            cmd = build_command(runtime, prompt, model, decoder, seconds, steps, seed_i, cfg,
+                                negative, sigma, out_path, init_audio, inpaint or None)
+            # output goes to a file, not a pipe: a pipe nobody drains deadlocks
+            # the child once the 64k buffer fills, and the file doubles as the
+            # live progress source via _tail_line.
+            log_path = archive_dir / f"run_{i + 1}.log"
+            code = 1
+            with log_path.open("w", encoding="utf-8") as lf:
+                # note: the command line is intentionally NOT written up front —
+                # before the subprocess produces output the tail would show the
+                # ugly cmd echo instead of real progress. It is appended with
+                # the exit code after the run instead.
+                proc = subprocess.Popen(cmd, cwd=runtime["repo"], stdout=lf, stderr=subprocess.STDOUT)
+                t0 = time.time()
+                try:
+                    while proc.poll() is None:
+                        if time.time() - t0 > timeout:
+                            proc.kill()
+                            lf.write(f"\n[timeout after {timeout:.0f}s]\n")
+                            break
+                        yield (players_html(files), [str(f) for f in files],
+                               progress_status(i, seed_i, int(time.time() - t0)),
+                               "", gr.update(), False)
+                        time.sleep(2)
+                    code = proc.wait()
+                finally:
+                    # cancel path: GeneratorExit lands at the yield above —
+                    # make sure the subprocess dies with us.
+                    if proc.poll() is None:
+                        proc.kill()
+                        proc.wait()
+                lf.write(f"\n# exit code: {proc.returncode}\n# cmd: {' '.join(cmd)}\n")
+            try:
+                logs.append(log_path.read_text(encoding="utf-8", errors="ignore"))
+            except OSError:
+                logs.append(f"cmd:\n{' '.join(cmd)}\n\n[log file missing]")
+            if code != 0 or not out_path.exists():
+                failed += 1
+                continue
+            files.append(out_path)
+            # seed finished — publish it immediately so the user can press play
+            # while the remaining seeds are still rendering.
+            yield (players_html(files), [str(f) for f in files],
+                   progress_status(i, seed_i, int(time.time() - t0)),
+                   "", gr.update(), False)
+    finally:
+        # even a cancelled/partial batch is real output the user may want
+        if files:
+            append_history({
+                "ts": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ts)),
+                "prompt": prompt,
+                "template": template_id,
+                "model": model, "decoder": decoder,
+                "seconds": seconds, "steps": steps, "cfg": cfg,
+                "negative": negative, "sigma": sigma,
+                "seed_mode": seed_mode, "seeds": seeds,
+                "batch_count": batch_count,
+                "inpaint": inpaint or None,
+                "archive_dir": str(archive_dir),
+                "files": [str(f) for f in files],
+            })
 
     log_text = "\n\n".join(logs)
     if not files:
-        return "", [], t("status.failed", lang), log_text, library_update()
+        yield "", [], t("status.failed", lang), log_text, library_update(), True
+        return
     if failed:
         status = t("status.partial", lang, ok=len(files), total=batch_count, failed=failed)
     else:
         status = t("status.done", lang, n=len(files))
-    return players_html(files), [str(f) for f in files], status, log_text, library_update()
+    yield players_html(files), [str(f) for f in files], status, log_text, library_update(), True
 
 
 # ---------------------------------------------------------------------------
@@ -857,7 +926,15 @@ def _seed_row():
             "label": t("gen.seed", lang),
             "choices": [(t("gen.seed.random", lang), "random"), (t("gen.seed.fixed", lang), "fixed")],
         })
-        seed = gr.Number(value=42, label="Seed", precision=0)
+        # the number box is a no-op in random mode — start disabled and only
+        # enable while "fixed" is selected, so nobody types into a dead input
+        seed = gr.Number(value=42, label=t("gen.seed_num"), precision=0, interactive=False)
+        il(seed, "gen.seed_num")
+    seed_mode.change(
+        fn=lambda mode: gr.update(interactive=(mode == "fixed")),
+        inputs=[seed_mode],
+        outputs=[seed],
+    )
     return seed_mode, seed
 
 
@@ -891,6 +968,8 @@ def build_generate_tab(model_key, tab_label_key, desc_key, kind, default_seconds
 
         with gr.Accordion(t("gen.advanced"), open=False) as adv:
             reg(adv, lambda lang: {"label": t("gen.advanced", lang)})
+            adv_hint = gr.Markdown(f"<small>{t('gen.advanced_hint')}</small>")
+            reg(adv_hint, lambda lang: {"value": f"<small>{t('gen.advanced_hint', lang)}</small>"})
             with gr.Row():
                 decoder = gr.Dropdown(choices=["same-s", "same-l"],
                                       value="same-l" if model_key == "medium" else "same-s",
@@ -918,12 +997,20 @@ def build_generate_tab(model_key, tab_label_key, desc_key, kind, default_seconds
                 ivl(inpaint, label_key="gen.inpaint", ph_key="gen.inpaint_placeholder")
             refs["init_audio"], refs["inpaint"] = init_audio, inpaint
 
-        btn = gr.Button(t("gen.button"), variant="primary")
-        iv(btn, "gen.button")
+        with gr.Row():
+            btn = gr.Button(t("gen.button"), variant="primary", scale=3)
+            iv(btn, "gen.button")
+            cancel = gr.Button(t("gen.cancel"), variant="stop", scale=1)
+            iv(cancel, "gen.cancel")
         refs["btn"] = btn
+        refs["cancel"] = cancel
 
         status = gr.Markdown("")
         player = gr.HTML(value=t("player.empty"))
+        # registered so the empty-state text follows language switches; the
+        # cost is that a switch resets the player area, which is transient
+        # content anyway (files survive in downloads/history)
+        reg(player, lambda lang: {"value": t("player.empty", lang)})
         download = gr.Files(label=t("files.download"))
         il(download, "files.download")
         with gr.Accordion(t("gen.log"), open=False) as log_acc:
@@ -1010,8 +1097,11 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
                 il(d_init_audio, "gen.init_audio")
                 d_inpaint = gr.Textbox(label=t("gen.inpaint"), placeholder=t("gen.inpaint_placeholder"), lines=1)
                 ivl(d_inpaint, label_key="gen.inpaint", ph_key="gen.inpaint_placeholder")
-            d_generate = gr.Button(t("history.regen_button"), variant="primary")
-            iv(d_generate, "history.regen_button")
+            with gr.Row():
+                d_generate = gr.Button(t("history.regen_button"), variant="primary", scale=3)
+                iv(d_generate, "history.regen_button")
+                d_cancel = gr.Button(t("gen.cancel"), variant="stop", scale=1)
+                iv(d_cancel, "gen.cancel")
             d_status = gr.Markdown("")
             d_player = gr.HTML(label="")
             d_download = gr.Files(label=t("files.download"))
@@ -1055,20 +1145,32 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         stitle = gr.Markdown(f"### {t('settings.title')}")
         reg(stitle, lambda lang: {"value": f"### {t('settings.title', lang)}"})
 
+        # DROPDOWNS, NOT RADIOS — this is load-bearing. Gradio 6 radio groups
+        # in lazily-mounted tabs can settle to first-choice during hydration
+        # races and emit spurious events carrying that wrong value, which used
+        # to overwrite the user's persisted settings (the settings-corruption
+        # bug). A dropdown is a single-value control: no multi-input group
+        # dynamics, no reset-to-first failure mode.
         lang_names = language_names()
-        lang_radio = gr.Radio(
+        lang_radio = gr.Dropdown(
             choices=[(lang_names.get(code, code), code) for code in available_languages()],
             value=get_language(), label=t("settings.language"),
         )
-        il(lang_radio, "settings.language")  # choices stay self-named; label translates
+        # full-state render (choices + value) so registry re-renders can never
+        # leave the client showing a selection that diverges from settings.json
+        reg(lang_radio, lambda lang: {
+            "label": t("settings.language", lang),
+            "choices": [(language_names().get(code, code), code) for code in available_languages()],
+            "value": get_language(),
+        })
 
         stheme = gr.Markdown(f"### {t('settings.theme_section')}")
         reg(stheme, lambda lang: {"value": f"### {t('settings.theme_section', lang)}"})
-        theme_radio = gr.Radio(choices=theme_choices(), value=current_theme(), label=t("settings.theme"))
+        theme_radio = gr.Dropdown(choices=theme_choices(), value=current_theme(), label=t("settings.theme"))
         reg(theme_radio, lambda lang: {"label": t("settings.theme", lang), "choices": theme_choices(lang), "value": current_theme()})  # value restore: choices rebuild on lang switch must not clear selection
         theme_preview = gr.HTML(theme_preview_html())
         reg(theme_preview, lambda lang: {"value": theme_preview_html(lang)})
-        mode_radio = gr.Radio(choices=mode_choices(), value=current_mode(), label=t("settings.mode"))
+        mode_radio = gr.Dropdown(choices=mode_choices(), value=current_mode(), label=t("settings.mode"))
         reg(mode_radio, lambda lang: {"label": t("settings.mode", lang), "choices": mode_choices(lang), "value": current_mode()})
 
 
@@ -1109,16 +1211,22 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         def make_gen_fn(mk):
             def fn(prompt, tmpl, seconds, decoder, steps, seed_mode, seed, cfg, neg, sigma, init_audio, inpaint, batch,
                    h_style, h_model, h_length, h_keyword):
-                players, files, status, log, lib_upd = generate(
-                    prompt, tmpl, seconds, mk, decoder, steps, seed_mode, seed, cfg, neg, sigma,
-                    init_audio, inpaint, batch)
-                # history outputs are recomputed here under the active filters
-                recs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
-                return (players, files, status, log, history_table_html(recs),
-                        gr.update(choices=record_choices(recs)), recs, lib_upd)
+                # pass-through generator: re-yield every progress tick from
+                # generate(), expanding the tuple with history outputs computed
+                # under the active filters.
+                for players, files, status, log, lib_upd, is_final in generate(
+                        prompt, tmpl, seconds, mk, decoder, steps, seed_mode, seed, cfg, neg, sigma,
+                        init_audio, inpaint, batch):
+                    if not is_final:
+                        yield (players, files, status, log,
+                               gr.update(), gr.update(), gr.update(), gr.update())
+                        continue
+                    recs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
+                    yield (players, files, status, log, history_table_html(recs),
+                           gr.update(choices=record_choices(recs)), recs, lib_upd)
             return fn
 
-        refs["btn"].click(
+        gen_event = refs["btn"].click(
             fn=make_gen_fn(model_key),
             inputs=[refs["prompt"], refs["template"], refs["seconds"], refs["decoder"], refs["steps"],
                     refs["seed_mode"], refs["seed"], refs["cfg"], refs["negative"], refs["sigma"],
@@ -1127,6 +1235,9 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
             outputs=[refs["player"], refs["download"], refs["status"], refs["log"],
                      history_view, record_dd, h_filtered_state, files_cg],
         )
+        # cancel stops iteration at the next tick; the in-flight subprocess is
+        # killed by the generator's finally, seeds already rendered stay usable
+        refs["cancel"].click(fn=None, inputs=None, outputs=None, cancels=[gen_event])
 
     # --- history ---
     def refresh_history_filters(style, model, length, keyword):
@@ -1183,21 +1294,26 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
 
     def regen(prompt, tmpl, seconds, model, decoder, steps, seed_mode, seed, cfg, neg, sigma, batch,
               init_audio, inpaint, h_style, h_model, h_length, h_keyword):
-        players, files, status, log, lib_upd = generate(
-            prompt, tmpl, seconds, model, decoder, steps, seed_mode, seed, cfg, neg, sigma,
-            init_audio, inpaint, batch)
-        # history outputs are recomputed here under the active filters
-        recs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
-        return (players, files, status, log, history_table_html(recs),
-                gr.update(choices=record_choices(recs)), recs, lib_upd)
+        for players, files, status, log, lib_upd, is_final in generate(
+                prompt, tmpl, seconds, model, decoder, steps, seed_mode, seed, cfg, neg, sigma,
+                init_audio, inpaint, batch):
+            if not is_final:
+                yield (players, files, status, log,
+                       gr.update(), gr.update(), gr.update(), gr.update())
+                continue
+            # history outputs are recomputed here under the active filters
+            recs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
+            yield (players, files, status, log, history_table_html(recs),
+                   gr.update(choices=record_choices(recs)), recs, lib_upd)
 
-    d_generate.click(
+    regen_event = d_generate.click(
         fn=regen,
         inputs=[d_prompt, d_template, d_seconds, d_model, d_decoder, d_steps, d_seed_mode, d_seed,
                 d_cfg, d_negative, d_sigma, d_batch, d_init_audio, d_inpaint,
                 hf["style"], hf["model"], hf["length"], hf["keyword"]],
         outputs=[d_player, d_download, d_status, d_log, history_view, record_dd, h_filtered_state, files_cg],
     )
+    d_cancel.click(fn=None, inputs=None, outputs=None, cancels=[regen_event])
 
     # --- library ---
     def refresh_library(style, model, length, keyword):
@@ -1233,6 +1349,9 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
 
     def delete_files(paths, style, model, length, keyword, h_style, h_model, h_length, h_keyword):
         lang = get_language()
+        if paths == ["__cancelled__"]:
+            # user backed out of the confirm dialog — leave everything untouched
+            return (gr.update(),) * 8
         if not paths:
             recs = apply_filters(read_history(), style, model, length, keyword)
             hrecs = apply_filters(read_history(), h_style, h_model, h_length, h_keyword)
@@ -1246,11 +1365,22 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
         return (library_update(recs), recs, t("library.deleted", lang, n=len(removed)), log_text, None,
                 history_table_html(hrecs), gr.update(choices=record_choices(hrecs)), hrecs)
 
+    # destructive batch op: confirm first. The js pre-step runs before the
+    # server call; cancelling swaps in a sentinel the server no-ops on. Text
+    # is baked at build time in the active language (single-user local app).
+    _del_js = (
+        "(paths, ...rest) => {"
+        " if (!paths || !paths.length) return [paths, ...rest];"
+        f" if (window.confirm({json.dumps(t('library.confirm_delete'))})) return [paths, ...rest];"
+        " return [['__cancelled__'], ...rest];"
+        "}"
+    )
     del_btn.click(
         fn=delete_files,
         inputs=[files_cg, lf["style"], lf["model"], lf["length"], lf["keyword"],
                 hf["style"], hf["model"], hf["length"], hf["keyword"]],
         outputs=[files_cg, l_filtered_state, lib_status, lib_log, preview, history_view, record_dd, h_filtered_state],
+        js=_del_js,
     )
 
     # --- settings ---
@@ -1265,11 +1395,20 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
 
     repo_btn.click(fn=save_repo_path, inputs=[repo_path], outputs=[repo_status])
 
+    # PERSISTENCE WIRING USES .input, NOT .change — this is load-bearing.
+    # .change fires for ANY value mutation including client-side resets during
+    # registry re-renders and lazy tab mounts; those spurious events used to
+    # persist first-choice values over the user's real settings on mere page
+    # load (theme snapped back to the first theme, language flipped). .input
+    # only fires on genuine user interaction, so load-time noise can no longer
+    # corrupt settings.json. (The radio→dropdown conversion is the other
+    # half of the fix: it removes the reset-to-first failure mode itself, so
+    # even a spurious event can only ever carry the correct value.)
     def change_theme(theme):
-        if theme in THEMES:  # guard: ignore spurious change events from choices rebuilds
+        if theme in THEMES:  # guard: ignore values outside the theme list
             save_settings({"theme": theme})
 
-    theme_radio.change(
+    theme_radio.input(
         fn=change_theme,
         inputs=[theme_radio],
         outputs=[],
@@ -1277,10 +1416,10 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
     )
 
     def change_mode(mode):
-        if mode in MODES:  # same guard as change_theme: ignore choices-rebuild noise
+        if mode in MODES:  # same guard as change_theme
             save_settings({"mode": mode})
 
-    mode_radio.change(
+    mode_radio.input(
         fn=change_mode,
         inputs=[mode_radio],
         outputs=[],
@@ -1292,11 +1431,13 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
 
     # language is server-global by design: single-user local app, one active language at a time
     def change_language(lang):
+        if lang not in available_languages():
+            return [gr.update() for _ in I18N_REGISTRY]
         set_language(lang)
         save_settings({"language": lang})
         return [gr.update(**fn(lang)) for _, fn in I18N_REGISTRY]
 
-    lang_radio.change(
+    lang_radio.input(
         fn=change_language,
         inputs=[lang_radio],
         outputs=[comp for comp, _ in I18N_REGISTRY],
@@ -1348,4 +1489,7 @@ if __name__ == "__main__":
                 share=False,
                 allowed_paths=[str(OUTPUT_DIR)],
                 head=BOOT_HEAD,
-                theme=gr.themes.Soft(primary_hue="fuchsia", secondary_hue="cyan", neutral_hue="slate"))
+                # base hue family must match the default theme: anything the
+                # data-theme overrides don't reach (label chips, focus rings
+                # rendered before boot JS, ...) otherwise leaks the launch hue
+                theme=gr.themes.Soft(primary_hue="red", secondary_hue="orange", neutral_hue="slate"))

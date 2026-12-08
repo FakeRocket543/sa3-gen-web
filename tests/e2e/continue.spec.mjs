@@ -11,7 +11,7 @@ test.describe('continue restores reference audio / inpaint', () => {
   test('a2a+inpaint generation continues with restored inputs', async ({ page }) => {
     const marker = `cont_${Date.now()}`;
     await page.goto('/');
-    await expect(page.getByRole('tab', { name: 'Generate' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('tab', { name: '生成' })).toBeVisible({ timeout: 30_000 });
 
     // --- generate with reference audio + inpaint, batch 1 ---
     await page.getByText('進階設定').first().click(); // open advanced (first sub-tab)
@@ -33,7 +33,7 @@ test.describe('continue restores reference audio / inpaint', () => {
     await expect(page.getByText(/完成\s*1\s*個檔案/).first()).toBeVisible({ timeout: 90_000 });
 
     // --- history: select the record, continue panel restores inputs ---
-    await page.getByRole('tab', { name: 'History' }).click();
+    await page.getByRole('tab', { name: '歷程' }).click();
     const histPanel = page.locator('[role="tabpanel"]').filter({ hasText: '接續使用' }).first();
     await histPanel.locator('input[aria-label*="歷程"]').first().pressSequentially(marker);
     await page.keyboard.press('Enter');
@@ -56,7 +56,7 @@ test.describe('continue restores reference audio / inpaint', () => {
     await expect(histPanel.getByText(/完成\s*1\s*個檔案/).first()).toBeVisible({ timeout: 90_000 });
 
     // --- cleanup: batch-delete everything so later specs see a clean dir ---
-    await page.getByRole('tab', { name: 'Library' }).click();
+    await page.getByRole('tab', { name: '音檔庫' }).click();
     const checkboxes = page.locator('input[type="checkbox"]');
     await expect(checkboxes.first()).toBeVisible({ timeout: 20_000 });
     const n = await checkboxes.count();

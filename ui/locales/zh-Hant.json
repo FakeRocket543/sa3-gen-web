@@ -1,10 +1,10 @@
 {
   "app.title": "🎵 SA3 簡易生成器",
   "app.subtitle": "給不會用的人的 Stable Audio 3 模板產生器 — 選模板、寫需求、按生成。",
-  "tab.generate": "Generate",
-  "tab.history": "History",
-  "tab.library": "Library",
-  "tab.settings": "Settings",
+  "tab.generate": "生成",
+  "tab.history": "歷程",
+  "tab.library": "音檔庫",
+  "tab.settings": "設定",
   "gen.tab.music_fast": "音樂（快速）",
   "gen.tab.sfx": "音效",
   "gen.tab.music_hq": "高品質音樂",
@@ -58,7 +58,7 @@
   "table.model": "模型",
   "table.length": "長度",
   "table.files": "檔案數",
-  "library.title": "Library",
+  "library.title": "音檔庫",
   "library.desc": "已完成檔案庫：勾選可試聽、批次下載（zip）、批次刪除。",
   "library.preview": "試聽（勾選單一檔案）",
   "library.download_zip": "批次下載 zip",
@@ -84,5 +84,10 @@
   "unit.seconds": "{n}s",
   "library.files": "檔案",
   "files.download": "下載",
-  "gen.init_audio_missing": "參考音訊檔案不存在，請重新上傳。"
+  "gen.init_audio_missing": "參考音訊檔案不存在，請重新上傳。",
+  "gen.cancel": "取消",
+  "gen.seed_num": "Seed 數值",
+  "gen.advanced_hint": "以上為模型參數 — 不熟悉請直接用預設值。steps 越高越慢但可能更細緻；CFG 控制贴合描述的程度。",
+  "status.progress": "⏳ 正在生成第 {i}/{total} 個（seed {seed} · {elapsed}s）{detail}",
+  "library.confirm_delete": "確定刪除所選檔案？此動作無法復原。"
 }

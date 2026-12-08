@@ -98,3 +98,19 @@ to gu604vz, but it IS the official answer for Xeon CPU servers.
 2. a re-exported medium DiT with inlined constants + the same decoder fix.
 Until then: Windows CPU-only users should use the **tflite route** (verified 9/9 E2E),
 Windows NVIDIA uses **pytorch/CUDA** (verified end-to-end through the UI).
+
+
+## Final combo test — CLOSED 2026-12-08
+
+The last untested combination — official medium `dit_fp16.onnx` (loads cleanly in ORT) +
+SeasonEngine `same-l/dec_dynamic_triton_swa.onnx` — was run on gu604vz:
+
+```
+[init] 26194 ms
+GEN FAIL: ArgumentException: Length of memory (16384) must match product of dimensions (11264).
+```
+
+The same latent-length bug hits `DecodeAudio` for the same-l decoder too — it is in
+SeasonAudio's shared decode path, independent of decoder variant or weight source.
+**SeasonAudio 0.2.0 is conclusively unusable for SA3 generation on every tested path.**
+No further combos are worth trying; the fix has to come from upstream (SeasonEngine/SeasonAudio).

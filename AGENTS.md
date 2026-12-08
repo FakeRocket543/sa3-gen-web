@@ -113,6 +113,8 @@ E2E runtime resolution order for tests: `SA3_REPO`/`SA3_PYTHON` env → repo `se
 - Backend probe: a directory containing only `optimized/` (a partial clone) is still a valid runtime for the UI — don't "repair" it by recloning.
 - On Windows WDDM laptops `nvidia-smi` reports `0 MiB / 0%` even while PyTorch CUDA is actively computing — it cannot see WDDM compute apps. Verify GPU use via torch (`torch.cuda.is_available()`, tensor `.device`) or Windows `\GPU Engine(*)\Utilization Percentage` counters, never nvidia-smi alone.
 - pytorch `cli.py` runs one process per output file — each seed pays full model-load + T5-encode cost again (~2 min/seed for medium on RTX 4080 Laptop; the 8-step DiT sampling itself is only ~2 s). Perceived "slow CUDA" is reload overhead, not compute.
+- Gradio 6 radio groups in lazily-mounted tabs can settle to first-choice during hydration races and emit spurious events carrying that wrong value — wiring settings persistence to `.change` (or even `.input`, which is not user-gesture-only for radios) lets mere page loads overwrite settings.json. Settings controls in this UI are **Dropdowns + `.input`** for exactly this reason; do not convert them back to Radio, and keep the anti-corruption spec (`tests/e2e/settings.spec.mjs`) green.
+- Generation subprocess output must go to a **file**, never an undrained PIPE — the child deadlocks at the 64k pipe buffer. The archive `run_<i>.log` files double as the live-progress source.
 
 ## 7. Data layout
 

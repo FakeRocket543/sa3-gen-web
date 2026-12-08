@@ -12,7 +12,7 @@ test.describe('generate → history → library', () => {
 
   test('batch generation produces 3 playable files', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('tab', { name: 'Generate' })).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole('tab', { name: '生成' })).toBeVisible({ timeout: 30_000 });
 
     const promptBox = page.locator('textarea').first();
     await promptBox.fill(`${marker} lofi piano loop`);
@@ -35,8 +35,8 @@ test.describe('generate → history → library', () => {
 
   test('history row shows file count 3 and detail switches seeds', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('tab', { name: 'History' })).toBeVisible({ timeout: 30_000 });
-    await page.getByRole('tab', { name: 'History' }).click();
+    await expect(page.getByRole('tab', { name: '歷程' })).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('tab', { name: '歷程' }).click();
     // newest row is ours
     const row = page.locator('table tbody tr').first();
     await expect(row).toContainText(marker);
@@ -50,8 +50,8 @@ test.describe('generate → history → library', () => {
 
   test('library lists the 3 files and batch-delete cleans up', async ({ page }) => {
     await page.goto('/');
-    await expect(page.getByRole('tab', { name: 'Library' })).toBeVisible({ timeout: 30_000 });
-    await page.getByRole('tab', { name: 'Library' }).click();
+    await expect(page.getByRole('tab', { name: '音檔庫' })).toBeVisible({ timeout: 30_000 });
+    await page.getByRole('tab', { name: '音檔庫' }).click();
 
     // demo.load refreshes choices asynchronously after hydration — wait for
     // the generated batch (exactly 3 files exist in the isolated data dir).
