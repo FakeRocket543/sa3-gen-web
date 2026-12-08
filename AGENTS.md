@@ -96,8 +96,8 @@ cd ~/stable-audio-3/optimized/mlx
   --seconds 3 --steps 8 --seed 1 --out /tmp/sa3_smoke.wav   # expect exit 0, wav exists
 # (--dit choices are sm-music / sm-sfx / medium — the help text says "small" loosely)
 
-# 3. full UI E2E (boots isolated instance, real generations, 9 tests)
-cd <this repo> && npm install && npx playwright install chromium && npm test   # expect "9 passed"
+# 3. full UI E2E (boots isolated instance, real generations, 10 tests)
+cd <this repo> && npm install && npx playwright install chromium && npm test   # expect "10 passed"
 ```
 
 E2E runtime resolution order for tests: `SA3_REPO`/`SA3_PYTHON` env → repo `settings.json` → `~/stable-audio-3/optimized/mlx`. Tests use an isolated `SA3_DATA_DIR` in /tmp — they never touch real `output/`. Tests are order-dependent (`boot → continue → generate → visual`, alphabetical, single worker) and the generation specs assume zh-Hant is the default UI language of a fresh data dir.

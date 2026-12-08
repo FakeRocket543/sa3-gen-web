@@ -37,7 +37,7 @@ Requirements: Python 3.11, uv, ~8 GB disk for model weights. Apple Silicon uses 
 
 ## Features
 
-**Generate** — three sub-tabs (fast music / sound FX / high-quality music). Templates auto-fill prompt + parameters. Advanced accordion exposes decoder, steps, CFG, σmax, seed, negative prompt, reference audio (audio-to-audio) and inpaint range. Batch generation up to 6 variations with reproducible seeds.
+**Generate** — three sub-tabs (fast music / sound FX / high-quality music). Templates auto-fill prompt + parameters. Advanced accordion exposes decoder, steps, CFG, σmax, seed, negative prompt, reference audio (audio-to-audio) and inpaint range. Batch generation up to 8 variations with reproducible seeds.
 
 **History** — filterable table of every generation; select a record to play its files and inspect full parameters; "continue" reloads every parameter (including length and seed) into a generator panel.
 

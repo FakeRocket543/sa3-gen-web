@@ -89,5 +89,6 @@
   "gen.seed_num": "Seed 數值",
   "gen.advanced_hint": "以上為模型參數 — 不熟悉請直接用預設值。steps 越高越慢但可能更細緻；CFG 控制贴合描述的程度。",
   "status.progress": "⏳ 正在生成第 {i}/{total} 個（seed {seed} · {elapsed}s）{detail}",
-  "library.confirm_delete": "確定刪除所選檔案？此動作無法復原。"
+  "library.confirm_delete": "確定刪除所選檔案？此動作無法復原。",
+  "status.bad_inpaint_range": "⚠️ Inpaint 範圍須滿足 0 ≤ 開始 < 結束 ≤ 秒數"
 }

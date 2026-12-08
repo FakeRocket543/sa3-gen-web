@@ -7,6 +7,7 @@ Fallback chain: requested language -> en -> the key itself.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 LOCALES_DIR = Path(__file__).resolve().parent / "locales"
@@ -60,6 +61,6 @@ def t(key: str, lang: str | None = None, **kwargs) -> str:
     if kwargs:
         try:
             text = text.format(**kwargs)
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"WARNING: i18n key {key!r} format failed: {exc}", file=sys.stderr)
     return text

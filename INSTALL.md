@@ -74,4 +74,4 @@ Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 
 - macOS Apple Silicon：MLX CPU/GPU 推論、Gradio UI、模板生成、批次生成、歷史/檔案庫
 - Linux x86_64（WSL2 Ubuntu）：TFLite CPU 推論、5s 音訊生成成功（1.81× realtime）
-- Windows x64：尚未直接驗證，請提供 `nvidia-smi` / `torch.cuda.is_available()` 輸出後可協助驗證
+- Windows x64（2026-12-07 實測，RTX 4080 Laptop）：pytorch+CUDA 端到端生成、Gradio UI、TFLite CPU 路線 Playwright 全數通過

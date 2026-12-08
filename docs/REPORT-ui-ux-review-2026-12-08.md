@@ -135,3 +135,34 @@ mostly model reload). Now:
   history record identification is timestamp+truncated-prompt only.
 - Double-clicking Generate queues a second run (Gradio serializes per-event) —
   button is not disabled during generation.
+
+---
+
+## External review triage — second pass (13 findings)
+
+Every finding verified against the code before action. Disposition:
+
+| # | Finding | Verdict | Action |
+|---|---|---|---|
+| 1 | inpaint format-checked but not sanity-checked | VALID | Parse + validate `0 <= start < end <= seconds` before Popen; new locale key `status.bad_inpaint_range`; seconds clamp moved ahead of validation. Live-verified: `5,2`/`0,999`/`0,11` rejected fast, `4,7`/`0,10` pass (end==seconds allowed per spec) |
+| 2 | settings write non-atomic, load trusts shape | VALID | temp-file + `os.replace`; `isinstance(dict)` guard in load |
+| 3 | stale docs (INSTALL Windows unverified / 9 passed / up to 6) | VALID | INSTALL.md now cites the 2026-12-07 Windows verification; AGENTS.md 9→10; README 6→8 |
+| 4 | Linux GPU install silent on HF auth | VALID | install.sh pytorch branch now warns loudly with exact Agree+login steps when no token/whoami; even when logged in, prints the gate reminder |
+| 5 | duplicate `custom` template id shadows sfx 5s with music 10s | VALID | kind-aware lookup `TEMPLATE_BY_KIND_ID`; per-tab wiring passes its kind. Flat index kept for history validation compat |
+| 6 | steps/cfg/sigma unclamped for API callers | VALID | clamped server-side to the UI slider bounds (1–16 / 0–10 / 0.01–2.0) |
+| 7 | bare `td,th` CSS leaks page-wide | VALID | scoped to `.sa3-hist` class |
+| 8 | same-second archive/zip collisions | VALID | archive dir gets `_2`,`_3`… suffix loop; zips use millisecond timestamps |
+| 9 | `base_seed + i` can overflow 2³¹−1 | VALID | per-seed clamp |
+| 10 | i18n cache permanent, format errors swallowed | PARTIAL REJECT | cache-per-process is correct for a shipped-locale desktop app (locales are not runtime-user-edited); raw-text fallback on bad placeholder IS the sane degradation. Accepted only the observability gap: format failures now print a stderr warning |
+| 11 | unused `lang` in preview_selected; history stores unfulfilled seeds | VALID | removed; history now stores `seeds[:len(files)]` so a cancelled/partial batch records only seeds that actually produced audio |
+| 12 | bun.lock committed but npm documented | VALID | bun.lock removed; package-lock.json generated and committed |
+| 13 | `.sa3-ui.env` values unquoted — spaces break POSIX source | VALID | values now quoted in install.sh heredoc |
+
+### Self-caught during integration
+- First draft of fix 5 referenced a nonexistent parameter name (`template_kind` vs `kind`) — would have been a runtime NameError on template pick. Caught by re-reading the function signature before commit; fixed.
+
+### Verification (this round)
+- `py_compile` clean; locale key parity en/zh-Hant at 92/92
+- Playwright **10/10 passed (24.6s)** including real MLX generation, a2a+inpaint round-trip, settings anti-corruption canary
+- inpaint validation matrix live-tested through `generate()` directly (results in table row 1)
+- output/ dev leftovers cleaned: `test_player/`, orphan `x` generation, e2e residue removed; user's real car-engine/jazz-trio generations untouched

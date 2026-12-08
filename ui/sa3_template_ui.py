@@ -58,7 +58,8 @@ PYTORCH_SCRIPT = "cli.py"
 def load_settings() -> dict:
     if SETTINGS_FILE.exists():
         try:
-            return json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
+            data = json.loads(SETTINGS_FILE.read_text(encoding="utf-8"))
+            return data if isinstance(data, dict) else {}
         except Exception:
             return {}
     return {}
@@ -67,7 +68,10 @@ def load_settings() -> dict:
 def save_settings(patch: dict) -> None:
     data = load_settings()
     data.update(patch)
-    SETTINGS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    # atomic write: a crash mid-write must not leave a truncated settings.json
+    tmp = SETTINGS_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    os.replace(tmp, SETTINGS_FILE)
 
 
 set_language(load_settings().get("language") or "zh-Hant")
@@ -319,9 +323,11 @@ def load_templates() -> dict:
 
 TEMPLATES = load_templates()
 TEMPLATE_BY_ID = {}
-for _kind in TEMPLATES.values():
-    for _tpl in _kind:
+TEMPLATE_BY_KIND_ID = {}
+for _kind, _tpls in TEMPLATES.items():
+    for _tpl in _tpls:
         TEMPLATE_BY_ID.setdefault(_tpl["id"], _tpl)
+        TEMPLATE_BY_KIND_ID[(_kind, _tpl["id"])] = _tpl
 
 
 def tpl_label(tpl: dict, lang: str | None = None) -> str:
@@ -494,10 +500,10 @@ def history_table_html(records=None, lang=None) -> str:
         )
     return (
         '<div style="overflow:auto;border:1px solid #e5e7eb;border-radius:12px">'
-        '<table style="width:100%;border-collapse:collapse;font-size:13px">'
+        '<table class="sa3-hist" style="width:100%;border-collapse:collapse;font-size:13px">'
         f'<thead><tr style="text-align:left;background:rgba(127,127,127,.08)">{head}</tr></thead>'
         f"<tbody>{''.join(body)}</tbody></table></div>"
-        "<style>td,th{padding:8px 10px;border-bottom:1px solid rgba(127,127,127,.15)}</style>"
+        "<style>.sa3-hist td,.sa3-hist th{padding:8px 10px;border-bottom:1px solid rgba(127,127,127,.15)}</style>"
     )
 
 
@@ -682,10 +688,21 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
         yield "", [], t("status.empty_prompt", lang), "", library_update(), True
         return
 
+    batch_count = max(1, min(int(batch_count or 1), 8))
+    seconds = 10 if seconds is None else max(3, min(int(seconds), 120))
+    # clamp to the same bounds as the UI sliders — API callers bypass them
+    steps = max(1, min(int(steps or 8), 16))
+    cfg = max(0.0, min(float(cfg if cfg is not None else 1.0), 10.0))
+    sigma = max(0.01, min(float(sigma if sigma is not None else 1.0), 2.0))
+
     inpaint = (inpaint or "").strip()
     if inpaint:
         if not INPAINT_RE.match(inpaint):
             yield "", [], t("status.bad_inpaint", lang), "", library_update(), True
+            return
+        start_s, end_s = (float(x) for x in inpaint.split(","))
+        if not (0 <= start_s < end_s <= seconds):
+            yield "", [], t("status.bad_inpaint_range", lang), "", library_update(), True
             return
         if not init_audio:
             yield "", [], t("status.inpaint_needs_audio", lang), "", library_update(), True
@@ -694,13 +711,14 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
     if init_audio and not Path(init_audio).is_file():
         yield "", [], t("gen.init_audio_missing", lang), "", library_update(), True
         return
-
-    batch_count = max(1, min(int(batch_count or 1), 8))
-    seconds = 10 if seconds is None else max(3, min(int(seconds), 120))
     ts = int(time.time())
     slug = _slugify(prompt)
     archive_dir = OUTPUT_DIR / "archive" / f"{ts}_{slug}"
-    archive_dir.mkdir(parents=True, exist_ok=True)
+    n = 2
+    while archive_dir.exists():
+        archive_dir = OUTPUT_DIR / "archive" / f"{ts}_{slug}_{n}"
+        n += 1
+    archive_dir.mkdir(parents=True)
     (archive_dir / "prompt.txt").write_text(prompt.strip(), encoding="utf-8")
 
     # keep a copy of the reference audio so the archive stays reproducible
@@ -714,7 +732,7 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
 
     if seed_mode == "fixed":
         base_seed = max(0, min(int(seed), 2**31 - 1)) if seed is not None else 42
-        seeds = [base_seed + i for i in range(batch_count)]
+        seeds = [min(base_seed + i, 2**31 - 1) for i in range(batch_count)]
     else:
         seeds = [random.randint(0, 2**31 - 1) for _ in range(batch_count)]
 
@@ -794,7 +812,7 @@ def generate(prompt, template_id, seconds, model, decoder, steps, seed_mode, see
                 "model": model, "decoder": decoder,
                 "seconds": seconds, "steps": steps, "cfg": cfg,
                 "negative": negative, "sigma": sigma,
-                "seed_mode": seed_mode, "seeds": seeds,
+                "seed_mode": seed_mode, "seeds": seeds[:len(files)] or seeds,
                 "batch_count": batch_count,
                 "inpaint": inpaint or None,
                 "archive_dir": str(archive_dir),
@@ -871,7 +889,7 @@ def make_zip(paths) -> str | None:
         return None
     zdir = OUTPUT_DIR / "zips"
     zdir.mkdir(parents=True, exist_ok=True)
-    zpath = zdir / f"sa3_batch_{int(time.time())}.zip"
+    zpath = zdir / f"sa3_batch_{int(time.time() * 1000)}.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for p in valid:
             z.write(p, arcname=f"{p.parent.name}/{p.name}")
@@ -1018,11 +1036,13 @@ def build_generate_tab(model_key, tab_label_key, desc_key, kind, default_seconds
             log = gr.Textbox(label=t("gen.log"), lines=10)
             il(log, "gen.log")
         refs["status"], refs["player"], refs["download"], refs["log"] = status, player, download, log
+    refs["tpl_kind"] = kind
     return refs
 
 
-def apply_template(template_id):
-    tpl = TEMPLATE_BY_ID.get(template_id)
+def apply_template(template_id, kind=None):
+    # kind-aware lookup: "custom" exists in both music (10s) and sfx (5s)
+    tpl = (TEMPLATE_BY_KIND_ID.get((kind, template_id)) if kind else None) or TEMPLATE_BY_ID.get(template_id)
     if not tpl:
         return "", "", 10, 8, 1.0, ""
     return (tpl.get("prompt", ""), tpl_hint(tpl), tpl.get("seconds", 10),
@@ -1203,7 +1223,7 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
     # --- generate tabs ---
     for model_key, refs in gen_tabs.items():
         refs["template"].change(
-            fn=apply_template,
+            fn=lambda tid, k=refs["tpl_kind"]: apply_template(tid, kind=k),
             inputs=[refs["template"]],
             outputs=[refs["prompt"], refs["hint"], refs["seconds"], refs["steps"], refs["cfg"], refs["negative"]],
         )
@@ -1328,7 +1348,6 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
     )
 
     def preview_selected(paths):
-        lang = get_language()
         if not paths or len(paths) != 1:
             return ""
         rp = _safe_output_path(paths[0])

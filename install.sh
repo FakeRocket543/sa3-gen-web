@@ -37,6 +37,22 @@ if [ "$RUNTIME" = "pytorch-gpu" ]; then
   # (`uv sync` has no --torch-backend flag — that flag only exists on
   # `uv pip install`; passing it here hard-errors.)
   uv sync --extra ui
+  # HF auth: all stable-audio-3-* pytorch weights are gated:auto. `hf auth
+  # whoami` succeeding does not prove repo access — the account must also
+  # click "Agree" on each repo page. Warn loudly instead of letting the
+  # first generation fail with an opaque log line.
+  if [ -z "$HF_TOKEN" ] && ! uvx --from huggingface_hub hf auth whoami >/dev/null 2>&1; then
+    echo ""
+    echo "⚠️  Hugging Face login not detected. The pytorch route downloads GATED weights."
+    echo "   1. Click 'Agree' on https://huggingface.co/stabilityai/stable-audio-3-medium"
+    echo "      (and stable-audio-3-small-music / small-sfx if you use them)"
+    echo "   2. Then run:  uvx --from huggingface_hub hf auth login"
+    echo "      (or export HF_TOKEN=... before launching the UI)"
+    echo ""
+  else
+    echo "⚠️  Reminder: HF login alone is not enough — click 'Agree' on each"
+    echo "   stabilityai/stable-audio-3-* repo page or downloads 403."
+  fi
   RUNTIME_DIR="$SA3_REPO"
 elif [ "$RUNTIME" = "mlx" ]; then
   RUNTIME_DIR="$SA3_REPO/optimized/mlx"
@@ -57,8 +73,8 @@ fi
 
 # 6. Write a local launcher config
 cat > "$REPO_ROOT/.sa3-ui.env" <<EOF
-SA3_REPO=$RUNTIME_DIR
-SA3_PYTHON=$RUNTIME_DIR/.venv/bin/python
+SA3_REPO="$RUNTIME_DIR"
+SA3_PYTHON="$RUNTIME_DIR/.venv/bin/python"
 EOF
 
 echo ""
