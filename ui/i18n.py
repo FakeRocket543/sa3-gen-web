@@ -28,7 +28,18 @@ def available_languages() -> list[str]:
 
 def language_names() -> dict[str, str]:
     """Display name per language code (self-named, not translated)."""
-    return {"en": "English", "zh-Hant": "繁體中文"}
+    return {
+        "en": "English",
+        "zh-Hant": "繁體中文",
+        "hi": "हिन्दी",
+        "es": "Español",
+        "fr": "Français",
+        "ar": "العربية",
+        "bn": "বাংলা",
+        "pt": "Português",
+        "ru": "Русский",
+        "ur": "اردو",
+    }
 
 
 def _load(lang: str) -> dict:

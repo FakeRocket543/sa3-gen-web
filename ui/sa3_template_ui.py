@@ -121,25 +121,26 @@ def _make_scale(base: str) -> list[str]:
 # secondary base (the croq.date pattern — primary × terracotta × tint × accent
 # conversing instead of one flat hue everywhere). Scales are derived, so a
 # theme is two hex values of hand-tuned intent.
-def _theme(label_en, label_zh, base, secondary):
+def _theme(base, secondary):
     return {
-        "label": {"en": label_en, "zh-Hant": label_zh},
         "scale": _make_scale(base),
         "secondary_scale": _make_scale(secondary),
     }
 
 
+# Label text lives in locales as theme.<key> / mode.<key>; unset langs fall
+# back to en via t(), so themes no longer need per-language dicts here.
 THEMES = {
     # croq editorial family — muted, warm, sophisticated; croq-red IS the
     # croq.date primary (202 64 83) with its terracotta primary-2 (184 86 60).
-    "croq-red": _theme("Classic Red", "經典紅", "#ca4053", "#b8563c"),
-    "croq-honey": _theme("Honey Amber", "蜂蜜琥珀", "#b16315", "#8a6d3b"),
-    "croq-matcha": _theme("Matcha Latte", "抹茶拿鐵", "#4f824f", "#8a6d3b"),
-    "croq-teal": _theme("Celadon", "青瓷", "#2f9e8f", "#3d7a8c"),
-    "croq-clay": _theme("Clay", "陶土", "#b8563c", "#ca4053"),
+    "croq-red": _theme("#ca4053", "#b8563c"),
+    "croq-honey": _theme("#b16315", "#8a6d3b"),
+    "croq-matcha": _theme("#4f824f", "#8a6d3b"),
+    "croq-teal": _theme("#2f9e8f", "#3d7a8c"),
+    "croq-clay": _theme("#b8563c", "#ca4053"),
     # brighter generic pair, desaturated one notch from the old tailwind scales
-    "ocean": _theme("Ocean", "海洋", "#2563eb", "#0891b2"),
-    "sunset": _theme("Sunset", "日落", "#d97706", "#c2410c"),
+    "ocean": _theme("#2563eb", "#0891b2"),
+    "sunset": _theme("#d97706", "#c2410c"),
 }
 DEFAULT_THEME = "croq-red"
 _SCALE_STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
@@ -150,11 +151,7 @@ def current_theme() -> str:
     return theme if theme in THEMES else DEFAULT_THEME
 
 
-MODES = {
-    "system": {"en": "System", "zh-Hant": "跟隨系統"},
-    "light": {"en": "Light", "zh-Hant": "淺色"},
-    "dark": {"en": "Dark", "zh-Hant": "深色"},
-}
+MODES = ("system", "light", "dark")
 DEFAULT_MODE = "system"
 
 # shared client-side applier: Gradio keys every brightness variable off
@@ -174,7 +171,7 @@ def current_mode() -> str:
 
 def mode_choices(lang: str | None = None) -> list[tuple[str, str]]:
     lang = lang or get_language()
-    return [(spec.get(lang) or spec["en"], key) for key, spec in MODES.items()]
+    return [(t(f"mode.{key}", lang), key) for key in MODES]
 
 
 def theme_css() -> str:
@@ -205,13 +202,13 @@ def theme_css() -> str:
 
 def theme_choices(lang: str | None = None) -> list[tuple[str, str]]:
     lang = lang or get_language()
-    return [(spec["label"].get(lang) or spec["label"]["en"], key) for key, spec in THEMES.items()]
+    return [(t(f"theme.{key}", lang), key) for key in THEMES]
 
 
 def theme_preview_html(lang: str | None = None) -> str:
     chips_per = []
     for key, spec in THEMES.items():
-        label = spec["label"].get(lang or get_language()) or spec["label"]["en"]
+        label = t(f"theme.{key}", lang)
 
         def chip(c):
             return (f'<div style="width:20px;height:20px;border-radius:6px;background:{c};'
