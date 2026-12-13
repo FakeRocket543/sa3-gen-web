@@ -77,7 +77,9 @@ This repository (UI, templates, docs) is **MIT-licensed** (see [LICENSE](LICENSE
 | Model weights | [Stability AI Community License](https://stability.ai/license) — free below US$1M annual revenue, commercial use requires registration; you own your outputs to the extent permitted by law, provided AS IS with no warranties |
 | T5Gemma text encoder | [Gemma Terms of Use](https://ai.google.dev/gemma/terms), incl. use restrictions |
 
-The sample WAVs in `assets/audio/` were generated locally with Stable Audio 3 and are included as output examples. `index.html` contains material adapted from the upstream MIT-licensed README/docs (attribution in its appendix).
+The sample WAVs in `assets/audio/` were generated locally with Stable Audio 3 and are included as model-output examples — prompt/seed provenance and the governing output terms are in [NOTICE](NOTICE). `index.html` contains material adapted from the upstream MIT-licensed README/docs (attribution in its appendix).
+
+> ⚠️ **Security:** this UI has no authentication — keep it on `127.0.0.1`. See [SECURITY.md](SECURITY.md) before exposing it in any way.
 
 ## Structure
 

@@ -57,8 +57,9 @@ Cannot parse data from external tensors ... tensor: /Constant_output_0
   ~9 GB medium. NOTE: these are converted Stability weights redistributed by a third
   party — license-wise gray (the repo's own README advises against redistribution);
   fine for local experimentation, think twice before building a product on it.
-- Working test harness left on the machine: `C:\Users\felix\sa3-onnx-test\`
-  (Program.cs uses FromFiles; Models/ has junctions to `C:\Users\felix\sa3-onnx\{small-sfx,medium}`).
+- Working test harness left on the test machine (local only, not in this repo):
+  a `sa3-onnx-test\` directory whose Program.cs uses FromFiles, with Models/
+  junctions pointing at a sibling `sa3-onnx\{small-sfx,medium}` weights tree.
 
 ## Retry round — official ONNX weights (same day, later)
 

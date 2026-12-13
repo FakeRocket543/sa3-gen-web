@@ -1,0 +1,40 @@
+sa3-gen-web — third-party and model-output notice
+==================================================
+
+This repository (UI code, templates, docs) is MIT-licensed; see LICENSE.
+It contains NO model weights and NO copy of the upstream SA3 codebase.
+The components below are NOT covered by this repo's MIT license.
+
+1. Upstream inference code
+   Stability-AI/stable-audio-3 — MIT License, © Stability AI.
+   This UI shells out to a separately installed copy; it is not vendored here.
+
+2. Model weights (NOT included, downloaded at install/first run)
+   - Stable Audio 3 weights (stabilityai/stable-audio-3-optimized,
+     -small-music, -small-sfx, -medium): Stability AI Community License
+     <https://stability.ai/license> — free for organisations under
+     US$1M annual revenue; commercial use requires registration.
+     The gated pytorch-route repos additionally require accepting the
+     license on Hugging Face before download.
+   - T5Gemma text encoder: Gemma Terms of Use
+     <https://ai.google.dev/gemma/terms>, including use restrictions.
+
+3. Sample audio in assets/audio/ (model OUTPUT, not weights/code)
+   Both clips were generated locally on 2026-12-04 (Apple Silicon, MLX
+   runtime) and redistributed here as output examples under the terms
+   governing SA3 outputs (see item 2, Stability AI Community License:
+   "you own your outputs to the extent permitted by law", AS IS, no
+   warranties). No third-party weights or code are embedded in them.
+   - sa3_medium_10s.wav — medium / same-l decoder,
+     prompt "Impending tribal, epic orchestral buildup", seed 42, steps 8,
+     44.1 kHz stereo, 10 s. (wall 5.03 s, peak 0.971, rms 0.161)
+   - sa3_sm_music_10s.wav — sm-music / same-s decoder,
+     prompt "lofi house loop, 120 BPM", seed 7, steps 8,
+     44.1 kHz stereo, 10 s. (wall 0.77 s, peak 1.046, rms 0.169)
+   Reproduced in index.html §10. If your use is commercial, verify the
+   current Community License terms yourself before relying on these clips.
+
+4. Adapted material
+   index.html contains material adapted from the upstream MIT-licensed
+   README/docs (attribution in its appendix §17). No other third-party
+   assets (fonts are system fonts only) are bundled.
