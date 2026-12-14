@@ -34,7 +34,7 @@ from pathlib import Path
 
 import gradio as gr
 
-from i18n import t, set_language, get_language, available_languages, language_names
+from i18n import t, set_language, get_language, available_languages, language_names, dir_for
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 # SA3_DATA_DIR relocates output/history/settings (tests and portable installs);
@@ -1448,15 +1448,26 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
     # language is server-global by design: single-user local app, one active language at a time
     def change_language(lang):
         if lang not in available_languages():
-            return [gr.update() for _ in I18N_REGISTRY]
+            return [gr.update() for _ in I18N_REGISTRY] + [gr.update()]
         set_language(lang)
         save_settings({"language": lang})
-        return [gr.update(**fn(lang)) for _, fn in I18N_REGISTRY]
+        return [gr.update(**fn(lang)) for _, fn in I18N_REGISTRY] + [dir_for(lang)]
+
+    # text direction is client-side too (documentElement.dir): same hidden-
+    # textbox boot pattern as theme/mode below. The textbox is created here
+    # (before wiring) so its .change applies on both switch and page load.
+    dir_boot = gr.Textbox(visible=False, value="")
+    dir_boot.change(
+        fn=lambda v: None,
+        inputs=[dir_boot],
+        outputs=[],
+        js="(d) => { if (d) { document.documentElement.dir = d; } return d; }",
+    )
 
     lang_radio.input(
         fn=change_language,
         inputs=[lang_radio],
-        outputs=[comp for comp, _ in I18N_REGISTRY],
+        outputs=[comp for comp, _ in I18N_REGISTRY] + [dir_boot],
     )
 
     # --- refresh views on every page load -------------------------------------
@@ -1466,9 +1477,9 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
     # per session from live state.
     def _language_on_load():
         lang = get_language()
-        return [gr.update(**fn(lang)) for _, fn in I18N_REGISTRY]
+        return [gr.update(**fn(lang)) for _, fn in I18N_REGISTRY] + [dir_for(lang)]
 
-    demo.load(fn=_language_on_load, inputs=[], outputs=[comp for comp, _ in I18N_REGISTRY])
+    demo.load(fn=_language_on_load, inputs=[], outputs=[comp for comp, _ in I18N_REGISTRY] + [dir_boot])
 
     # theme is client-side only (documentElement dataset): push the live server
     # value into a hidden textbox per load, its change event applies it via js.
@@ -1495,6 +1506,8 @@ with gr.Blocks(title="SA3 Simple Generator") as demo:
 BOOT_HEAD = (
     "<script>try{document.documentElement.dataset.theme="
     + json.dumps(current_theme())
+    + ";document.documentElement.dir="
+    + json.dumps(dir_for())
     + ";}catch(e){}</script>"
 )
 

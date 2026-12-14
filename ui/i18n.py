@@ -14,6 +14,14 @@ LOCALES_DIR = Path(__file__).resolve().parent / "locales"
 FALLBACK_LANG = "en"
 DEFAULT_LANG = "zh-Hant"
 
+# Languages rendered right-to-left; the UI sets documentElement.dir from
+# this set (see dir_for in sa3_template_ui.py boot/switch wiring).
+RTL_LANGS = frozenset({"ar", "ur"})
+
+
+def dir_for(lang: str | None = None) -> str:
+    return "rtl" if (lang or _lang) in RTL_LANGS else "ltr"
+
 _lang = DEFAULT_LANG
 _cache: dict[str, dict] = {}
 
@@ -73,5 +81,14 @@ def t(key: str, lang: str | None = None, **kwargs) -> str:
         try:
             text = text.format(**kwargs)
         except Exception as exc:
+            # Never leak raw {placeholders} to the UI: a missing/extra kwarg
+            # at a call site is a bug, and the literal key is the clearest
+            # signal (same convention as the unknown-key fallback above).
             print(f"WARNING: i18n key {key!r} format failed: {exc}", file=sys.stderr)
+            return key
+    elif "{" in text:
+        # No kwargs supplied but the string has placeholders — also a caller
+        # bug; same never-leak rule as above.
+        print(f"WARNING: i18n key {key!r} has placeholders but no format args", file=sys.stderr)
+        return key
     return text

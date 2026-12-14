@@ -11,7 +11,7 @@ English | [繁體中文](#繁體中文)
 Every other Stable Audio 3 UI is parameter-first: they assume you already understand diffusion sampler settings. This one is **task-first**:
 
 - **Templates for real use cases** — corporate video, podcast intro, documentary interview, footsteps, rain ambience… each carries recommended parameters and a one-line hint explaining what it's for.
-- **10-language UI** — English, 繁體中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو (the world's 10 most-spoken languages by total speakers), switchable live in Settings (the only zh-Hant SA3 UI we know of).
+- **10-language UI** — English, 繁體中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو (top languages by total speakers), switchable live in Settings (the only zh-Hant SA3 UI we know of).
 - **History & Library** — every generation is archived with its full parameter set, replayable, continuable, batch-downloadable as zip, batch-deletable.
 - **Local & private** — runs against your own Stable Audio 3 install on Apple Silicon (MLX, Metal GPU) or Windows/Linux (TFLite CPU). No cloud, no API keys.
 

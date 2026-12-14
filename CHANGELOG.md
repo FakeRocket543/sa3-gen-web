@@ -9,8 +9,8 @@ from the commit history (`git log`).
 
 ### Added
 - **10-language UI (2026-12-14)** — eight new locales (`hi`, `es`, `fr`,
-  `ar`, `bn`, `pt`, `ru`, `ur`) join `en` + `zh-Hant` (world's 10
-  most-spoken languages by total speakers): 102 UI keys per locale with
+  `ar`, `bn`, `pt`, `ru`, `ur`) join `en` + `zh-Hant` (top languages by
+  total speakers): 102 UI keys per locale with
   placeholder parity, theme/mode labels migrated from hardcoded en/zh
   dicts to `theme.*`/`mode.*` keys, and all 37 template labels+hints
   localized (prompts stay English — best model input). `language_names()`
