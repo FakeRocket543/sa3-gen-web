@@ -2,18 +2,18 @@
 
 A template-first web UI for [Stable Audio 3](https://github.com/Stability-AI/stable-audio-3), built for people who don't know what "steps", "CFG" or "σmax" mean — pick a template, describe what you need, press generate.
 
-English | [繁體中文](#繁體中文)
+English | [繁體中文](README.zh-Hant.md)
 
----
+![Generate tab](assets/screenshots/en/generate.png)
 
 ## Why this exists
 
-Every other Stable Audio 3 UI is parameter-first: they assume you already understand diffusion sampler settings. This one is **task-first**:
+Most other Stable Audio 3 UIs are parameter-first: they assume you already understand diffusion sampler settings. This one is **task-first**:
 
 - **Templates for real use cases** — corporate video, podcast intro, documentary interview, footsteps, rain ambience… each carries recommended parameters and a one-line hint explaining what it's for.
-- **10-language UI** — English, 繁體中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو (top languages by total speakers), switchable live in Settings (the only zh-Hant SA3 UI we know of).
+- **10-language UI** — English, 繁體中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو (top languages by total speakers), switchable live in Settings (the only zh-Hant SA3 UI we know of). A fresh install starts in 繁體中文.
 - **History & Library** — every generation is archived with its full parameter set, replayable, continuable, batch-downloadable as zip, batch-deletable.
-- **Local & private** — runs against your own Stable Audio 3 install on Apple Silicon (MLX, Metal GPU) or Windows/Linux (TFLite CPU). No cloud, no API keys.
+- **Local & private** — runs against your own Stable Audio 3 install on Apple Silicon (MLX, Metal GPU) or Windows/Linux (TFLite CPU, or PyTorch CUDA on NVIDIA). No cloud, no API keys.
 
 Companions: the research/tutorial page [`index.html`](index.html) (zh-Hant) explains the underlying pipeline, parameters, prompt engineering and benchmark data in depth — open it in any browser.
 
@@ -23,27 +23,103 @@ See [INSTALL.md](INSTALL.md) (humans) or [AGENTS.md](AGENTS.md) (AI-agent bootst
 
 ```bash
 # macOS / Linux
-./install.sh    # clones upstream stable-audio-3, sets up runtime + this UI
-./run.sh
+./install.sh    # clones upstream stable-audio-3, sets up runtime + this UI, then launches it
+./run.sh        # restart the UI later
 
 # Windows (PowerShell)
 .\install.ps1
-.\run.bat
+.\run.bat        # restart the UI later
 ```
 
 Then open http://127.0.0.1:7860
 
-Requirements: Python 3.11, uv, ~8 GB disk for model weights. Apple Silicon uses the MLX runtime; Windows/Linux use the TFLite runtime. Medium model weights require a Hugging Face account and accepting the `stabilityai/stable-audio-3-medium` license.
+Requirements: Python 3.11, uv, ~8 GB disk for model weights. Apple Silicon uses the MLX runtime; Windows/Linux use the TFLite runtime on CPU (a machine with an NVIDIA GPU, on Windows or Linux, can use the PyTorch CUDA route instead).
 
-## Features
+### Model downloads & Hugging Face access
 
-**Generate** — three sub-tabs (fast music / sound FX / high-quality music). Templates auto-fill prompt + parameters. Advanced accordion exposes decoder, steps, CFG, σmax, seed, negative prompt, reference audio (audio-to-audio) and inpaint range. Batch generation up to 8 variations with reproducible seeds.
+Weights are downloaded automatically on first use. Whether that download needs a Hugging Face account depends on the runtime:
 
-**History** — filterable table of every generation; select a record to play its files and inspect full parameters; "continue" reloads every parameter (including length and seed) into a generator panel.
+| Runtime | Typical platform | HF account needed? |
+|---|---|---|
+| MLX (`optimized/mlx`) | macOS Apple Silicon | **No** |
+| TFLite (`optimized/tflite`) | Windows / Linux, CPU | **No** |
+| PyTorch (upstream `stable-audio-3`) | NVIDIA GPU | **Yes** |
 
-**Library** — file-centric view with per-file preview, batch zip download, batch delete (deletion also prunes history records and their archive folders).
+Why: the MLX/TFLite runtimes use the *optimized* weights in `stabilityai/stable-audio-3-optimized`, which are public — anonymous downloads work. The original PyTorch SA3 weights (`stable-audio-3-medium`, `stable-audio-3-small-music`, `stable-audio-3-small-sfx`) are **gated**: you need an HF account, you must click **Agree and access repository** on each model page, and the machine must be logged in (`HF_TOKEN` or `hf auth login`).
 
-**Settings** — interface language (10 languages incl. English / 繁體中文, live switch), color theme (4 palettes, live preview), SA3 runtime path.
+#### Windows: which route needs what
+
+- **CPU route (TFLite, default):** no Hugging Face account. `.\install.ps1` sets up the runtime; on first generation the weights download anonymously from the public optimized repo (~8 GB). Just let it finish.
+- **NVIDIA GPU route (PyTorch/CUDA):** the HF gate applies. `install.ps1` detects the GPU and asks for a token; if you skip that:
+  1. Create an account at https://huggingface.co
+  2. Open https://huggingface.co/stabilityai/stable-audio-3-medium and click **Agree and access repository** (do the same for `stable-audio-3-small-music` if you use it)
+  3. Run `uvx --from huggingface_hub hf auth login` (or set `HF_TOKEN`)
+  4. Re-run `.\install.ps1`
+- Note: logging in is not enough by itself — without the "Agree" click, downloads return 403.
+- Also note: PyPI's Windows torch wheel is CPU-only; `install.ps1` reinstalls the CUDA build. Don't run a plain `uv sync` afterwards or you'll silently fall back to CPU.
+
+## Usage
+
+The app has four tabs: **Generate**, **History**, **Library** and **Settings**. Everything below also applies to the 繁體中文 interface, which mirrors it one-to-one.
+
+### 1. Pick a generator
+
+The **Generate** tab has three sub-tabs, one per model:
+
+| Sub-tab | Model | Good for |
+|---|---|---|
+| Music (fast) | `sm-music` | quick background music, loops, beds |
+| Sound FX | `sm-sfx` | short effects, foley, ambience |
+| Music (high quality) | `medium` | final music when quality matters (slower) |
+
+### 2. Pick a template, then edit the prompt
+
+Choose a **Template** (corporate film, podcast intro, rain ambience…) and it fills in the prompt, the length and the recommended parameters, plus a one-line hint. The prompt field stays editable: the template is a starting point, not a cage.
+
+### 3. Set length and batch count
+
+- **Length (seconds)** — 3–120 s. Defaults depend on the sub-tab (10 s music, 5 s SFX).
+- **Batch count** — 1–8 variations per run. Each variation gets its own seed, so you can keep the one you like and reproduce it later.
+
+### 4. Press Generate
+
+Progress streams into the status line below the button. Finished variations appear as players with a download box; **Cancel** stops the batch immediately — the variation in progress is discarded, already-finished ones stay. Every result is written to `output/archive/<timestamp>_<slug>/` with `prompt.txt` and `meta.json`, so it is reproducible.
+
+### 5. Advanced settings (optional)
+
+Open the **Advanced settings** accordion when you need more control:
+
+- **Decoder** — `same-s` (fast) / `same-l` (finer).
+- **Steps** (1–16) — higher = slower, potentially more detail.
+- **CFG** (0–10) — how strictly the prompt is followed; 1.0 is a good default.
+- **σmax** (0.01–2.0) — initial noise level.
+- **Seed** — random, or fixed for reproducibility (the seed actually used is shown after each run).
+- **Negative prompt** — things you *don't* want ("no vocals", "no drums").
+- **Reference audio** (A2A) — upload a 44.1 kHz WAV to transform/extend it.
+- **Inpaint range** — `start,end` in seconds (e.g. `4,7`), to regenerate only part of the reference audio.
+
+![Advanced settings](assets/screenshots/en/advanced.png)
+
+### 6. History
+
+Every generation is a row: time, prompt, template, model, length, file count. Filter by style / model / length / keyword, select a record to replay its files and inspect its summary; the **Continue (load parameters)** panel holds the full parameter set (including negative prompt, batch count, inpaint and reference audio) and loads it back into a generator panel to generate more variations from it.
+
+![History tab](assets/screenshots/en/history.png)
+
+### 7. Library
+
+The file-centric view: every generated file with its metadata. Check a single file to preview it, download the selection as a zip, or delete it (deletion also prunes the matching history records and archive folders).
+
+![Library tab](assets/screenshots/en/library.png)
+
+### 8. Settings
+
+- **Interface language** — 10 languages, switched live.
+- **Color theme** — 7 palettes with a live preview, plus appearance mode (system / light / dark).
+- **Runtime path** — point the UI at your SA3 runtime (`optimized/mlx`, `optimized/tflite`, or the upstream repo root); **Save & check** validates it.
+- Also shows the HF note, the output directory, and the runtime path currently in effect.
+
+![Settings tab](assets/screenshots/en/settings.png)
 
 ## Configuration
 
@@ -53,7 +129,7 @@ Runtime resolution order:
 2. `settings.json` (writable from the Settings tab)
 3. `~/stable-audio-3/optimized/<mlx|tflite>` platform default
 
-Generated audio lands in `output/archive/<timestamp>_<slug>/` together with `prompt.txt` and `meta.json`, so every clip is reproducible. `output/` and `settings.json` are gitignored.
+Generated audio lands in `output/archive/<timestamp>_<slug>/` together with `prompt.txt` and `meta.json`, so every clip is reproducible. `output/` and `settings.json` are gitignored. Set `SA3_DATA_DIR` to relocate `output/`, history and settings in one move (portable installs, tests).
 
 ## Development
 
@@ -64,7 +140,7 @@ npm install && npx playwright install chromium
 npm test
 ```
 
-Tests boot the UI against an isolated data dir (fresh `SA3_DATA_DIR` in `/tmp` per run) — your real `output/` and `settings.json` are never touched. The generation test needs a working SA3 runtime (resolved from `SA3_REPO`/`SA3_PYTHON`, `settings.json`, or `~/stable-audio-3/optimized/mlx` — see `playwright.config.mjs`); boot/visual tests pass without one. Tests are order-dependent and run single-worker against one shared server.
+Tests boot the UI against an isolated data dir (fresh `SA3_DATA_DIR` in the OS temp directory per run) — your real `output/` and `settings.json` are never touched. The generation test needs a working SA3 runtime (resolved from `SA3_REPO`/`SA3_PYTHON`, `settings.json`, or `~/stable-audio-3/optimized/mlx` — see `playwright.config.mjs`); boot/visual tests pass without one. Tests are order-dependent and run single-worker against one shared server. The UI requires Gradio >= 6 (`requirements.txt`) — on Gradio 5 it boots but audio players silently 404.
 
 ## License stack — read before use
 
@@ -90,23 +166,7 @@ The sample WAVs in `assets/audio/` were generated locally with Stable Audio 3 an
 ├── templates.json          # 10-language template library (music + sfx; prompts stay English)
 ├── index.html              # zh-Hant deep-dive tutorial page
 ├── prompts/prompt_library.md                     # prompt cheat sheet
-└── assets/audio/           # locally generated sample clips
+└── assets/
+    ├── audio/              # locally generated sample clips
+    └── screenshots/        # README screenshots (en / zh-Hant)
 ```
-
----
-
-## 繁體中文
-
-給**不會用的人**的 Stable Audio 3 模板產生器：選模板 → 寫需求 → 按生成，不需要懂 steps、CFG、σmax。
-
-- **任務導向模板**：企業形象片、Podcast 片頭、紀錄片訪談、腳步聲、雨聲……每個模板自動帶入建議參數與用途提示。
-- **雙語介面**：繁體中文 / English，Settings 即時切換。
-- **History / Library**：每次生成完整留存參數，可播放、接續生成、批次 zip 下載、批次刪除。
-- **本機執行**：Apple Silicon 走 MLX（Metal GPU），Windows/Linux 走 TFLite（CPU）。無雲端、無 API key。
-- **佈景主題**：4 組色系即時切換。
-
-安裝見 [INSTALL.md](INSTALL.md)；深度教學（管線、參數、prompt 工程、實測數據）請用瀏覽器開啟 [`index.html`](index.html)。
-
-E2E 測試：`npm install && npx playwright install chromium`，然後 `npm test`（Playwright 1.64）。測試使用隔離資料目錄，不會動到真正的 `output/`；生成測試需要可用的 SA3 runtime。
-
-授權注意：本 repo 為 MIT，但模型權重受 [Stability AI Community License](https://stability.ai/license) 約束（年營收 US$1M 以下免費、商用需註冊），T5Gemma 另有 [Gemma 條款](https://ai.google.dev/gemma/terms)。
