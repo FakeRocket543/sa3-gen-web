@@ -108,13 +108,18 @@ class ToolError(Exception):
 
 
 def unique_path(path: Path) -> Path:
-    """`name-2.ext`, `name-3.ext`, ... on collision (Swift library rule)."""
-    if not path.exists():
+    """`name-2.ext`, `name-3.ext`, ... on collision (Swift library rule:
+    a same-stem sidecar counts as taken too, so provenance is never
+    inherited or overwritten)."""
+    def taken(p: Path) -> bool:
+        return p.exists() or p.with_suffix(".json").exists()
+
+    if not taken(path):
         return path
     n = 2
     while True:
         cand = path.with_name(f"{path.stem}-{n}{path.suffix}")
-        if not cand.exists():
+        if not taken(cand):
             return cand
         n += 1
 
@@ -271,13 +276,23 @@ class JobStore:
         """Reconcile the queue file on launch; returns still-queued jobs."""
         with self._lock:
             loaded = self._load_locked()
+            queued = []
             for entry in loaded:
                 if entry.get("state") == "running":
                     entry.update(state="failed", error="interrupted by restart",
                                  finished_at=now_iso())
+                elif entry.get("state") == "queued":
+                    if isinstance(entry.get("out_path"), str) and entry["out_path"]:
+                        queued.append(dict(entry))
+                    else:
+                        # never resubmit an entry we cannot run: it would
+                        # crash every launch in a loop
+                        entry.update(state="failed",
+                                     error="invalid queue entry: missing out_path",
+                                     finished_at=now_iso())
             self._persisted = loaded
             self._save_locked()
-            return [dict(e) for e in loaded if e.get("state") == "queued"]
+            return queued
 
     def persisted_snapshot(self) -> list[dict]:
         with self._lock:
@@ -292,7 +307,8 @@ class JobStore:
             self._jobs[job_id] = {
                 "job_id": job_id, "kind": kind, "state": "queued", "stage": "queued",
                 "progress": None, "step": None, "total_steps": None,
-                "out_path": out_path, "error": None, "created_at": now_iso(),
+                "out_path": out_path, "error": None,
+                "created_at": (persisted or {}).get("created_at") or now_iso(),
                 "started_at": None, "finished_at": None,
                 "batch_id": (persisted or {}).get("batch_id"),
                 "variant_index": (persisted or {}).get("variant_index"),
@@ -418,6 +434,23 @@ class JobStore:
                 self._save_locked()
                 return {"job_id": job_id, "state": "queued", "retry": "requeued_for_next_launch"}
         raise ToolError(f"unknown job id: {job_id}")
+
+    def shutdown(self, timeout: float = 30.0) -> None:
+        """Stdin closed: stop taking queued work and cancel the running job
+        so its subprocess dies with the server instead of orphaning."""
+        with self._lock:
+            self._pending.clear()
+            for job_id, snap in self._jobs.items():
+                if snap.get("state") == "running":
+                    event = self._cancel.get(job_id)
+                    if event is not None:
+                        event.set()
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            with self._lock:
+                if not any(s.get("state") == "running" for s in self._jobs.values()):
+                    return
+            time.sleep(0.05)
 
     def queue_status(self, batch_id: str | None = None) -> dict:
         with self._lock:
@@ -675,6 +708,9 @@ class Server:
         if not (SECONDS_MIN <= seconds <= SECONDS_MAX):
             raise ToolError(f"seconds must be {SECONDS_MIN}...{SECONDS_MAX} "
                             f"(the SA3 runtime range), got {seconds:g}")
+        # the runtime takes whole seconds; truncate before the inpaint check
+        # so the validated range is the one that actually runs
+        seconds = int(seconds)
         steps = _integer(args, "steps", (tpl or {}).get("steps", DEFAULT_STEPS))
         if steps is None:
             steps = DEFAULT_STEPS
@@ -843,9 +879,9 @@ class Server:
         return _json_result({"job_id": job_id})
 
     def tool_batch_submit(self, args: dict) -> dict:
-        count = _integer(args, "count", 1)
+        count = _integer(args, "count")
         if count is None:
-            count = 1
+            raise ToolError("count is required")
         if not (1 <= count <= 16):
             raise ToolError("count must be 1...16")
         out_stem = args.get("out_stem")
@@ -868,7 +904,10 @@ class Server:
         else:
             paths = [stem if count == 1 else
                      stem.with_name(f"{stem.name}-v{i + 1}") for i in range(count)]
-            paths = [p.with_suffix(".wav") if p.suffix.lower() != ".wav" else p for p in paths]
+            # append, never with_suffix(): a dotted stem ("take.v2") would
+            # otherwise collapse every variant onto "take.wav"
+            paths = [p if p.suffix.lower() == ".wav" else p.parent / (p.name + ".wav")
+                     for p in paths]
         jobs = []
         for i, path in enumerate(paths):
             seed = base_seed if i == 0 else (base_seed + i * 7919) % MAX_SEED
@@ -1068,6 +1107,16 @@ class Server:
             raise ToolError("overwrite must be a boolean")
         if dest.exists() and not overwrite:
             raise ToolError(f"destination exists: {dest}")
+        if dest.exists() and dest.samefile(src):
+            # never export onto the source: a range cut would truncate it
+            if start is not None or fmt != "wav" or src.suffix.lower() != ".wav":
+                raise ToolError(f"export destination is the source file: {dest}")
+            payload = {"path": str(dest), "format": fmt, "source": str(src),
+                       "bytes": dest.stat().st_size}
+            duration = wav_duration(dest)
+            if duration is not None:
+                payload["duration_seconds"] = duration
+            return _json_result(payload)
         dest.parent.mkdir(parents=True, exist_ok=True)
 
         native_wav = fmt == "wav" and src.suffix.lower() == ".wav"
@@ -1100,11 +1149,17 @@ class Server:
 
     @staticmethod
     def _cut_wav(src: Path, dest: Path, start: float, end: float) -> None:
-        with wave.open(str(src)) as reader:
-            rate = reader.getframerate()
-            reader.setpos(int(start * rate))
-            frames = reader.readframes(int((end - start) * rate))
-            channels, width = reader.getnchannels(), reader.getsampwidth()
+        try:
+            with wave.open(str(src)) as reader:
+                rate = reader.getframerate()
+                total = reader.getnframes()
+                first = min(int(start * rate), total)
+                last = min(int(end * rate), total)
+                reader.setpos(first)
+                frames = reader.readframes(max(0, last - first))
+                channels, width = reader.getnchannels(), reader.getsampwidth()
+        except wave.Error as exc:
+            raise ToolError(f"cannot cut WAV: {exc}") from exc
         with wave.open(str(dest), "wb") as writer:
             writer.setnchannels(channels)
             writer.setsampwidth(width)
@@ -1175,7 +1230,7 @@ TOOLS = [
                        "<out_stem>-vN.wav (count 1: <out_stem>.wav). Returns "
                        "{jobs: [{job_id, out_path, seed, variant_index}]} plus batch_id when count > 1.",
         "inputSchema": _object_schema({**_GEN_PROPERTIES, "count": {
-            "type": "integer", "description": "Number of variants, 1...16 (default 1)."},
+            "type": "integer", "description": "Number of variants, 1...16 (required)."},
             "out_stem": {"type": "string",
                          "description": "Output stem (path prefix, .wav suffix optional). "
                                         "Mutually exclusive with out_path."}},
@@ -1291,6 +1346,29 @@ TOOL_NAMES = {tool["name"] for tool in TOOLS}
 # ---------------------------------------------------------------------------
 
 
+def _acquire_queue_lock(queue_dir: Path):
+    """Exclusive inter-process lock on the queue dir, held for the process
+    lifetime (the queue file is a last-writer-wins snapshot, so two servers
+    sharing a dir would lose updates and double-run jobs). None when another
+    sa3-mcp instance owns it."""
+    queue_dir.mkdir(parents=True, exist_ok=True)
+    fh = open(queue_dir / "generation-queue.lock", "w")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            fh.write(" ")
+            fh.flush()
+            fh.seek(0)
+            msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fh.close()
+        return None
+    return fh
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="sa3-mcp",
@@ -1309,6 +1387,11 @@ def main(argv: list[str] | None = None) -> int:
     library_dir = Path(args.library_dir or os.environ.get("SA3_LIBRARY_DIR")
                        or (OUTPUT_DIR / "library")).expanduser()
 
+    lock = _acquire_queue_lock(queue_dir)
+    if lock is None:
+        log(f"queue dir {queue_dir} is already owned by another sa3-mcp instance "
+            "(use --queue-dir for parallel sessions)")
+        return 1
     server = Server(out_dir=out_dir, queue_dir=queue_dir, library_dir=library_dir,
                     fake_generate=fake)
     server.jobs.configure_persistence(queue_dir)
@@ -1319,6 +1402,7 @@ def main(argv: list[str] | None = None) -> int:
     for entry in server.jobs.restore():
         server.submit_generation({}, Path(entry["out_path"]), job_id=entry["id"], persisted=entry)
     server.run()
+    server.jobs.shutdown()
     return 0
 
 

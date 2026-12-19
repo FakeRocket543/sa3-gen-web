@@ -194,6 +194,63 @@ class GenerationTests(ServerTestCase):
         result = self.call("sa3_batch_submit", {"prompt": "x", "count": 2.5})
         self.assertTrue(result["isError"])
 
+    def test_batch_out_stem_with_dot_keeps_variants_distinct(self):
+        payload = json.loads(self.call("sa3_batch_submit", {
+            "prompt": "dotted", "count": 3, "seconds": 3,
+            "out_stem": str(self.dir / "take.v2")})["content"][0]["text"])
+        names = [Path(j["out_path"]).name for j in payload["jobs"]]
+        self.assertEqual(names, ["take.v2-v1.wav", "take.v2-v2.wav", "take.v2-v3.wav"])
+
+    def test_restored_job_keeps_created_at_and_invalid_entries_fail(self):
+        queue_dir = self.dir / "queue2"
+        queue_dir.mkdir(parents=True)
+        created = "2026-01-02T03:04:05Z"
+        (queue_dir / "generation-queue.json").write_text(json.dumps({"jobs": [
+            {"id": "KEEP-1", "prompt": "keep", "out_path": str(self.dir / "keep.wav"),
+             "seconds": 3, "steps": 8, "cfg": 1.0, "seed": 42, "model": "small-music",
+             "state": "queued", "created_at": created},
+            {"id": "BAD-1", "state": "queued", "created_at": created},
+        ]}), encoding="utf-8")
+        fresh = sa3_mcp.Server(out_dir=self.dir / "out", queue_dir=queue_dir,
+                               library_dir=self.dir / "library", fake_generate=True)
+        fresh.jobs.configure_persistence(queue_dir)
+        queued = fresh.jobs.restore()
+        self.assertEqual([e["id"] for e in queued], ["KEEP-1"])
+        persisted = {e["id"]: e for e in fresh.jobs.persisted_snapshot()}
+        self.assertEqual(persisted["BAD-1"]["state"], "failed")
+        job_id = fresh.submit_generation({}, Path(queued[0]["out_path"]),
+                                         job_id="KEEP-1", persisted=queued[0])
+        wait_for(lambda: fresh.jobs.snapshot(job_id)["state"] == "completed")
+        self.assertEqual(fresh.jobs.snapshot(job_id)["created_at"], created)
+
+    def test_shutdown_cancels_running_and_keeps_queued(self):
+        store = self.server.jobs
+        started = threading.Event()
+
+        def work(job_id):
+            started.set()
+            event = store.cancel_event(job_id)
+            while not event.is_set():
+                time.sleep(0.01)
+            raise RuntimeError("cancel requested")
+
+        running = store.submit("generate", work)
+        queued = store.submit("generate", lambda _jid: None)
+        self.assertTrue(started.wait(5))
+        store.shutdown(timeout=5)
+        self.assertEqual(store.snapshot(running)["state"], "failed")
+        self.assertEqual(store.snapshot(queued)["state"], "queued")
+
+    def test_queue_lock_is_exclusive(self):
+        lock_dir = self.dir / "locked"
+        first = sa3_mcp._acquire_queue_lock(lock_dir)
+        self.assertIsNotNone(first)
+        self.assertIsNone(sa3_mcp._acquire_queue_lock(lock_dir))
+        first.close()
+        again = sa3_mcp._acquire_queue_lock(lock_dir)
+        self.assertIsNotNone(again)
+        again.close()
+
     def test_queue_status_counts_and_persists(self):
         result = self.call("sa3_generate_submit", {"prompt": "queued", "seconds": 3})
         job_id = json.loads(result["content"][0]["text"])["job_id"]
@@ -287,6 +344,31 @@ class LibraryTests(ServerTestCase):
         self.assertEqual(saved["model"], "small-sfx")
         sidecar = json.loads((self.dir / "library" / "keep.json").read_text())
         self.assertEqual(sidecar["source"], "generated")
+
+    def test_import_uniquifies_against_existing_sidecar(self):
+        lib = self.server.library_dir
+        lib.mkdir(parents=True, exist_ok=True)
+        (lib / "snip.json").write_text(json.dumps({"prompt": "OLD PROVENANCE",
+                                                  "model": "small-sfx"}))
+        src = silent_wav(self.dir / "incoming" / "snip.wav")
+        entry = json.loads(self.call("sa3_library_import", {"path": str(src)})["content"][0]["text"])
+        self.assertEqual(entry["name"], "snip-2.wav")
+        self.assertNotEqual(entry.get("prompt"), "OLD PROVENANCE")
+        self.assertEqual(json.loads((lib / "snip.json").read_text())["prompt"], "OLD PROVENANCE")
+
+    def test_export_to_source_is_guarded_and_range_clamps(self):
+        src = silent_wav(self.dir / "same.wav", 1.0)
+        payload = json.loads(self.call("sa3_export", {"path": str(src)})["content"][0]["text"])
+        self.assertEqual(payload["path"], str(src))
+        guarded = self.call("sa3_export", {"path": str(src), "range": "0.2,0.5",
+                                          "out_path": str(src)})
+        self.assertTrue(guarded["isError"])
+        with wave.open(str(src)) as w:
+            self.assertAlmostEqual(w.getnframes() / w.getframerate(), 1.0, places=2)
+        clamped = json.loads(self.call("sa3_export", {
+            "path": str(src), "range": "0.1,10"})["content"][0]["text"])
+        with wave.open(clamped["path"]) as w:
+            self.assertAlmostEqual(w.getnframes() / w.getframerate(), 0.9, places=2)
 
     def test_import_rejects_unsupported_extension(self):
         bad = self.dir / "note.txt"

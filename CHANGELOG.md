@@ -17,6 +17,15 @@ from the commit history (`git log`).
   superseded by the `sfx-*` scheme (e.g. `ocean` → `sfx-ocean`,
   `bird` → `sfx-birds`).
 
+### Fixed
+- **MCP server review findings (2026-12-19)** — export onto the source file
+  is guarded; a dotted `out_stem` no longer collapses every variant onto one
+  path; library copies never inherit or overwrite a same-stem sidecar; an
+  invalid queued entry fails instead of crashing startup in a loop; the
+  queue dir is locked against a second server; restored jobs keep
+  `created_at`; fractional seconds are truncated before inpaint validation;
+  stdin EOF cancels the running job instead of orphaning its subprocess.
+
 ### Added
 - **MCP server `sa3-mcp` (2026-12-19)** — `ui/sa3_mcp.py` exposes the
   template catalog, background generation (serial FIFO queue persisted to

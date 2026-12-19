@@ -53,6 +53,11 @@ the client's version when supported, else answers `2025-06-18`).
 
 `<data>` is `SA3_DATA_DIR` when set, else the repository root.
 
+The queue dir is exclusively locked per process (`generation-queue.lock`):
+a second server pointed at the same dir exits with a clear stderr message
+instead of double-running jobs or losing queue updates. Give parallel
+sessions their own `--queue-dir`.
+
 ## Tools
 
 Tool results carry the payload as a JSON text block; object payloads are
@@ -64,9 +69,11 @@ unknown tool `-32602`).
 ### `sa3_templates_list`
 
 Array of `{id, label_en, label_zh, prompt, seconds, steps, cfg, kind?,
-category?, mood?, genre?, loop?}` from the bundled catalog (72 entries:
-39 music + 33 sfx). `kind` is `"music"` or `"sfx"`; the `custom` starter
-has none. `structuredContent` wraps it as `{"templates": [...]}`.
+category?, mood?, genre?, loop?}` from the bundled catalog: 71 returned
+entries from 72 catalog rows (39 music + 33 sfx; the `custom` starter
+exists in both sections and is returned once). `kind` is `"music"` or
+`"sfx"`; the `custom` starter has none. `structuredContent` wraps it as
+`{"templates": [...]}`.
 
 ### `sa3_generate_submit`
 
@@ -180,6 +187,9 @@ server ← {…"state":"completed","stage":"done","progress":1.0,"out_path":"/�
 - One job at a time (FIFO); extras report `queued`.
 - Jobs persist across restarts (generation only): queued jobs are
   resubmitted on launch, interrupted running jobs become failed.
+- On stdin EOF the server stops taking queued work and cancels the
+  running job so its subprocess dies with the server (queued jobs stay
+  queued for the next launch).
 - MCP outputs land in the out dir and are separate from the UI history;
   `sa3_library_save` imports one into the library (and thus the UI).
 - Generation needs a configured SA3 runtime with downloaded weights;

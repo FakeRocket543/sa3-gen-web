@@ -78,13 +78,12 @@ Differences forced by this stack, all documented in `docs/MCP.md`:
 | Real generation through the MCP (`sa3_generate_submit` → `sa3_job_status` on the local MLX runtime) | **completed**, `out_path` WAV 529,244 bytes |
 | Protocol smoke over a real subprocess (`initialize`, `tools/list`, unknown tool) | correct frames, 11 tools, logs only on stderr |
 | Playwright e2e after the core extraction (`npm test`) | **12 passed** |
+| `npm run test:mcp` after the review fixes (27 tests) | **27 passed** |
 | Self-review pass (schema parity, lock discipline, path validation, dispatch hardening) | 4 issues found and fixed: persisted entries carried non-schema `total_steps`/null fields, a crashing tool could kill the server, batch payload typing, stale `t0`/call-site leftovers |
+| Independent reviewer subagent on the full diff | 11 findings (5 P2, 6 P3), **all fixed**: export-onto-source guard, dotted `out_stem` path collapse, same-stem sidecar collisions, crash-loop on a queued entry without `out_path`, missing inter-process queue lock, unclamped export range, restored `created_at`, fractional-seconds inpaint mismatch, `count` schema/default mismatch, template-count doc, orphaned subprocess on stdin EOF |
 
 ## 4. Known limits
 
-- An independent reviewer subagent was spawned on this diff; it was still
-  running when the release was cut. Any finding it reports lands as a
-  follow-up commit/release rather than silently.
 - Stage/progress are parsed from the runtime's log; the MLX runtime prints
   `[n/5]` stage markers but no per-step lines, so `step` stays unknown.
 - MCP outputs go to `output/mcp` and are separate from the UI history;
