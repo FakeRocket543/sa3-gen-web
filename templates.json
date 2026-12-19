@@ -18,7 +18,6 @@
       "seconds": 10,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "Describe the mood and use case you want.",
         "zh-Hant": "請描述你想要的音樂氛圍與用途。",
@@ -50,7 +49,6 @@
       "seconds": 10,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For brand films and company intros.",
         "zh-Hant": "適合品牌影片、公司介紹。",
@@ -62,7 +60,20 @@
         "pt": "Para filmes de marca e intros de empresa.",
         "ru": "Для брендовых фильмов и интро компаний.",
         "ur": "برانڈ فلموں اور کمپنی تعارف کے لیے۔"
-      }
+      },
+      "category": "corporate",
+      "mood": [
+        "confident",
+        "uplifting",
+        "bright"
+      ],
+      "genre": [
+        "corporate",
+        "orchestral"
+      ],
+      "bpm": 100,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "doc-interview",
@@ -82,7 +93,6 @@
       "seconds": 10,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For interviews, documentaries, voice-over.",
         "zh-Hant": "適合訪談、紀實、旁白。",
@@ -94,7 +104,19 @@
         "pt": "Para entrevistas, documentários, narração.",
         "ru": "Для интервью, документальных фильмов, озвучки.",
         "ur": "انٹرویوز، ڈاکیومینٹریز، وائس اوور کے لیے۔"
-      }
+      },
+      "category": "documentary",
+      "mood": [
+        "calm",
+        "dramatic"
+      ],
+      "genre": [
+        "classical",
+        "easy-listening"
+      ],
+      "bpm": 70,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "epic-buildup",
@@ -114,7 +136,6 @@
       "seconds": 12,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For trailers, climaxes, turning points.",
         "zh-Hant": "適合預告、高潮、轉折。",
@@ -126,7 +147,19 @@
         "pt": "Para trailers, clímax, pontos de viragem.",
         "ru": "Для трейлеров, кульминаций, поворотов сюжета.",
         "ur": "ٹریلرز، عروج، موڑ کے لیے۔"
-      }
+      },
+      "category": "cinematic",
+      "mood": [
+        "epic",
+        "dramatic"
+      ],
+      "genre": [
+        "cinematic",
+        "orchestral"
+      ],
+      "bpm": 90,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "lofi",
@@ -146,7 +179,6 @@
       "seconds": 10,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For vlogs, study sessions, relaxed content.",
         "zh-Hant": "適合 vlog、學習、輕鬆內容。",
@@ -158,7 +190,18 @@
         "pt": "Para vlogs, sessões de estudo, conteúdo relaxado.",
         "ru": "Для влогов, учебных сессий, расслабленного контента.",
         "ur": "ولاگس، مطالعاتی سیشنز، پرسکون مواد کے لیے۔"
-      }
+      },
+      "category": "social",
+      "mood": [
+        "calm",
+        "dreamy"
+      ],
+      "genre": [
+        "lo-fi"
+      ],
+      "bpm": 120,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "ambient",
@@ -178,7 +221,6 @@
       "seconds": 15,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For meditation, space, tech moods.",
         "zh-Hant": "適合冥想、空間、科技感。",
@@ -190,7 +232,17 @@
         "pt": "Para meditação, espaço, ambientes tech.",
         "ru": "Для медитации, космоса, технологических настроений.",
         "ur": "مراقبہ، خلا، ٹیک ماحول کے لیے۔"
-      }
+      },
+      "category": "ambient",
+      "mood": [
+        "calm",
+        "dreamy"
+      ],
+      "genre": [
+        "ambient"
+      ],
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "news-bed",
@@ -210,7 +262,6 @@
       "seconds": 10,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For news and information programs.",
         "zh-Hant": "適合新聞、播報、資訊節目。",
@@ -222,7 +273,18 @@
         "pt": "Para notícias e programas de informação.",
         "ru": "Для новостей и информационных программ.",
         "ur": "خبروں اور معلوماتی پروگراموں کے لیے۔"
-      }
+      },
+      "category": "news",
+      "mood": [
+        "confident",
+        "tense"
+      ],
+      "genre": [
+        "electronic"
+      ],
+      "bpm": 110,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "podcast-intro",
@@ -242,7 +304,6 @@
       "seconds": 8,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For podcasts and channel intros.",
         "zh-Hant": "適合 podcast、頻道片頭。",
@@ -254,7 +315,19 @@
         "pt": "Para podcasts e intros de canal.",
         "ru": "Для подкастов и интро каналов.",
         "ur": "پوڈکاسٹس اور چینل انٹروز کے لیے۔"
-      }
+      },
+      "category": "podcast",
+      "mood": [
+        "bright",
+        "uplifting",
+        "playful"
+      ],
+      "genre": [
+        "acoustic-folk"
+      ],
+      "bpm": 110,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "romantic-piano",
@@ -274,7 +347,6 @@
       "seconds": 12,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For emotion, memories, romance.",
         "zh-Hant": "適合情感、回憶、浪漫。",
@@ -286,7 +358,17 @@
         "pt": "Para emoção, memórias, romance.",
         "ru": "Для эмоций, воспоминаний, романтики.",
         "ur": "جذبات، یادوں، رومانس کے لیے۔"
-      }
+      },
+      "category": "easy-listening",
+      "mood": [
+        "romantic",
+        "calm"
+      ],
+      "genre": [
+        "classical"
+      ],
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "edm",
@@ -306,7 +388,6 @@
       "seconds": 10,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For parties, sports, high energy.",
         "zh-Hant": "適合派對、運動、高能量。",
@@ -318,7 +399,19 @@
         "pt": "Para festas, desporto, alta energia.",
         "ru": "Для вечеринок, спорта, высокой энергии.",
         "ur": "پارٹیز، کھیل، بلند توانائی کے لیے۔"
-      }
+      },
+      "category": "fitness",
+      "mood": [
+        "happy",
+        "epic",
+        "futuristic"
+      ],
+      "genre": [
+        "electronic"
+      ],
+      "bpm": 128,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "jazz-trio",
@@ -338,7 +431,6 @@
       "seconds": 15,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For cafés, nighttime, sophistication.",
         "zh-Hant": "適合咖啡館、夜間、質感。",
@@ -350,7 +442,18 @@
         "pt": "Para cafés, noite, sofisticação.",
         "ru": "Для кафе, ночи, утончённости.",
         "ur": "کیفے، رات، نفاست کے لیے۔"
-      }
+      },
+      "category": "easy-listening",
+      "mood": [
+        "calm",
+        "romantic"
+      ],
+      "genre": [
+        "jazz"
+      ],
+      "bpm": 95,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "folk-guitar",
@@ -370,7 +473,6 @@
       "seconds": 12,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For warmth, nature, storytelling.",
         "zh-Hant": "適合溫馨、自然、故事。",
@@ -382,7 +484,19 @@
         "pt": "Para calor, natureza, narrativa.",
         "ru": "Для теплоты, природы, повествования.",
         "ur": "گرماہٹ، فطرت، کہانی گوئی کے لیے۔"
-      }
+      },
+      "category": "easy-listening",
+      "mood": [
+        "calm",
+        "uplifting"
+      ],
+      "genre": [
+        "folk",
+        "acoustic-folk"
+      ],
+      "bpm": 100,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "scifi-space",
@@ -402,7 +516,6 @@
       "seconds": 15,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For sci-fi, space, technology.",
         "zh-Hant": "適合科幻、太空、科技。",
@@ -414,7 +527,19 @@
         "pt": "Para sci-fi, espaço, tecnologia.",
         "ru": "Для sci-fi, космоса, технологий.",
         "ur": "سائنس فائی، خلا، ٹیکنالوجی کے لیے۔"
-      }
+      },
+      "category": "ambient",
+      "mood": [
+        "futuristic",
+        "dreamy",
+        "mysterious"
+      ],
+      "genre": [
+        "ambient",
+        "electronic"
+      ],
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "horror-suspense",
@@ -434,7 +559,6 @@
       "seconds": 12,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For thrillers, suspense, tension.",
         "zh-Hant": "適合驚悚、懸疑、緊張。",
@@ -446,7 +570,19 @@
         "pt": "Para thrillers, suspense, tensão.",
         "ru": "Для триллеров, саспенса, напряжения.",
         "ur": "تھرلرز، suspense، تناؤ کے لیے۔"
-      }
+      },
+      "category": "cinematic",
+      "mood": [
+        "dark",
+        "tense",
+        "mysterious"
+      ],
+      "genre": [
+        "cinematic"
+      ],
+      "bpm": 80,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "kids-playful",
@@ -466,7 +602,6 @@
       "seconds": 8,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For children, education, fun.",
         "zh-Hant": "適合兒童、教育、輕鬆。",
@@ -478,7 +613,19 @@
         "pt": "Para crianças, educação, diversão.",
         "ru": "Для детских проектов, образования, веселья.",
         "ur": "بچوں، تعلیم، تفریح کے لیے۔"
-      }
+      },
+      "category": "kids",
+      "mood": [
+        "playful",
+        "happy",
+        "funny"
+      ],
+      "genre": [
+        "children"
+      ],
+      "bpm": 120,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "boss-battle",
@@ -498,7 +645,6 @@
       "seconds": 10,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For games, battles, climaxes.",
         "zh-Hant": "適合遊戲、戰鬥、高潮。",
@@ -510,7 +656,20 @@
         "pt": "Para jogos, batalhas, clímax.",
         "ru": "Для игр, сражений, кульминаций.",
         "ur": "گیمز، لڑائیوں، عروج کے لیے۔"
-      }
+      },
+      "category": "game",
+      "mood": [
+        "epic",
+        "angry",
+        "dramatic"
+      ],
+      "genre": [
+        "electronic",
+        "rock"
+      ],
+      "bpm": 160,
+      "loop": false,
+      "vocals": "instrumental"
     },
     {
       "id": "synthwave",
@@ -530,7 +689,6 @@
       "seconds": 12,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
         "en": "For retro and cyberpunk vibes.",
         "zh-Hant": "適合復古、賽博龐克。",
@@ -542,7 +700,969 @@
         "pt": "Para ambientes retro e cyberpunk.",
         "ru": "Для ретро и киберпанк-атмосферы.",
         "ur": "ریٹرو اور سائبرپنک ماحول کے لیے۔"
-      }
+      },
+      "category": "social",
+      "mood": [
+        "futuristic",
+        "dreamy",
+        "confident"
+      ],
+      "genre": [
+        "synthwave",
+        "electronic"
+      ],
+      "bpm": 110,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "reels-upbeat",
+      "label": {
+        "en": "Upbeat Reels / Shorts",
+        "zh-Hant": "Reels／短影音輕快",
+        "hi": "उत्साहपूर्ण Reels / Shorts",
+        "es": "Reels / Shorts animados",
+        "fr": "Reels / Shorts dynamiques",
+        "ar": "Reels / Shorts مفعم بالحيوية",
+        "bn": "প্রাণবন্ত Reels / Shorts",
+        "pt": "Reels / Shorts animados",
+        "ru": "Бодрый Reels / Shorts",
+        "ur": "پر جوش Reels / Shorts"
+      },
+      "prompt": "upbeat social media background, playful synth plucks, claps, 120 BPM, bright major key, no vocals",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For social clips, product teasers, vlogs.",
+        "zh-Hant": "適合社群短片、產品預告、Vlog。",
+        "hi": "सोशल क्लिप, प्रोडक्ट टीज़र, Vlog के लिए।",
+        "es": "Para clips sociales, teasers de productos y vlogs.",
+        "fr": "Pour les clips sociaux, teasers produit, vlogs.",
+        "ar": "لمقاطع التواصل الاجتماعي وإعلانات المنتجات التشويقية ومدونات الفيديو.",
+        "bn": "সোশ্যাল ক্লিপ, প্রোডাক্ট টিজার, Vlog-এর জন্য।",
+        "pt": "Para clipes sociais, teasers de produtos, vlogs.",
+        "ru": "Для соцсетей, тизеров продуктов и влогов.",
+        "ur": "سوشل کلپس، مصنوعات کی جھلک، وِلاگز کے لیے۔"
+      },
+      "category": "social",
+      "mood": [
+        "bright",
+        "happy",
+        "playful"
+      ],
+      "genre": [
+        "pop",
+        "electronic"
+      ],
+      "bpm": 120,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "travel-vlog",
+      "label": {
+        "en": "Sunny travel vlog",
+        "zh-Hant": "陽光旅行 Vlog",
+        "hi": "धूप भरा ट्रेवल Vlog",
+        "es": "Vlog de viaje soleado",
+        "fr": "Vlog de voyage ensoleillé",
+        "ar": "مدونة سفر مشمسة",
+        "bn": "রৌদ্রোজ্জ্বল ভ্রমণ Vlog",
+        "pt": "Vlog de viagem ensolarado",
+        "ru": "Солнечный трэвел-влог",
+        "ur": "دھوپ والا سفر وِلاگ"
+      },
+      "prompt": "sunny travel vlog music, acoustic guitar, ukulele, whistling melody, light percussion, 105 BPM, optimistic, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For travel montages and outdoor stories.",
+        "zh-Hant": "適合旅行剪輯、戶外故事。",
+        "hi": "ट्रेवल मोंटाज और आउटडोर कहानियों के लिए।",
+        "es": "Para montajes de viaje e historias al aire libre.",
+        "fr": "Pour les montages de voyage et récits outdoor.",
+        "ar": "لمونتاجات السفر وقصص الخارج.",
+        "bn": "ভ্রমণ মন্টাজ ও বাইরের গল্পের জন্য।",
+        "pt": "Para montagens de viagem e histórias ao ar livre.",
+        "ru": "Для трэвел-монтажей и историй на природе.",
+        "ur": "سفر مونٹیج اور بیرونی کہانیوں کے لیے۔"
+      },
+      "category": "travel",
+      "mood": [
+        "bright",
+        "uplifting",
+        "happy"
+      ],
+      "genre": [
+        "acoustic-folk",
+        "pop"
+      ],
+      "bpm": 105,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "pop-bright",
+      "label": {
+        "en": "Bright pop hook",
+        "zh-Hant": "明亮流行鉤子",
+        "hi": "उज्ज्वल पॉप हुक",
+        "es": "Estribillo pop brillante",
+        "fr": "Accroche pop lumineuse",
+        "ar": "بوب مشرق جذاب",
+        "bn": "উজ্জ্বল পপ হুক",
+        "pt": "Refrão pop brilhante",
+        "ru": "Светлый поп-хук",
+        "ur": "روشن پاپ ہُک"
+      },
+      "prompt": "bright pop instrumental, catchy synth hook, four-on-the-floor drums, claps, 118 BPM, major key, energetic, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For upbeat intros, ads, lifestyle reels.",
+        "zh-Hant": "適合輕快片頭、廣告、生活短片。",
+        "hi": "उत्साहपूर्ण इंट्रो, विज्ञापन, लाइफ़स्टाइल Reels के लिए।",
+        "es": "Para intros animadas, anuncios y reels de estilo de vida.",
+        "fr": "Pour les intros dynamiques, pubs, reels lifestyle.",
+        "ar": "للمقدمات المفعمة بالحيوية والإعلانات وReels أسلوب الحياة.",
+        "bn": "প্রাণবন্ত ইন্ট্রো, বিজ্ঞাপন, লাইফস্টাইল Reels-এর জন্য।",
+        "pt": "Para introduções animadas, anúncios, reels de lifestyle.",
+        "ru": "Для бодрых вступлений, рекламы и лайфстайл-Reels.",
+        "ur": "پر جوش تعارف، اشتہارات، لائف اسٹائل ریلز کے لیے۔"
+      },
+      "category": "social",
+      "mood": [
+        "happy",
+        "bright",
+        "confident"
+      ],
+      "genre": [
+        "pop"
+      ],
+      "bpm": 118,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "rock-drive",
+      "label": {
+        "en": "Driving rock",
+        "zh-Hant": "疾馳搖滾",
+        "hi": "द्रुत रॉक",
+        "es": "Rock con impulso",
+        "fr": "Rock énergique",
+        "ar": "روك حماسي",
+        "bn": "ড্রাইভিং রক",
+        "pt": "Rock enérgico",
+        "ru": "Драйвовый рок",
+        "ur": "ڈرائیونگ راک"
+      },
+      "prompt": "driving rock instrumental, overdriven electric guitars, punchy live drums, bass riff, 140 BPM, energetic, no vocals",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For action cuts, sports montages, trailers.",
+        "zh-Hant": "適合動作剪輯、運動蒙太奇、預告。",
+        "hi": "एक्शन कट, खेल मोंटाज, ट्रेलर के लिए।",
+        "es": "Para acción, montajes deportivos y tráileres.",
+        "fr": "Pour l'action, les montages sportifs, les bandes-annonces.",
+        "ar": "لقطات الحركة ومونتاجات الرياضة والإعلانات التشويقية.",
+        "bn": "অ্যাকশন কাট, স্পোর্টস মন্টাজ, ট্রেলারের জন্য।",
+        "pt": "Para cortes de ação, montagens desportivas, trailers.",
+        "ru": "Для экшен-нарезок, спортивных монтажей и трейлеров.",
+        "ur": "ایکشن کٹس، کھیل مونٹیج، ٹریلرز کے لیے۔"
+      },
+      "category": "social",
+      "mood": [
+        "angry",
+        "epic",
+        "confident"
+      ],
+      "genre": [
+        "rock",
+        "cinematic"
+      ],
+      "bpm": 140,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "hiphop-boom-bap",
+      "label": {
+        "en": "Boom bap hip-hop",
+        "zh-Hant": "Boom Bap 嘻哈",
+        "hi": "Boom bap hip-hop",
+        "es": "Hip-hop boom bap",
+        "fr": "Boom bap hip-hop",
+        "ar": "هيب هوب Boom bap",
+        "bn": "Boom bap হিপ-হপ",
+        "pt": "Hip-hop boom bap",
+        "ru": "Хип-хоп бум-бэп",
+        "ur": "بوم بپ ہپ ہاپ"
+      },
+      "prompt": "boom bap hip hop beat, dusty drum break, deep bass, jazzy piano sample, vinyl crackle, 90 BPM, confident, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For streetwear, urban vlogs, confident edits.",
+        "zh-Hant": "適合街頭風格、城市 Vlog、自信剪輯。",
+        "hi": "स्ट्रीटवियर, शहरी Vlog, आत्मविश्वासी एडिट के लिए।",
+        "es": "Para streetwear, vlogs urbanos y edits con confianza.",
+        "fr": "Pour le streetwear, vlogs urbains, montages assurés.",
+        "ar": "لأزياء الشارع ومدونات الفيديو الحضرية والمونتاجات الواثقة.",
+        "bn": "স্ট্রিটওয়্যার, আরবান Vlog, আত্মবিশ্বাসী এডিটের জন্য।",
+        "pt": "Para streetwear, vlogs urbanos, edições confiantes.",
+        "ru": "Для стритвира, городских влогов и уверенного монтажа.",
+        "ur": "اسٹریٹ وئیر، شہری وِلاگز، پراعتماد ایڈٹس کے لیے۔"
+      },
+      "category": "social",
+      "mood": [
+        "confident",
+        "funky"
+      ],
+      "genre": [
+        "hip-hop"
+      ],
+      "bpm": 90,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "rnb-smooth",
+      "label": {
+        "en": "Smooth R&B",
+        "zh-Hant": "柔滑 R&B",
+        "hi": "स्मूथ R&B",
+        "es": "R&B suave",
+        "fr": "R&B doux",
+        "ar": "R&B سلس",
+        "bn": "স্মুথ R&B",
+        "pt": "R&B suave",
+        "ru": "Плавный R&B",
+        "ur": "نرم R&B"
+      },
+      "prompt": "smooth R&B instrumental, electric piano chords, slap bass, slow groove, soft drums, 82 BPM, warm, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For late-night moods, fashion, intimate scenes.",
+        "zh-Hant": "適合深夜氛圍、時尚、親密場景。",
+        "hi": "देर रात के मूड, फैशन, अंतरंग दृश्यों के लिए।",
+        "es": "Para ambientes nocturnos, moda y escenas íntimas.",
+        "fr": "Pour les ambiances nocturnes, la mode, les scènes intimistes.",
+        "ar": "لأجواء الليل المتأخر والموضة والمشاهد الحميمة.",
+        "bn": "গভীর রাতের মেজাজ, ফ্যাশন, অন্তরঙ্গ দৃশ্যের জন্য।",
+        "pt": "Para ambientes noturnos, moda, cenas íntimas.",
+        "ru": "Для ночных настроений, моды и интимных сцен.",
+        "ur": "دیر رات کے موڈز، فیشن، قریبی مناظر کے لیے۔"
+      },
+      "category": "social",
+      "mood": [
+        "romantic",
+        "fashion-sexy",
+        "dreamy"
+      ],
+      "genre": [
+        "r-and-b"
+      ],
+      "bpm": 82,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "latin-fiesta",
+      "label": {
+        "en": "Latin fiesta",
+        "zh-Hant": "拉丁嘉年華",
+        "hi": "Latin fiesta",
+        "es": "Fiesta latina",
+        "fr": "Fiesta latine",
+        "ar": "احتفال لاتيني",
+        "bn": "ল্যাটিন ফিয়েস্টা",
+        "pt": "Festa latina",
+        "ru": "Латинская фиеста",
+        "ur": "لاطینی فیسٹا"
+      },
+      "prompt": "upbeat Latin party music, acoustic guitar, congas, trumpets, piano montuno, 115 BPM, festive, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For sunny parties, food montages, dance edits.",
+        "zh-Hant": "適合陽光派對、美食剪輯、舞蹈影片。",
+        "hi": "धूप भरी पार्टियों, भोजन मोंटाज, डांस एडिट के लिए।",
+        "es": "Para fiestas soleadas, montajes de comida y edits de baile.",
+        "fr": "Pour les fêtes ensoleillées, montages cuisine, danses.",
+        "ar": "للحفلات المشمسة ومونتاجات الطعام ومونتاجات الرقص.",
+        "bn": "রৌদ্রোজ্জ্বল পার্টি, ফুড মন্টাজ, ড্যান্স এডিটের জন্য।",
+        "pt": "Para festas ensolaradas, montagens de comida, edições de dança.",
+        "ru": "Для солнечных вечеринок, гастро-монтажей и танцевального монтажа.",
+        "ur": "دھوپ والی پارٹیوں، کھانا مونٹیج، ڈانس ایڈٹس کے لیے۔"
+      },
+      "category": "travel",
+      "mood": [
+        "happy",
+        "bright",
+        "funky"
+      ],
+      "genre": [
+        "latin"
+      ],
+      "bpm": 115,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "country-road",
+      "label": {
+        "en": "Country road",
+        "zh-Hant": "鄉村公路",
+        "hi": "Country रोड",
+        "es": "Carretera country",
+        "fr": "Route country",
+        "ar": "طريق ريفي",
+        "bn": "কান্ট্রি রোড",
+        "pt": "Estrada country",
+        "ru": "Загородная дорога",
+        "ur": "دیسی سڑک"
+      },
+      "prompt": "country road song, acoustic guitar strumming, slide guitar, fiddle, gentle drums, 100 BPM, warm and hopeful, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For road trips, rustic stories, warm visuals.",
+        "zh-Hant": "適合公路旅行、鄉村故事、溫暖畫面。",
+        "hi": "रोड ट्रिप, देहाती कहानियों, गरम दृश्यों के लिए।",
+        "es": "Para road trips, historias rústicas y visuals cálidos.",
+        "fr": "Pour les road trips, récits rustiques, images chaleureuses.",
+        "ar": "لرحلات الطرق والقصص الريفية والمرئيات الدافئة.",
+        "bn": "রোড ট্রিপ, গ্রামীণ গল্প, উষ্ণ ভিজ্যুয়ালের জন্য।",
+        "pt": "Para viagens de estrada, histórias rústicas, visuais calorosos.",
+        "ru": "Для путешествий, рустикальных историй и тёплых кадров.",
+        "ur": "روڈ ٹرپس، دیسی کہانیوں، گرم بصری مناظر کے لیے۔"
+      },
+      "category": "travel",
+      "mood": [
+        "uplifting",
+        "calm",
+        "romantic"
+      ],
+      "genre": [
+        "country",
+        "folk"
+      ],
+      "bpm": 100,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "classical-chamber",
+      "label": {
+        "en": "Classical chamber strings",
+        "zh-Hant": "古典室內弦樂",
+        "hi": "शास्त्रीय चैंबर स्ट्रिंग्स",
+        "es": "Cuerdas de cámara clásica",
+        "fr": "Cordes de musique de chambre classique",
+        "ar": "أوتار حجرة كلاسيكية",
+        "bn": "ক্লাসিক্যাল চেম্বার স্ট্রিংস",
+        "pt": "Cordas clássicas de câmara",
+        "ru": "Классические камерные струнные",
+        "ur": "کلاسیکی چیمبر سٹرنگز"
+      },
+      "prompt": "classical chamber strings, light staccato, elegant melody, 90 BPM, airy concert hall, no percussion, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For elegant settings, art film, ceremonies.",
+        "zh-Hant": "適合優雅場景、藝術片、典禮。",
+        "hi": "सुरुचिपूर्ण सेटिंग, आर्ट फ़िल्म, समारोहों के लिए।",
+        "es": "Para entornos elegantes, cine de arte y ceremonias.",
+        "fr": "Pour les cadres élégants, films d'art, cérémonies.",
+        "ar": "للأماكن الأنيقة وأفلام الفن والاحتفالات.",
+        "bn": "মার্জিত পরিবেশ, আর্ট ফিল্ম, অনুষ্ঠানের জন্য।",
+        "pt": "Para contextos elegantes, cinema de arte, cerimónias.",
+        "ru": "Для элегантных сцен, арт-фильмов и церемоний.",
+        "ur": "شاندار ماحول، آرٹ فلم، تقریبات کے لیے۔"
+      },
+      "category": "easy-listening",
+      "mood": [
+        "calm",
+        "romantic"
+      ],
+      "genre": [
+        "classical"
+      ],
+      "bpm": 90,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "blues-soul",
+      "label": {
+        "en": "Slow blues soul",
+        "zh-Hant": "慢速藍調靈魂",
+        "hi": "धीमा Blues सोल",
+        "es": "Blues soul lento",
+        "fr": "Blues soul langoureux",
+        "ar": "بلوز سول بطيء",
+        "bn": "ধীর ব্লুজ সোল",
+        "pt": "Blues soul lento",
+        "ru": "Медленный блюз-соул",
+        "ur": "آہستہ بلیوز سول"
+      },
+      "prompt": "slow blues shuffle, electric guitar bends, Hammond organ, walking bass, 72 BPM, smoky, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For smoky scenes, southern nights, tension.",
+        "zh-Hant": "適合煙霧場景、南方夜晚、張力。",
+        "hi": "धुआँधार दृश्यों, दक्षिणी रातों, तनाव के लिए।",
+        "es": "Para escenas con humo, noches sureñas y tensión.",
+        "fr": "Pour les scènes enfumées, nuits du Sud, tension.",
+        "ar": "للمشاهد الضبابية والليالي الجنوبية والتوتر.",
+        "bn": "ধোঁয়াটে দৃশ্য, দক্ষিণের রাত, টানটান মুহূর্তের জন্য।",
+        "pt": "Para cenas fumegantes, noites do sul, tensão.",
+        "ru": "Для дымных сцен, южных ночей и напряжения.",
+        "ur": "دھواں دار مناظر، جنوبی راتیں، کشیدگی کے لیے۔"
+      },
+      "category": "easy-listening",
+      "mood": [
+        "sad",
+        "romantic"
+      ],
+      "genre": [
+        "jazz",
+        "blues"
+      ],
+      "bpm": 72,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "reggae-sunny",
+      "label": {
+        "en": "Sunny reggae",
+        "zh-Hant": "陽光雷鬼",
+        "hi": "धूप भरा Reggae",
+        "es": "Reggae soleado",
+        "fr": "Reggae ensoleillé",
+        "ar": "ريغي مشمس",
+        "bn": "রৌদ্রোজ্জ্বল রেগে",
+        "pt": "Reggae ensolarado",
+        "ru": "Солнечное регги",
+        "ur": "دھوپ والا ریگے"
+      },
+      "prompt": "sunny reggae instrumental, offbeat guitar skank, deep bass, one-drop drums, 80 BPM, relaxed, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For beach days, relaxed edits, summer content.",
+        "zh-Hant": "適合海灘、悠閒剪輯、夏季內容。",
+        "hi": "समुद्र तट के दिन, आरामदायक एडिट, गर्मी के कंटेंट के लिए।",
+        "es": "Para días de playa, edits relajados y contenido de verano.",
+        "fr": "Pour les journées plage, montages détendus, contenus d'été.",
+        "ar": "لأيام الشاطئ والمونتاجات المريحة ومحتوى الصيف.",
+        "bn": "সমুদ্র সৈকতের দিন, আরামদায়ক এডিট, গ্রীষ্মের কনটেন্টের জন্য।",
+        "pt": "Para dias de praia, edições relaxantes, conteúdo de verão.",
+        "ru": "Для пляжных дней, спокойного монтажа и летнего контента.",
+        "ur": "ساحل کے دن، پرسکون ایڈٹس، گرمی مواد کے لیے۔"
+      },
+      "category": "travel",
+      "mood": [
+        "happy",
+        "calm"
+      ],
+      "genre": [
+        "reggae"
+      ],
+      "bpm": 80,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "world-oriental",
+      "label": {
+        "en": "World / oriental cinematic",
+        "zh-Hant": "世界／東方電影感",
+        "hi": "World / प्राच्य सिनेमैटिक",
+        "es": "Cinematográfico mundial / oriental",
+        "fr": "World / cinéma oriental",
+        "ar": "سينمائي عالمي / شرقي",
+        "bn": "ওয়ার্ল্ড / ওরিয়েন্টাল সিনেমাটিক",
+        "pt": "World / cinematográfico oriental",
+        "ru": "Мировая / ориентальная кинематографичная",
+        "ur": "عالمی / مشرقی سینمائی"
+      },
+      "prompt": "cinematic world music, koto and shakuhachi, taiko drums, pentatonic melody, spacious, mysterious, no vocals",
+      "seconds": 15,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For travel, historical scenes, epic landscapes.",
+        "zh-Hant": "適合旅行、歷史場景、壯闊景色。",
+        "hi": "यात्रा, ऐतिहासिक दृश्यों, एपिक परिदृश्यों के लिए।",
+        "es": "Para viajes, escenas históricas y paisajes épicos.",
+        "fr": "Pour les voyages, scènes historiques, paysages épiques.",
+        "ar": "للسفر والمشاهد التاريخية والمناظر الملحمية.",
+        "bn": "ভ্রমণ, ঐতিহাসিক দৃশ্য, মহাকাব্যিক ল্যান্ডস্কেপের জন্য।",
+        "pt": "Para viagens, cenas históricas, paisagens épicas.",
+        "ru": "Для путешествий, исторических сцен и эпичных пейзажей.",
+        "ur": "سفر، تاریخی مناظر، عظیم مناظر کے لیے۔"
+      },
+      "category": "travel",
+      "mood": [
+        "mysterious",
+        "calm",
+        "dreamy"
+      ],
+      "genre": [
+        "world"
+      ],
+      "bpm": null,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "holiday-christmas",
+      "label": {
+        "en": "Cozy Christmas",
+        "zh-Hant": "溫馨聖誕",
+        "hi": "आरामदायक Christmas",
+        "es": "Navidad acogedora",
+        "fr": "Noël chaleureux",
+        "ar": "كريسماس دافئ",
+        "bn": "আরামদায়ক ক্রিসমাস",
+        "pt": "Natal acolhedor",
+        "ru": "Уютное Рождество",
+        "ur": "پر سکون کرسمس"
+      },
+      "prompt": "cozy Christmas instrumental, sleigh bells, warm strings, celesta melody, 100 BPM, festive, no vocals",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For holiday ads, family gatherings, winter vlogs.",
+        "zh-Hant": "適合節慶廣告、家庭聚會、冬季 Vlog。",
+        "hi": "हॉलिडे विज्ञापनों, परिवार के मिलन, शीतकालीन Vlog के लिए।",
+        "es": "Para anuncios festivos, reuniones familiares y vlogs de invierno.",
+        "fr": "Pour les pubs de fêtes, réunions de famille, vlogs d'hiver.",
+        "ar": "لإعلانات العطلات والتجمعات العائلية ومدونات الشتاء.",
+        "bn": "ছুটির বিজ্ঞাপন, পরিবারের সমাবেশ, শীতকালীন Vlog-এর জন্য।",
+        "pt": "Para anúncios de Natal, encontros familiares, vlogs de inverno.",
+        "ru": "Для праздничной рекламы, семейных встреч и зимних влогов.",
+        "ur": "چھٹی اشتہارات، خاندانی اجتماعات، سردی وِلاگز کے لیے۔"
+      },
+      "category": "holiday",
+      "mood": [
+        "happy",
+        "romantic",
+        "bright"
+      ],
+      "genre": [
+        "holiday"
+      ],
+      "bpm": 100,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "halloween-spooky",
+      "label": {
+        "en": "Playful Halloween spooky",
+        "zh-Hant": "俏皮萬聖節恐怖",
+        "hi": "चंचल Halloween डरावना",
+        "es": "Halloween divertido y tenebroso",
+        "fr": "Halloween effrayant ludique",
+        "ar": "هالوين مخيف مرح",
+        "bn": "খেলুড়ে হ্যালোউইন ভূতুড়ে",
+        "pt": "Halloween assustador divertido",
+        "ru": "Игривый хэллоуинский",
+        "ur": "شوخ ہالووین ڈراؤنا"
+      },
+      "prompt": "playful Halloween music, eerie theremin, pizzicato strings, celesta, 110 BPM, spooky but fun, no vocals",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For fun spooky edits, costume reels, kids parties.",
+        "zh-Hant": "適合趣味驚悚剪輯、變裝短片、兒童派對。",
+        "hi": "मज़ेदार डरावने एडिट, कॉस्ट्यूम Reels, बच्चों की पार्टियों के लिए।",
+        "es": "Para edits tenebrosos divertidos, reels de disfraces y fiestas infantiles.",
+        "fr": "Pour les montages effrayants fun, reels costume, fêtes d'enfants.",
+        "ar": "لمونتاجات مخيفة ممتعة وReels الأزياء وحفلات الأطفال.",
+        "bn": "মজার ভূতুড়ে এডিট, কস্টিউম Reels, বাচ্চাদের পার্টির জন্য।",
+        "pt": "Para edições assustadoras divertidas, reels de fantasias, festas infantis.",
+        "ru": "Для весёлых жутких видео, костюмных Reels и детских вечеринок.",
+        "ur": "مزاحیہ ڈراؤنے ایڈٹس، لباس ریلز، بچوں کی پارٹیوں کے لیے۔"
+      },
+      "category": "holiday",
+      "mood": [
+        "dark",
+        "playful",
+        "funny"
+      ],
+      "genre": [
+        "holiday"
+      ],
+      "bpm": 110,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "wedding-sweet",
+      "label": {
+        "en": "Wedding ceremony",
+        "zh-Hant": "婚禮典禮",
+        "hi": "शादी समारोह",
+        "es": "Ceremonia de boda",
+        "fr": "Cérémonie de mariage",
+        "ar": "حفل زفاف",
+        "bn": "বিয়ের অনুষ্ঠান",
+        "pt": "Cerimónia de casamento",
+        "ru": "Свадебная церемония",
+        "ur": "شادی کی تقریب"
+      },
+      "prompt": "elegant wedding processional, string quartet, harp, gentle piano, emotional, 76 BPM, no drums, no vocals",
+      "seconds": 15,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For wedding films, proposals, romantic highlights.",
+        "zh-Hant": "適合婚禮影片、求婚、浪漫回顧。",
+        "hi": "शादी की फ़िल्मों, प्रस्तावों, रोमांटिक हाइलाइट के लिए।",
+        "es": "Para films de boda, propuestas y momentos románticos.",
+        "fr": "Pour les films de mariage, demandes, moments romantiques.",
+        "ar": "لأفلام الزفاف وطلبات الزواج وأبرز اللحظات الرومانسية.",
+        "bn": "বিয়ের ফিল্ম, প্রস্তাব, রোমান্টিক হাইলাইটের জন্য।",
+        "pt": "Para filmes de casamento, pedidos, destaques românticos.",
+        "ru": "Для свадебных фильмов, предложений и романтичных моментов.",
+        "ur": "شادی فلموں، پروپوزل، رومانوی جھلکیوں کے لیے۔"
+      },
+      "category": "wedding",
+      "mood": [
+        "romantic",
+        "calm"
+      ],
+      "genre": [
+        "classical"
+      ],
+      "bpm": 76,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "fitness-drive",
+      "label": {
+        "en": "Workout drive",
+        "zh-Hant": "健身推進",
+        "hi": "वर्कआउट ड्राइव",
+        "es": "Impulso para entrenar",
+        "fr": "Entraînement énergique",
+        "ar": "حماس التمرين",
+        "bn": "ওয়ার্কআউট ড্রাইভ",
+        "pt": "Treino enérgico",
+        "ru": "Тренировочный драйв",
+        "ur": "ورزش توانائی"
+      },
+      "prompt": "high-energy workout track, punchy kick, driving synth bass, motivational stabs, 135 BPM, no vocals",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For workout montages, gym promos, high-energy edits.",
+        "zh-Hant": "適合健身剪輯、健身房宣傳、高能量影片。",
+        "hi": "वर्कआउट मोंटाज, gym प्रोमो, उच्च-ऊर्जा एडिट के लिए।",
+        "es": "Para montajes de entrenamiento, promos de gimnasio y edits de alta energía.",
+        "fr": "Pour les montages workout, promos salle de sport, montages haute énergie.",
+        "ar": "لمونتاجات التمارين وإعلانات الصالات والمونتاجات عالية الطاقة.",
+        "bn": "ওয়ার্কআউট মন্টাজ, জিম প্রোমো, উচ্চ-শক্তির এডিটের জন্য।",
+        "pt": "Para montagens de treino, promos de ginásio, edições de alta energia.",
+        "ru": "Для тренировочных монтажей, рекламы зала и энергичного монтажа.",
+        "ur": "ورزش مونٹیج، جم پروموز، اعلیٰ توانائی ایڈٹس کے لیے۔"
+      },
+      "category": "fitness",
+      "mood": [
+        "confident",
+        "epic",
+        "happy"
+      ],
+      "genre": [
+        "electronic"
+      ],
+      "bpm": 135,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "fashion-runway",
+      "label": {
+        "en": "Fashion runway",
+        "zh-Hant": "時尚伸展台",
+        "hi": "Fashion रनवे",
+        "es": "Pasarela de moda",
+        "fr": "Défilé de mode",
+        "ar": "منصة عرض أزياء",
+        "bn": "ফ্যাশন রানওয়ে",
+        "pt": "Passerelle de moda",
+        "ru": "Модный подиум",
+        "ur": "فیشن رن وے"
+      },
+      "prompt": "fashion runway electronic, deep house bassline, crisp hi-hats, stylish synth chords, 122 BPM, cool and confident, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For fashion reels, lookbooks, brand campaigns.",
+        "zh-Hant": "適合時尚短片、型錄、品牌廣告。",
+        "hi": "Fashion Reels, lookbook, ब्रांड अभियानों के लिए।",
+        "es": "Para reels de moda, lookbooks y campañas de marca.",
+        "fr": "Pour les reels mode, lookbooks, campagnes de marque.",
+        "ar": "لـReels الأزياء وكتيبات الإطلالات وحملات العلامات التجارية.",
+        "bn": "ফ্যাশন Reels, লুকবুক, ব্র্যান্ড ক্যাম্পেইনের জন্য।",
+        "pt": "Para reels de moda, lookbooks, campanhas de marcas.",
+        "ru": "Для модных Reels, лукбуков и брендовых кампаний.",
+        "ur": "فیشن ریلز، لک بکس، برانڈ مہمات کے لیے۔"
+      },
+      "category": "fashion",
+      "mood": [
+        "fashion-sexy",
+        "confident",
+        "funky"
+      ],
+      "genre": [
+        "electronic"
+      ],
+      "bpm": 122,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "food-cooking",
+      "label": {
+        "en": "Cooking show light",
+        "zh-Hant": "美食烹飪輕快",
+        "hi": "कुकिंग शो लाइट",
+        "es": "Cocina ligera para programas",
+        "fr": "Émission cuisine légère",
+        "ar": "برنامج طبخ خفيف",
+        "bn": "রান্নার শোর হালকা ব্যাকগ্রাউন্ড",
+        "pt": "Programa de culinária leve",
+        "ru": "Лёгкая кулинарная",
+        "ur": "کھانا پکانے کی روشنی"
+      },
+      "prompt": "cheerful cooking show background, pizzicato strings, light acoustic guitar, claps, 110 BPM, warm, no vocals",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For recipe videos, food reels, cozy kitchen scenes.",
+        "zh-Hant": "適合食譜影片、美食短片、溫馨廚房場景。",
+        "hi": "रेसिपी वीडियो, भोजन Reels, आरामदायक रसोई दृश्यों के लिए।",
+        "es": "Para vídeos de recetas, reels de comida y escenas acogedoras de cocina.",
+        "fr": "Pour les vidéos de recettes, reels food, scènes de cuisine cosy.",
+        "ar": "لفيديوهات الوصفات وReels الطعام ومشاهد المطابخ المريحة.",
+        "bn": "রেসিপি ভিডিও, ফুড Reels, আরামদায়ক রান্নাঘরের দৃশ্যের জন্য।",
+        "pt": "Para vídeos de receitas, reels de comida, cenas acolhedoras de cozinha.",
+        "ru": "Для рецептов, гастро-Reels и уютных кухонных сцен.",
+        "ur": "ترکیب ویڈیوز، کھانے کی ریلز، آرام دہ باورچی خانہ مناظر کے لیے۔"
+      },
+      "category": "food",
+      "mood": [
+        "bright",
+        "playful",
+        "happy"
+      ],
+      "genre": [
+        "acoustic-folk"
+      ],
+      "bpm": 110,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "mystery-investigation",
+      "label": {
+        "en": "Mystery investigation",
+        "zh-Hant": "懸疑調查",
+        "hi": "रहस्य जांच",
+        "es": "Investigación misteriosa",
+        "fr": "Enquête mystérieuse",
+        "ar": "تحقيق غامض",
+        "bn": "রহস্য তদন্ত",
+        "pt": "Investigação misteriosa",
+        "ru": "Мистическое расследование",
+        "ur": "اسرار تحقیقات"
+      },
+      "prompt": "mystery investigation bed, ticking percussion, dark piano ostinato, low synth pulse, 100 BPM, suspenseful, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For true-crime, puzzles, investigative storytelling.",
+        "zh-Hant": "適合推理、謎題、調查敘事。",
+        "hi": "ट्रू-क्राइम, पहेलियों, जांच-आधारित कहानी कहने के लिए।",
+        "es": "Para true crime, puzles y narrativa de investigación.",
+        "fr": "Pour le true crime, les énigmes, les récits d'enquête.",
+        "ar": "للجريمة الحقيقية والألغاز والسرد التحقيقي.",
+        "bn": "ট্রু-ক্রাইম, ধাঁধা, তদন্তমূলক গল্পকথনের জন্য।",
+        "pt": "Para true crime, enigmas, storytelling investigativo.",
+        "ru": "Для тру-крайма, загадок и журналистских историй.",
+        "ur": "سچے جرم، پہیلیاں، تحقیقی کہانی سنانے کے لیے۔"
+      },
+      "category": "mystery",
+      "mood": [
+        "mysterious",
+        "tense",
+        "dark"
+      ],
+      "genre": [
+        "cinematic",
+        "electronic"
+      ],
+      "bpm": 100,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "inspirational-uplift",
+      "label": {
+        "en": "Inspirational uplift",
+        "zh-Hant": "勵志振奮",
+        "hi": "प्रेरणादायक उत्साह",
+        "es": "Inspiración ascendente",
+        "fr": "Élan inspirant",
+        "ar": "إلهام وتحفيز",
+        "bn": "অনুপ্রেরণামূলক উজ্জীবক",
+        "pt": "Elevação inspiradora",
+        "ru": "Вдохновляющий подъём",
+        "ur": "حوصلہ افزا بلندی"
+      },
+      "prompt": "uplifting inspirational instrumental, piano arpeggios, warm strings, building drums, 105 BPM, hopeful, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For corporate stories, achievement montages, launches.",
+        "zh-Hant": "適合企業故事、成就剪輯、產品發表。",
+        "hi": "कॉर्पोरेट कहानियों, उपलब्धि मोंटाज, लॉन्च के लिए।",
+        "es": "Para historias corporativas, montajes de logros y lanzamientos.",
+        "fr": "Pour les récits d'entreprise, montages de réussite, lancements.",
+        "ar": "لقصص الشركات ومونتاجات الإنجاز والإطلاقات.",
+        "bn": "কর্পোরেট গল্প, অর্জনের মন্টাজ, লঞ্চের জন্য।",
+        "pt": "Para histórias corporativas, montagens de conquistas, lançamentos.",
+        "ru": "Для корпоративных историй, монтащей достижений и запусков.",
+        "ur": "کارپوریٹ کہانیاں، کامیابی مونٹیج، لانچز کے لیے۔"
+      },
+      "category": "corporate",
+      "mood": [
+        "uplifting",
+        "bright",
+        "confident"
+      ],
+      "genre": [
+        "cinematic",
+        "pop"
+      ],
+      "bpm": 105,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "acoustic-coffee",
+      "label": {
+        "en": "Acoustic café",
+        "zh-Hant": "原聲咖啡館",
+        "hi": "Acoustic कैफ़े",
+        "es": "Café acústico",
+        "fr": "Café acoustique",
+        "ar": "مقهى صوتي",
+        "bn": "অ্যাকোস্টিক ক্যাফে",
+        "pt": "Café acústico",
+        "ru": "Акустическое кафе",
+        "ur": "اکوسٹک کیفے"
+      },
+      "prompt": "easy listening acoustic guitar, soft piano, light brushes, 88 BPM, warm café atmosphere, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For study, reading, calm lifestyle videos.",
+        "zh-Hant": "適合學習、閱讀、平靜生活影片。",
+        "hi": "पढ़ाई, पढ़ने, शांत लाइफ़स्टाइल वीडियो के लिए।",
+        "es": "Para estudiar, leer y vídeos de estilo de vida calmado.",
+        "fr": "Pour l'étude, la lecture, les vidéos lifestyle calmes.",
+        "ar": "للدراسة والقراءة وفيديوهات أسلوب الحياة الهادئة.",
+        "bn": "পড়াশোনা, পড়া, শান্ত লাইফস্টাইল ভিডিওর জন্য।",
+        "pt": "Para estudo, leitura, vídeos de lifestyle calmos.",
+        "ru": "Для учёбы, чтения и спокойных лайфстайл-видео.",
+        "ur": "مطالعہ، پڑھنے، پرسکون لائف اسٹائل ویڈیوز کے لیے۔"
+      },
+      "category": "easy-listening",
+      "mood": [
+        "calm",
+        "romantic",
+        "happy"
+      ],
+      "genre": [
+        "acoustic-folk",
+        "easy-listening"
+      ],
+      "bpm": 88,
+      "loop": false,
+      "vocals": "instrumental"
+    },
+    {
+      "id": "experimental-glitch",
+      "label": {
+        "en": "Experimental glitch",
+        "zh-Hant": "實驗故障音效",
+        "hi": "प्रायोगिक glitch",
+        "es": "Glitch experimental",
+        "fr": "Glitch expérimental",
+        "ar": "Glitch تجريبي",
+        "bn": "পরীক্ষামূলক গ্লিচ",
+        "pt": "Glitch experimental",
+        "ru": "Экспериментальный глитч",
+        "ur": "تجرباتی گلِچ"
+      },
+      "prompt": "abstract experimental texture, glitchy clicks, granular pads, irregular rhythm, stereo movement, no vocals",
+      "seconds": 12,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "For tech art, sci-fi transitions, abstract visuals.",
+        "zh-Hant": "適合科技藝術、科幻轉場、抽象視覺。",
+        "hi": "टेक आर्ट, sci-fi संक्रमण, अमूर्त दृश्यों के लिए।",
+        "es": "Para arte tech, transiciones sci-fi y visuals abstractos.",
+        "fr": "Pour l'art tech, les transitions sci-fi, les visuels abstraits.",
+        "ar": "للفن التقني وانتقالات الخيال العلمي والمرئيات التجريدية.",
+        "bn": "টেক আর্ট, সাই-ফাই ট্রানজিশন, বিমূর্ত ভিজ্যুয়ালের জন্য।",
+        "pt": "Para arte tecnológica, transições de ficção científica, visuais abstratos.",
+        "ru": "Для техно-арта, фантастических переходов и абстрактных кадров.",
+        "ur": "ٹیک آرٹ، سائنس فائی منتقلیاں، تجریدی بصری مناظر کے لیے۔"
+      },
+      "category": "experimental",
+      "mood": [
+        "mysterious",
+        "futuristic",
+        "funny"
+      ],
+      "genre": [
+        "experimental-abstract"
+      ],
+      "bpm": null,
+      "loop": false,
+      "vocals": "instrumental"
     }
   ],
   "sfx": [
@@ -579,519 +1699,44 @@
       }
     },
     {
-      "id": "footsteps-door",
+      "id": "sfx-thunder",
       "label": {
-        "en": "Footsteps & door slam",
-        "zh-Hant": "腳步與關門",
-        "hi": "कदम और दरवाज़ा बंद",
-        "es": "Pasos y portazo",
-        "fr": "Pas et porte qui claque",
-        "ar": "خطوات وإغلاق باب",
-        "bn": "পায়ের শব্দ ও দরজার ধাক্কা",
-        "pt": "Passos e porta a bater",
-        "ru": "Шаги и хлопок двери",
-        "ur": "قدم اور دروازہ بند"
+        "en": "Thunder crack",
+        "zh-Hant": "雷聲",
+        "hi": "गरज की कड़क",
+        "es": "Trueno",
+        "fr": "Coup de tonnerre",
+        "ar": "فرقعة رعد",
+        "bn": "বজ্রের কড়কড়ানি",
+        "pt": "Estrondo de trovão",
+        "ru": "Раскат грома",
+        "ur": "بجلی کوندنا"
       },
-      "prompt": "footsteps on gravel, then a door slamming",
+      "prompt": "single thunder crack, deep rumble, rain ambience",
       "seconds": 5,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
-        "en": "For game foley.",
-        "zh-Hant": "適合遊戲 foley。",
-        "hi": "गेम फ़ोले के लिए।",
-        "es": "Para foley de juegos.",
-        "fr": "Pour foley de jeux.",
-        "ar": "لفولي الألعاب.",
-        "bn": "গেম ফোলির জন্য।",
-        "pt": "Para foley de jogos.",
-        "ru": "Для игрового фоули.",
-        "ur": "گیم فولی کے لیے۔"
-      }
-    },
-    {
-      "id": "rain",
-      "label": {
-        "en": "Rain ambience",
-        "zh-Hant": "雨聲環境",
-        "hi": "बारिश का वातावरण",
-        "es": "Ambiente de lluvia",
-        "fr": "Ambiance de pluie",
-        "ar": "أجواء مطر",
-        "bn": "বৃষ্টির পরিবেশ",
-        "pt": "Ambiente de chuva",
-        "ru": "Атмосфера дождя",
-        "ur": "بارش کا ماحول"
+        "en": "Short weather sound effects.",
+        "zh-Hant": "適合短天氣音效。",
+        "hi": "छोटे मौसम ध्वनि प्रभाव।",
+        "es": "Efectos de sonido cortos de clima.",
+        "fr": "Effets météo courts.",
+        "ar": "مؤثرات صوتية قصيرة للطقس.",
+        "bn": "ছোট আবহাওয়ার সাউন্ড ইফেক্ট।",
+        "pt": "Efeitos sonoros curtos de tempo.",
+        "ru": "Короткие погодные звуковые эффекты.",
+        "ur": "مختصر موسم صوتی اثرات۔"
       },
-      "prompt": "rain on roof, distant thunder, calm ambience",
-      "seconds": 8,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For ambience, ASMR.",
-        "zh-Hant": "適合環境、ASMR。",
-        "hi": "वातावरण, ASMR के लिए।",
-        "es": "Para ambiente, ASMR.",
-        "fr": "Pour ambiance, ASMR.",
-        "ar": "للأجواء والـ ASMR.",
-        "bn": "পরিবেশ, ASMR-এর জন্য।",
-        "pt": "Para ambiente, ASMR.",
-        "ru": "Для атмосферы, ASMR.",
-        "ur": "ماحول، ASMR کے لیے۔"
-      }
+      "category": "nature",
+      "mood": [
+        "dramatic",
+        "dark"
+      ],
+      "loop": false
     },
     {
-      "id": "wind",
-      "label": {
-        "en": "Wind & open space",
-        "zh-Hant": "風聲空間",
-        "hi": "हवा और खुली जगह",
-        "es": "Viento y espacio abierto",
-        "fr": "Vent et grands espaces",
-        "ar": "ريح وفضاء مفتوح",
-        "bn": "বাতাস ও খোলা জায়গা",
-        "pt": "Vento e espaço aberto",
-        "ru": "Ветер и открытое пространство",
-        "ur": "ہوا اور کھلا خلا"
-      },
-      "prompt": "wind ambience, soft gusts, open space",
-      "seconds": 6,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For ambience, transitions.",
-        "zh-Hant": "適合環境、過場。",
-        "hi": "वातावरण, संक्रमणों के लिए।",
-        "es": "Para ambiente, transiciones.",
-        "fr": "Pour ambiance, transitions.",
-        "ar": "للأجواء والانتقالات.",
-        "bn": "পরিবেশ, ট্রানজিশনের জন্য।",
-        "pt": "Para ambiente, transições.",
-        "ru": "Для атмосферы, переходов.",
-        "ur": "ماحول، منتقلی کے لیے۔"
-      }
-    },
-    {
-      "id": "keyboard",
-      "label": {
-        "en": "Mechanical keyboard",
-        "zh-Hant": "機械按鍵",
-        "hi": "मैकेनिकल कीबोर्ड",
-        "es": "Teclado mecánico",
-        "fr": "Clavier mécanique",
-        "ar": "لوحة مفاتيح ميكانيكية",
-        "bn": "মেকানিক্যাল কীবোর্ড",
-        "pt": "Teclado mecânico",
-        "ru": "Механическая клавиатура",
-        "ur": "مکینیکل کی بورڈ"
-      },
-      "prompt": "mechanical keyboard typing, crisp clicks",
-      "seconds": 3,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For UI / typing sounds.",
-        "zh-Hant": "適合 UI/打字音效。",
-        "hi": "UI / टाइपिंग ध्वनियों के लिए।",
-        "es": "Para sonidos de UI / escritura.",
-        "fr": "Pour sons d'UI / frappe.",
-        "ar": "لأصوات الواجهة والكتابة.",
-        "bn": "UI / টাইপিং শব্দের জন্য।",
-        "pt": "Para sons de UI / escrita.",
-        "ru": "Для звуков UI / печати.",
-        "ur": "UI / ٹائپنگ آوازوں کے لیے۔"
-      }
-    },
-    {
-      "id": "mouse-click",
-      "label": {
-        "en": "Mouse click",
-        "zh-Hant": "滑鼠點擊",
-        "hi": "माउस क्लिक",
-        "es": "Clic de ratón",
-        "fr": "Clic de souris",
-        "ar": "نقرة فأرة",
-        "bn": "মাউস ক্লিক",
-        "pt": "Clique do rato",
-        "ru": "Клик мыши",
-        "ur": "ماؤس کلک"
-      },
-      "prompt": "mouse click, soft UI tap",
-      "seconds": 3,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For UI interactions.",
-        "zh-Hant": "適合 UI 互動。",
-        "hi": "UI इंटरैक्शन के लिए।",
-        "es": "Para interacciones de UI.",
-        "fr": "Pour interactions UI.",
-        "ar": "لتفاعلات الواجهة.",
-        "bn": "UI ইন্টারঅ্যাকশনের জন্য।",
-        "pt": "Para interações de UI.",
-        "ru": "Для взаимодействий UI.",
-        "ur": "UI تعاملات کے لیے۔"
-      }
-    },
-    {
-      "id": "phone-ring",
-      "label": {
-        "en": "Telephone ring",
-        "zh-Hant": "電話鈴聲",
-        "hi": "टेलीफ़ोन घंटी",
-        "es": "Timbre de teléfono",
-        "fr": "Sonnerie de téléphone",
-        "ar": "رنين هاتف",
-        "bn": "টেলিফোন রিং",
-        "pt": "Toque de telefone",
-        "ru": "Телефонный звонок",
-        "ur": "ٹیلیفون گھنٹی"
-      },
-      "prompt": "telephone ring, classic bell, short",
-      "seconds": 3,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For notifications, retro scenes.",
-        "zh-Hant": "適合通知、復古。",
-        "hi": "सूचनाओं, रेट्रो दृश्यों के लिए।",
-        "es": "Para notificaciones, escenas retro.",
-        "fr": "Pour notifications, scènes rétro.",
-        "ar": "للإشعارات والمشاهد الكلاسيكية.",
-        "bn": "নোটিফিকেশন, রেট্রো দৃশ্যের জন্য।",
-        "pt": "Para notificações, cenas retro.",
-        "ru": "Для уведомлений, ретро-сцен.",
-        "ur": "نوٹیفکیشنز، ریٹرو مناظر کے لیے۔"
-      }
-    },
-    {
-      "id": "car-engine",
-      "label": {
-        "en": "Car engine",
-        "zh-Hant": "汽車引擎",
-        "hi": "कार इंजन",
-        "es": "Motor de coche",
-        "fr": "Moteur de voiture",
-        "ar": "محرك سيارة",
-        "bn": "গাড়ির ইঞ্জিন",
-        "pt": "Motor de carro",
-        "ru": "Двигатель автомобиля",
-        "ur": "کار انجن"
-      },
-      "prompt": "car engine idle, low rumble, street ambience",
-      "seconds": 5,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For traffic, racing.",
-        "zh-Hant": "適合交通、賽車。",
-        "hi": "यातायात, रेसिंग के लिए।",
-        "es": "Para tráfico, carreras.",
-        "fr": "Pour circulation, courses.",
-        "ar": "للمرور والسباقات.",
-        "bn": "ট্রাফিক, রেসিংয়ের জন্য।",
-        "pt": "Para trânsito, corridas.",
-        "ru": "Для трафика, гонок.",
-        "ur": "ٹریفک، ریسنگ کے لیے۔"
-      }
-    },
-    {
-      "id": "crowd",
-      "label": {
-        "en": "Crowd ambience",
-        "zh-Hant": "人群環境",
-        "hi": "भीड़ का वातावरण",
-        "es": "Ambiente de multitud",
-        "fr": "Ambiance de foule",
-        "ar": "أجواء حشد",
-        "bn": "জনতার পরিবেশ",
-        "pt": "Ambiente de multidão",
-        "ru": "Атмосфера толпы",
-        "ur": "ہجوم کا ماحول"
-      },
-      "prompt": "crowd ambience, distant chatter, city",
-      "seconds": 8,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For city, social scenes.",
-        "zh-Hant": "適合城市、社交。",
-        "hi": "शहर, सामाजिक दृश्यों के लिए।",
-        "es": "Para ciudad, escenas sociales.",
-        "fr": "Pour ville, scènes sociales.",
-        "ar": "للمدن والمشاهد الاجتماعية.",
-        "bn": "শহর, সামাজিক দৃশ্যের জন্য।",
-        "pt": "Para cidade, cenas sociais.",
-        "ru": "Для городских, социальных сцен.",
-        "ur": "شہر، سماجی مناظر کے لیے۔"
-      }
-    },
-    {
-      "id": "campfire",
-      "label": {
-        "en": "Campfire",
-        "zh-Hant": "火堆燃燒",
-        "hi": "अलाव",
-        "es": "Fogata",
-        "fr": "Feu de camp",
-        "ar": "نار مخيم",
-        "bn": "ক্যাম্পফায়ার",
-        "pt": "Fogueira",
-        "ru": "Костёр",
-        "ur": "کیمپ فائر"
-      },
-      "prompt": "campfire crackle, warm fire, night ambience",
-      "seconds": 8,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For campfire, night scenes.",
-        "zh-Hant": "適合營火、夜間。",
-        "hi": "अलाव, रात के दृश्यों के लिए।",
-        "es": "Para fogata, escenas nocturnas.",
-        "fr": "Pour feu de camp, scènes nocturnes.",
-        "ar": "لنار المخيم ومشاهد الليل.",
-        "bn": "ক্যাম্পফায়ার, রাতের দৃশ্যের জন্য।",
-        "pt": "Para fogueira, cenas noturnas.",
-        "ru": "Для костра, ночных сцен.",
-        "ur": "کیمپ فائر، رات کے مناظر کے لیے۔"
-      }
-    },
-    {
-      "id": "water-pour",
-      "label": {
-        "en": "Water pouring",
-        "zh-Hant": "倒水聲",
-        "hi": "पानी डालना",
-        "es": "Verter agua",
-        "fr": "Verser de l'eau",
-        "ar": "صبّ الماء",
-        "bn": "পানি ঢালা",
-        "pt": "Verter água",
-        "ru": "Литьё воды",
-        "ur": "پانی انڈیلنا"
-      },
-      "prompt": "water pouring into glass, splashes",
-      "seconds": 3,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For everyday foley.",
-        "zh-Hant": "適合生活 foley。",
-        "hi": "रोज़मर्रा के फ़ोले के लिए।",
-        "es": "Para foley cotidiano.",
-        "fr": "Pour foley du quotidien.",
-        "ar": "لفولي الحياة اليومية.",
-        "bn": "দৈনন্দিন ফোলির জন্য।",
-        "pt": "Para foley do dia a dia.",
-        "ru": "Для повседневного фоули.",
-        "ur": "روزمرہ فولی کے لیے۔"
-      }
-    },
-    {
-      "id": "glass-shatter",
-      "label": {
-        "en": "Glass shatter",
-        "zh-Hant": "玻璃破碎",
-        "hi": "काँच टूटना",
-        "es": "Cristal roto",
-        "fr": "Bris de verre",
-        "ar": "تحطّم زجاج",
-        "bn": "কাঁচ ভাঙা",
-        "pt": "Vidro estilhaçado",
-        "ru": "Разбитое стекло",
-        "ur": "شیشہ ٹوٹنا"
-      },
-      "prompt": "glass shattering, sharp impact",
-      "seconds": 3,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For action, impacts.",
-        "zh-Hant": "適合動作、打擊。",
-        "hi": "एक्शन, प्रभावों के लिए।",
-        "es": "Para acción, impactos.",
-        "fr": "Pour action, impacts.",
-        "ar": "للأكشن والاصطدامات.",
-        "bn": "অ্যাকশন, আঘাতের জন্য।",
-        "pt": "Para ação, impactos.",
-        "ru": "Для экшена, ударов.",
-        "ur": "ایکشن، اثرات کے لیے۔"
-      }
-    },
-    {
-      "id": "explosion",
-      "label": {
-        "en": "Explosion",
-        "zh-Hant": "爆炸",
-        "hi": "विस्फोट",
-        "es": "Explosión",
-        "fr": "Explosion",
-        "ar": "انفجار",
-        "bn": "বিস্ফোরণ",
-        "pt": "Explosão",
-        "ru": "Взрыв",
-        "ur": "دھماکہ"
-      },
-      "prompt": "explosion, deep boom, debris",
-      "seconds": 4,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For action, effects.",
-        "zh-Hant": "適合動作、特效。",
-        "hi": "एक्शन, प्रभावों के लिए।",
-        "es": "Para acción, efectos.",
-        "fr": "Pour action, effets.",
-        "ar": "للأكشن والمؤثرات.",
-        "bn": "অ্যাকশন, ইফেক্টের জন্য।",
-        "pt": "Para ação, efeitos.",
-        "ru": "Для экшена, спецэффектов.",
-        "ur": "ایکشن، اثرات کے لیے۔"
-      }
-    },
-    {
-      "id": "laser",
-      "label": {
-        "en": "Sci-fi laser",
-        "zh-Hant": "科幻雷射",
-        "hi": "साइ-फ़ाई लेज़र",
-        "es": "Láser de ciencia ficción",
-        "fr": "Laser SF",
-        "ar": "ليزر خيال علمي",
-        "bn": "সায়েন্স-ফাই লেজার",
-        "pt": "Laser de ficção científica",
-        "ru": "Sci-fi лазер",
-        "ur": "سائنس فائی لیزر"
-      },
-      "prompt": "sci-fi laser shot, zap, electronic",
-      "seconds": 3,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For sci-fi, shooting.",
-        "zh-Hant": "適合科幻、射擊。",
-        "hi": "साइ-फ़ाई, शूटिंग के लिए।",
-        "es": "Para sci-fi, disparos.",
-        "fr": "Pour SF, tirs.",
-        "ar": "للخيال العلمي وإطلاق النار.",
-        "bn": "সায়েন্স-ফাই, শুটিংয়ের জন্য।",
-        "pt": "Para sci-fi, tiros.",
-        "ru": "Для sci-fi, стрельбы.",
-        "ur": "سائنس فائی، فائرنگ کے لیے۔"
-      }
-    },
-    {
-      "id": "ui-beep",
-      "label": {
-        "en": "UI beep",
-        "zh-Hant": "UI 提示音",
-        "hi": "UI बीप",
-        "es": "Pitido de UI",
-        "fr": "Bip UI",
-        "ar": "صفير واجهة",
-        "bn": "UI বীপ",
-        "pt": "Bip de UI",
-        "ru": "UI-бип",
-        "ur": "UI بیپ"
-      },
-      "prompt": "short UI beep, clean, modern",
-      "seconds": 3,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For interfaces, notifications.",
-        "zh-Hant": "適合介面、通知。",
-        "hi": "इंटरफ़ेस, सूचनाओं के लिए।",
-        "es": "Para interfaces, notificaciones.",
-        "fr": "Pour interfaces, notifications.",
-        "ar": "للواجهات والإشعارات.",
-        "bn": "ইন্টারফেস, নোটিফিকেশনের জন্য।",
-        "pt": "Para interfaces, notificações.",
-        "ru": "Для интерфейсов, уведомлений.",
-        "ur": "انٹرفیسز، نوٹیفکیشنز کے لیے۔"
-      }
-    },
-    {
-      "id": "dog-bark",
-      "label": {
-        "en": "Dog barking",
-        "zh-Hant": "狗吠",
-        "hi": "कुत्ते का भौंकना",
-        "es": "Ladrido de perro",
-        "fr": "Aboiements",
-        "ar": "نباح كلب",
-        "bn": "কুকুরের ঘেউ ঘেউ",
-        "pt": "Latido de cão",
-        "ru": "Лай собаки",
-        "ur": "کتے کا بھونکنا"
-      },
-      "prompt": "dog barking, outdoor",
-      "seconds": 4,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For animals, daily life.",
-        "zh-Hant": "適合動物、生活。",
-        "hi": "जानवरों, रोज़मर्रा के जीवन के लिए।",
-        "es": "Para animales, vida diaria.",
-        "fr": "Pour animaux, vie quotidienne.",
-        "ar": "للحيوانات والحياة اليومية.",
-        "bn": "প্রাণী, দৈনন্দিন জীবনের জন্য।",
-        "pt": "Para animais, vida quotidiana.",
-        "ru": "Для животных, повседневной жизни.",
-        "ur": "جانوروں، روزمرہ زندگی کے لیے۔"
-      }
-    },
-    {
-      "id": "bird",
-      "label": {
-        "en": "Birdsong",
-        "zh-Hant": "鳥鳴",
-        "hi": "पक्षियों का गीत",
-        "es": "Canto de pájaros",
-        "fr": "Chant d'oiseaux",
-        "ar": "زقزقة طيور",
-        "bn": "পাখির গান",
-        "pt": "Canto dos pássaros",
-        "ru": "Пение птиц",
-        "ur": "پرندوں کا نغمہ"
-      },
-      "prompt": "bird chirping, morning, light reverb",
-      "seconds": 6,
-      "steps": 8,
-      "cfg": 1.0,
-      "negative": "",
-      "hint": {
-        "en": "For nature, mornings.",
-        "zh-Hant": "適合自然、早晨。",
-        "hi": "प्रकृति, सुबह के लिए।",
-        "es": "Para naturaleza, mañanas.",
-        "fr": "Pour nature, matins.",
-        "ar": "للطبيعة والصباح.",
-        "bn": "প্রকৃতি, সকালের জন্য।",
-        "pt": "Para natureza, manhãs.",
-        "ru": "Для природы, утра.",
-        "ur": "فطرت، صبح کے لیے۔"
-      }
-    },
-    {
-      "id": "ocean",
+      "id": "sfx-ocean",
       "label": {
         "en": "Ocean waves",
         "zh-Hant": "海浪",
@@ -1104,14 +1749,13 @@
         "ru": "Океанские волны",
         "ur": "سمندر کی لہریں"
       },
-      "prompt": "ocean waves, surf, calm",
-      "seconds": 8,
+      "prompt": "ocean waves rolling onto a shore, gentle foam wash",
+      "seconds": 5,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
-        "en": "For seaside, relaxation.",
-        "zh-Hant": "適合海邊、放鬆。",
+        "en": "Loopable seaside ambience.",
+        "zh-Hant": "適合可循環的海邊氛圍。",
         "hi": "समुद्र तट, विश्राम के लिए।",
         "es": "Para costa, relax.",
         "fr": "Pour bord de mer, détente.",
@@ -1120,71 +1764,1121 @@
         "pt": "Para costa, relaxamento.",
         "ru": "Для побережья, отдыха.",
         "ur": "ساحل، آرام کے لیے۔"
-      }
+      },
+      "category": "ambience",
+      "mood": [
+        "calm",
+        "dreamy"
+      ],
+      "loop": true
     },
     {
-      "id": "forest",
+      "id": "sfx-door",
       "label": {
-        "en": "Forest ambience",
-        "zh-Hant": "森林環境",
-        "hi": "जंगल का वातावरण",
-        "es": "Ambiente de bosque",
-        "fr": "Ambiance de forêt",
-        "ar": "أجواء غابة",
-        "bn": "বনের পরিবেশ",
-        "pt": "Ambiente de floresta",
-        "ru": "Атмосфера леса",
-        "ur": "جنگل کا ماحول"
+        "en": "Door slam",
+        "zh-Hant": "關門聲",
+        "hi": "दरवाज़ा पटकना",
+        "es": "Portazo",
+        "fr": "Porte qui claque",
+        "ar": "إغلاق باب بعنف",
+        "bn": "দরজা ধড়াম করে বন্ধ",
+        "pt": "Porta a bater",
+        "ru": "Хлопок двери",
+        "ur": "دروازہ زور سے بند"
       },
-      "prompt": "forest ambience, birds, wind in trees",
-      "seconds": 8,
+      "prompt": "heavy door slam, wood creak, latch click",
+      "seconds": 5,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
-        "en": "For nature, outdoors.",
-        "zh-Hant": "適合自然、戶外。",
-        "hi": "प्रकृति, बाहर के लिए।",
-        "es": "Para naturaleza, exteriores.",
-        "fr": "Pour nature, extérieur.",
-        "ar": "للطبيعة والهواء الطلق.",
-        "bn": "প্রকৃতি, বাইরের জন্য।",
-        "pt": "Para natureza, exterior.",
-        "ru": "Для природы, улицы.",
-        "ur": "فطرت، باہر کے لیے۔"
-      }
+        "en": "Short indoor impact effects.",
+        "zh-Hant": "適合短室內碰撞音效。",
+        "hi": "छोटे इनडोर इम्पैक्ट प्रभाव।",
+        "es": "Efectos cortos de impacto en interiores.",
+        "fr": "Impacts intérieurs courts.",
+        "ar": "تأثيرات داخلية قصيرة قوية.",
+        "bn": "ছোট ঘরের ইমপ্যাক্ট ইফেক্ট।",
+        "pt": "Efeitos curtos de impacto interior.",
+        "ru": "Короткие комнатные удары.",
+        "ur": "مختصر اندرونی اثر اثرات۔"
+      },
+      "category": "impact",
+      "mood": [
+        "dramatic"
+      ],
+      "loop": false
     },
     {
-      "id": "city-traffic",
+      "id": "sfx-whoosh",
       "label": {
-        "en": "City traffic",
-        "zh-Hant": "城市交通",
-        "hi": "शहरी यातायात",
-        "es": "Tráfico urbano",
-        "fr": "Circulation urbaine",
-        "ar": "حركة مدينة",
-        "bn": "শহরের ট্রাফিক",
-        "pt": "Tráfego urbano",
-        "ru": "Городской трафик",
-        "ur": "شہری ٹریفک"
+        "en": "Whoosh sweep",
+        "zh-Hant": "呼嘯聲",
+        "hi": "Whoosh स्वीप",
+        "es": "Barrido whoosh",
+        "fr": "Whoosh balayant",
+        "ar": "مسح Whoosh",
+        "bn": "হুশ সুইপ",
+        "pt": "Varredura whoosh",
+        "ru": "Свист пролёта",
+        "ur": "ووش سویپ"
       },
-      "prompt": "city traffic, horns distant, urban",
-      "seconds": 8,
+      "prompt": "air whoosh sweep, fast pass-by, subtle cloth flutter",
+      "seconds": 5,
       "steps": 8,
       "cfg": 1.0,
-      "negative": "",
       "hint": {
-        "en": "For urban backgrounds.",
-        "zh-Hant": "適合都市、背景。",
-        "hi": "शहरी पृष्ठभूमि के लिए।",
-        "es": "Para fondos urbanos.",
-        "fr": "Pour arrière-plans urbains.",
-        "ar": "لخلفيات المدينة.",
-        "bn": "শহুরে ব্যাকগ্রাউন্ডের জন্য।",
-        "pt": "Para fundos urbanos.",
-        "ru": "Для городских фонов.",
-        "ur": "شہری پس منظر کے لیے۔"
-      }
+        "en": "Transitions and fly-bys.",
+        "zh-Hant": "適合轉場與飛掠音效。",
+        "hi": "संक्रमण और उड़ान-भर।",
+        "es": "Transiciones y vuelos rasantes.",
+        "fr": "Transitions et passages.",
+        "ar": "انتقالات ومرور سريع.",
+        "bn": "ট্রানজিশন ও পাশ দিয়ে যাওয়া শব্দের জন্য।",
+        "pt": "Transições e passagens rápidas.",
+        "ru": "Переходы и пролёты мимо.",
+        "ur": "منتقلیاں اور پروازیں۔"
+      },
+      "category": "transition",
+      "mood": [
+        "epic",
+        "dreamy"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-birds",
+      "label": {
+        "en": "Morning birds",
+        "zh-Hant": "清晨鳥鳴",
+        "hi": "पक्षियों का गीत",
+        "es": "Canto de pájaros",
+        "fr": "Chant d'oiseaux",
+        "ar": "زقزقة طيور",
+        "bn": "পাখির গান",
+        "pt": "Canto dos pássaros",
+        "ru": "Пение птиц",
+        "ur": "پرندوں کا نغمہ"
+      },
+      "prompt": "morning birdsong, sparrows chirping, soft breeze",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Nature ambience for scenes.",
+        "zh-Hant": "適合場景自然氛圍。",
+        "hi": "प्रकृति, सुबह के लिए।",
+        "es": "Para naturaleza, mañanas.",
+        "fr": "Pour nature, matins.",
+        "ar": "للطبيعة والصباح.",
+        "bn": "প্রকৃতি, সকালের জন্য।",
+        "pt": "Para natureza, manhãs.",
+        "ru": "Для природы, утра.",
+        "ur": "فطرت، صبح کے لیے۔"
+      },
+      "category": "nature",
+      "mood": [
+        "calm",
+        "happy"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-rain-window",
+      "label": {
+        "en": "Rain on window",
+        "zh-Hant": "窗上雨聲",
+        "hi": "खिड़की पर बारिश",
+        "es": "Lluvia en la ventana",
+        "fr": "Pluie sur la fenêtre",
+        "ar": "مطر على النافذة",
+        "bn": "জানালায় বৃষ্টি",
+        "pt": "Chuva na janela",
+        "ru": "Дождь по окну",
+        "ur": "کھڑکی پر بارش"
+      },
+      "prompt": "steady rain on a window, soft droplets, distant thunder, indoor ambience, loopable",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Loopable indoor rain ambience.",
+        "zh-Hant": "可循環的室內雨聲環境。",
+        "hi": "Loopable इनडोर बारिश परिवेश ध्वनि।",
+        "es": "Ambiente de lluvia en interiores, en loop.",
+        "fr": "Ambiance de pluie intérieure en boucle.",
+        "ar": "أجواء مطر داخلية قابلة للتكرار.",
+        "bn": "লুপযোগ্য ঘরের বৃষ্টির পরিবেশ।",
+        "pt": "Ambiente interior de chuva em loop.",
+        "ru": "Зацикливающийся комнатный фон дождя.",
+        "ur": "لوپ کے قابل اندرونی بارش ماحول۔"
+      },
+      "category": "ambience",
+      "mood": [
+        "calm",
+        "dreamy"
+      ],
+      "loop": true
+    },
+    {
+      "id": "sfx-city-night",
+      "label": {
+        "en": "City night ambience",
+        "zh-Hant": "城市夜晚環境",
+        "hi": "शहर की रात परिवेश ध्वनि",
+        "es": "Ambiente nocturno urbano",
+        "fr": "Ambiance de nuit en ville",
+        "ar": "أجواء ليل المدينة",
+        "bn": "শহরের রাতের পরিবেশ",
+        "pt": "Ambiente noturno urbano",
+        "ru": "Ночной город",
+        "ur": "شہر رات ماحول"
+      },
+      "prompt": "city street ambience at night, distant traffic, faint chatter, light wind, loopable",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Loopable distant traffic and chatter.",
+        "zh-Hant": "可循環的遠處車聲與人聲。",
+        "hi": "Loopable दूर का ट्रैफ़िक और बतकही।",
+        "es": "Tráfico y murmullos lejanos, en loop.",
+        "fr": "Circulation et brouhaha lointains en boucle.",
+        "ar": "حركة مرور وثرثرة بعيدة قابلة للتكرار.",
+        "bn": "লুপযোগ্য দূরের যানবাহন ও কথাবার্তা।",
+        "pt": "Tráfego e conversa distantes em loop.",
+        "ru": "Зацикливающийся далёкий трафик и голоса.",
+        "ur": "لوپ کے قابل دور ٹریفک اور بات چیت۔"
+      },
+      "category": "ambience",
+      "mood": [
+        "calm",
+        "dreamy"
+      ],
+      "loop": true
+    },
+    {
+      "id": "sfx-cafe-murmur",
+      "label": {
+        "en": "Café murmur",
+        "zh-Hant": "咖啡館人聲",
+        "hi": "कैफ़े मर्मर",
+        "es": "Murmullo de café",
+        "fr": "Murmure de café",
+        "ar": "همهمة مقهى",
+        "bn": "ক্যাফের গুঞ্জন",
+        "pt": "Murmúrio de café",
+        "ru": "Гул кафе",
+        "ur": "کیفے گنگناہٹ"
+      },
+      "prompt": "busy café ambience, soft conversation murmur, cups clinking, espresso machine, loopable",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Loopable café background.",
+        "zh-Hant": "可循環的咖啡館背景聲。",
+        "hi": "Loopable कैफ़े बैकग्राउंड।",
+        "es": "Fondo de café, en loop.",
+        "fr": "Arrière-plan de café en boucle.",
+        "ar": "خلفية مقهى قابلة للتكرار.",
+        "bn": "লুপযোগ্য ক্যাফে ব্যাকগ্রাউন্ড।",
+        "pt": "Fundo de café em loop.",
+        "ru": "Зацикливающийся фон кафе.",
+        "ur": "لوپ کے قابل کیفے پس منظر۔"
+      },
+      "category": "ambience",
+      "mood": [
+        "happy",
+        "calm"
+      ],
+      "loop": true
+    },
+    {
+      "id": "sfx-forest-wind",
+      "label": {
+        "en": "Forest wind",
+        "zh-Hant": "森林風聲",
+        "hi": "जंगल की हवा",
+        "es": "Viento en el bosque",
+        "fr": "Vent dans la forêt",
+        "ar": "رياح الغابة",
+        "bn": "বনের বাতাস",
+        "pt": "Vento na floresta",
+        "ru": "Лесной ветер",
+        "ur": "جنگل ہوا"
+      },
+      "prompt": "gentle forest wind through leaves, distant birds, calm outdoor ambience, loopable",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Loopable outdoor forest ambience.",
+        "zh-Hant": "可循環的戶外森林環境。",
+        "hi": "Loopable आउटडोर जंगल परिवेश ध्वनि।",
+        "es": "Ambiente exterior de bosque, en loop.",
+        "fr": "Ambiance extérieure de forêt en boucle.",
+        "ar": "أجواء غابة خارجية قابلة للتكرار.",
+        "bn": "লুপযোগ্য বাইরের বনের পরিবেশ।",
+        "pt": "Ambiente exterior de floresta em loop.",
+        "ru": "Зацикливающийся лесной фон на улице.",
+        "ur": "لوپ کے قابل بیرونی جنگل ماحول۔"
+      },
+      "category": "ambience",
+      "mood": [
+        "calm"
+      ],
+      "loop": true
+    },
+    {
+      "id": "sfx-underwater",
+      "label": {
+        "en": "Underwater ambience",
+        "zh-Hant": "水下環境",
+        "hi": "पानी के नीचे परिवेश ध्वनि",
+        "es": "Ambiente submarino",
+        "fr": "Ambiance sous-marine",
+        "ar": "أجواء تحت الماء",
+        "bn": "পানির নিচের পরিবেশ",
+        "pt": "Ambiente subaquático",
+        "ru": "Подводный фон",
+        "ur": "پانی کے نیچے ماحول"
+      },
+      "prompt": "underwater ambience, muffled low rumble, slow bubbles, dreamy, loopable",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Loopable muffled underwater bed.",
+        "zh-Hant": "可循環的悶悶水下底噪。",
+        "hi": "Loopable धीमी पानी के नीचे की ध्वनि।",
+        "es": "Fondo submarino amortiguado, en loop.",
+        "fr": "Nappe sous-marine étouffée en boucle.",
+        "ar": "خلفية تحت الماء مكتومة قابلة للتكرار.",
+        "bn": "লুপযোগ্য মাফল করা পানির নিচের ব্যাকগ্রাউন্ড।",
+        "pt": "Fundo subaquático abafado em loop.",
+        "ru": "Зацикливающаяся приглушённая подводная подложка.",
+        "ur": "لوپ کے قابل دبا ہوا پانی کے نیچے پس منظر۔"
+      },
+      "category": "ambience",
+      "mood": [
+        "dreamy",
+        "calm"
+      ],
+      "loop": true
+    },
+    {
+      "id": "sfx-riser",
+      "label": {
+        "en": "Cinematic riser",
+        "zh-Hant": "電影上升音",
+        "hi": "सिनेमैटिक राइज़र",
+        "es": "Subida cinematográfica",
+        "fr": "Montée cinématique",
+        "ar": "تصاعد سينمائي",
+        "bn": "সিনেমাটিক রাইজার",
+        "pt": "Crescendo cinematográfico",
+        "ru": "Кинематографичный нарастающий",
+        "ur": "سینمائی ابھار"
+      },
+      "prompt": "cinematic riser whoosh, rising pitch, airy texture, impact tail",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Tension builder before an impact.",
+        "zh-Hant": "撞擊前的張力堆疊。",
+        "hi": "इम्पैक्ट से पहले तनाव बढ़ाने वाला।",
+        "es": "Crea tensión antes de un impacto.",
+        "fr": "Créateur de tension avant un impact.",
+        "ar": "بناء توتر قبل تأثير قوي.",
+        "bn": "ইমপ্যাক্টের আগে টান তৈরি করে।",
+        "pt": "Criador de tensão antes de um impacto.",
+        "ru": "Набор напряжения перед ударом.",
+        "ur": "اثر سے پہلے کشیدگی بنانے والا۔"
+      },
+      "category": "transition",
+      "mood": [
+        "epic",
+        "dramatic"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-impact-boom",
+      "label": {
+        "en": "Impact boom",
+        "zh-Hant": "低頻撞擊",
+        "hi": "इम्पैक्ट बूम",
+        "es": "Impacto boom",
+        "fr": "Boom d'impact",
+        "ar": "ارتطام قوي",
+        "bn": "ইমপ্যাক্ট বুম",
+        "pt": "Impacto explosivo",
+        "ru": "Глубокий удар",
+        "ur": "اثر دھماکہ"
+      },
+      "prompt": "deep cinematic impact boom, sub bass drop, short tail",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Deep trailer impact.",
+        "zh-Hant": "預告片深沉重擊。",
+        "hi": "गहरा ट्रेलर इम्पैक्ट।",
+        "es": "Impacto profundo de tráiler.",
+        "fr": "Impact profond de bande-annonce.",
+        "ar": "تأثير إعلان تشويقي عميق.",
+        "bn": "গভীর ট্রেলার ইমপ্যাক্ট।",
+        "pt": "Impacto profundo de trailer.",
+        "ru": "Глубокий трейлерный удар.",
+        "ur": "گہرا ٹریلر اثر۔"
+      },
+      "category": "impact",
+      "mood": [
+        "epic",
+        "dramatic"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-glitch-transition",
+      "label": {
+        "en": "Glitch transition",
+        "zh-Hant": "故障轉場",
+        "hi": "Glitch संक्रमण",
+        "es": "Transición glitch",
+        "fr": "Transition glitch",
+        "ar": "انتقال Glitch",
+        "bn": "গ্লিচ ট্রানজিশন",
+        "pt": "Transição glitch",
+        "ru": "Глитч-переход",
+        "ur": "گلِچ منتقلی"
+      },
+      "prompt": "digital glitch transition, stutter, bitcrush, quick sweep",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Digital stutter sweep.",
+        "zh-Hant": "數位卡頓掃頻轉場。",
+        "hi": "डिजिटल अटकन स्वीप।",
+        "es": "Barrido digital entrecortado.",
+        "fr": "Balayage/bégaiement numérique.",
+        "ar": "مسح تمتمة رقمية.",
+        "bn": "ডিজিটাল স্টাটার সুইপ।",
+        "pt": "Varredura digital com gaguez.",
+        "ru": "Цифровой свист с запинками.",
+        "ur": "ڈیجیٹل ہکلاہٹ سویپ۔"
+      },
+      "category": "transition",
+      "mood": [
+        "futuristic",
+        "funny"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-footsteps-wood",
+      "label": {
+        "en": "Wood footsteps",
+        "zh-Hant": "木地板腳步",
+        "hi": "लकड़ी पर कदम",
+        "es": "Pasos en madera",
+        "fr": "Pas sur le bois",
+        "ar": "خطوات على الخشب",
+        "bn": "কাঠে পায়ের শব্দ",
+        "pt": "Passos em madeira",
+        "ru": "Шаги по дереву",
+        "ur": "لکڑی قدم"
+      },
+      "prompt": "footsteps on wooden floor, four slow steps, natural foley",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Natural foley footsteps.",
+        "zh-Hant": "自然擬音腳步聲。",
+        "hi": "स्वाभाविक foley कदम।",
+        "es": "Pasos foley naturales.",
+        "fr": "Foley naturel de pas.",
+        "ar": "خطوات foley طبيعية.",
+        "bn": "স্বাভাবিক ফোলি পায়ের শব্দ।",
+        "pt": "Passos foley naturais.",
+        "ru": "Естественные фоли-шаги.",
+        "ur": "قدرتی foley قدم۔"
+      },
+      "category": "foley",
+      "mood": [
+        "calm"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-typing",
+      "label": {
+        "en": "Typing",
+        "zh-Hant": "鍵盤打字",
+        "hi": "टाइपिंग",
+        "es": "Tecleo",
+        "fr": "Frappe au clavier",
+        "ar": "كتابة",
+        "bn": "টাইপিং",
+        "pt": "Digitação",
+        "ru": "Печать",
+        "ur": "ٹائپنگ"
+      },
+      "prompt": "mechanical keyboard typing, fast bursts, office foley",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Fast mechanical keyboard foley.",
+        "zh-Hant": "快速機械鍵盤擬音。",
+        "hi": "तेज़ मैकेनिकल कीबोर्ड foley।",
+        "es": "Foley de teclado mecánico rápido.",
+        "fr": "Foley de clavier mécanique rapide.",
+        "ar": "Foley لوحة مفاتيح ميكانيكية سريع.",
+        "bn": "দ্রুত মেকানিক্যাল কীবোর্ড ফোলি।",
+        "pt": "Foley de teclado mecânico rápido.",
+        "ru": "Быстрый механический клавиатурный фоли.",
+        "ur": "تیز مکینیکل کی بورڈ foley۔"
+      },
+      "category": "foley",
+      "mood": [
+        "bright"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-glass-break",
+      "label": {
+        "en": "Glass shatter",
+        "zh-Hant": "玻璃碎裂",
+        "hi": "काँच टूटना",
+        "es": "Cristal roto",
+        "fr": "Verre brisé",
+        "ar": "تحطم زجاج",
+        "bn": "কাচ ভাঙা",
+        "pt": "Vidro a estilhaçar",
+        "ru": "Разбитое стекло",
+        "ur": "شیشہ ٹوٹنا"
+      },
+      "prompt": "glass shatter impact, sharp shards, short decay",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Sharp break with short decay.",
+        "zh-Hant": "尖銳碎裂與短尾音。",
+        "hi": "छोटे क्षय के साथ तीखी टूट।",
+        "es": "Rotura aguda con caída corta.",
+        "fr": "Cassure nette avec déclin court.",
+        "ar": "كسر حاد مع تلاشٍ قصير.",
+        "bn": "ছোট ডিকে-সহ তীক্ষ্ণ ভাঙন।",
+        "pt": "Quebra aguda com decaimento curto.",
+        "ru": "Резкое разбитие с коротким затуханием.",
+        "ur": "مختصر زوال کے ساتھ تیز ٹوٹنا۔"
+      },
+      "category": "impact",
+      "mood": [
+        "dramatic",
+        "angry"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-door-knock",
+      "label": {
+        "en": "Door knock",
+        "zh-Hant": "敲門聲",
+        "hi": "दरवाज़ा खटखटाना",
+        "es": "Golpes en la puerta",
+        "fr": "Coup à la porte",
+        "ar": "طرق الباب",
+        "bn": "দরজায় নক",
+        "pt": "Toque na porta",
+        "ru": "Стук в дверь",
+        "ur": "دروازہ دستک"
+      },
+      "prompt": "three firm knocks on a wooden door, indoor room",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Three firm wooden knocks.",
+        "zh-Hant": "三下篤實木門敲擊。",
+        "hi": "तीन मज़बूत लकड़ी की खटखट।",
+        "es": "Tres golpes firmes en madera.",
+        "fr": "Trois coups fermes dans le bois.",
+        "ar": "ثلاث طرقات خشبية قوية.",
+        "bn": "তিনটি শক্ত কাঠের নক।",
+        "pt": "Três batidas firmes em madeira.",
+        "ru": "Три твёрдых стука по дереву.",
+        "ur": "تین مضبوط لکڑی دستکیں۔"
+      },
+      "category": "impact",
+      "mood": [
+        "dramatic"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-cartoon-boing",
+      "label": {
+        "en": "Cartoon boing",
+        "zh-Hant": "卡通彈簧",
+        "hi": "कार्टून boing",
+        "es": "Boing de caricatura",
+        "fr": "Boing de dessin animé",
+        "ar": "Boing كرتوني",
+        "bn": "কার্টুন বোয়িং",
+        "pt": "Boing de desenho animado",
+        "ru": "Мультяшный «боинг»",
+        "ur": "کارٹون بوئنگ"
+      },
+      "prompt": "cartoon spring boing, bouncy pitch wobble, playful",
+      "seconds": 3,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Playful spring boing.",
+        "zh-Hant": "俏皮彈簧音。",
+        "hi": "चंचल स्प्रिंग boing।",
+        "es": "Boing de muelle juguetón.",
+        "fr": "Boing de ressort ludique.",
+        "ar": "نابض مرح.",
+        "bn": "খেলুড়ে স্প্রিং বোয়িং।",
+        "pt": "Boing de mola divertido.",
+        "ru": "Игривый пружинный звук.",
+        "ur": "شوخ اسپرنگ بوئنگ۔"
+      },
+      "category": "cartoon",
+      "mood": [
+        "funny",
+        "playful"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-cartoon-pop",
+      "label": {
+        "en": "Cartoon pop",
+        "zh-Hant": "卡通泡泡",
+        "hi": "कार्टून pop",
+        "es": "Pop de caricatura",
+        "fr": "Pop de dessin animé",
+        "ar": "Pop كرتوني",
+        "bn": "কার্টুন পপ",
+        "pt": "Pop de desenho animado",
+        "ru": "Мультяшный хлопок",
+        "ur": "کارٹون پاپ"
+      },
+      "prompt": "cartoon cork pop, quick bubbly pop, bright",
+      "seconds": 3,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Quick bright cork pop.",
+        "zh-Hant": "短促明亮瓶塞聲。",
+        "hi": "त्वरित उज्ज्वल कॉर्क pop।",
+        "es": "Tapón rápido y brillante.",
+        "fr": "Pop de bouchon rapide et lumineux.",
+        "ar": "فرقعة سداد مشرقة سريعة.",
+        "bn": "দ্রুত উজ্জ্বল কর্ক পপ।",
+        "pt": "Estouro de rolha rápido e brilhante.",
+        "ru": "Быстрый яркий хлопок пробки.",
+        "ur": "تیز روشن کارک پاپ۔"
+      },
+      "category": "cartoon",
+      "mood": [
+        "funny",
+        "playful",
+        "bright"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-ui-click",
+      "label": {
+        "en": "UI click",
+        "zh-Hant": "介面點擊",
+        "hi": "UI क्लिक",
+        "es": "Clic UI",
+        "fr": "Clic UI",
+        "ar": "نقر UI",
+        "bn": "UI ক্লিক",
+        "pt": "Clique de UI",
+        "ru": "Клик в UI",
+        "ur": "UI کلک"
+      },
+      "prompt": "clean UI button click, short soft tick, digital",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Clean short button tick.",
+        "zh-Hant": "乾淨短促按鈕聲。",
+        "hi": "साफ़ छोटा बटन टिक।",
+        "es": "Tic corto y limpio de botón.",
+        "fr": "Petit tic de bouton net et court.",
+        "ar": "نقرة زر قصيرة نظيفة.",
+        "bn": "পরিষ্কার ছোট বোতামের টিক।",
+        "pt": "Clique curto e limpo de botão.",
+        "ru": "Чистый короткий щелчок кнопки.",
+        "ur": "صاف مختصر بٹن ٹک۔"
+      },
+      "category": "ui",
+      "mood": [
+        "bright",
+        "confident"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-ui-success",
+      "label": {
+        "en": "UI success",
+        "zh-Hant": "介面成功提示",
+        "hi": "UI सफलता",
+        "es": "Éxito UI",
+        "fr": "Succès UI",
+        "ar": "نجاح UI",
+        "bn": "UI সাফল্য",
+        "pt": "Sucesso de UI",
+        "ru": "Успех в UI",
+        "ur": "UI کامیابی"
+      },
+      "prompt": "bright UI success chime, two-note rising bell, clean",
+      "seconds": 3,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Two-note rising chime.",
+        "zh-Hant": "兩音上行提示鈴。",
+        "hi": "दो-स्वर उगती झंकार।",
+        "es": "Campanilla ascendente de dos notas.",
+        "fr": "Carillon montant en deux notes.",
+        "ar": "رنين صاعد من نغمتين.",
+        "bn": "দুই নোটের উঠতি চাইম।",
+        "pt": "Sino ascendente de duas notas.",
+        "ru": "Две ноты, перезвон вверх.",
+        "ur": "دو نوٹ ابھرتا چائم۔"
+      },
+      "category": "ui",
+      "mood": [
+        "happy",
+        "uplifting",
+        "bright"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-game-coin",
+      "label": {
+        "en": "Game coin",
+        "zh-Hant": "遊戲金幣",
+        "hi": "गेम coin",
+        "es": "Moneda de juego",
+        "fr": "Pièce de jeu",
+        "ar": "عملة لعبة",
+        "bn": "গেম কয়েন",
+        "pt": "Moeda de jogo",
+        "ru": "Игровая монета",
+        "ur": "گیم سکّہ"
+      },
+      "prompt": "retro game coin pickup, bright two-tone chime, 8-bit",
+      "seconds": 3,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Retro two-tone pickup.",
+        "zh-Hant": "復古兩音拾取音。",
+        "hi": "रेट्रो दो-स्वर पिकअप।",
+        "es": "Recogida retro de dos tonos.",
+        "fr": "Ramassage rétro à deux tons.",
+        "ar": "التقاط ريترو بنغمتين.",
+        "bn": "রেট্রো দুই-টোন পিকআপ।",
+        "pt": "Coleta retro de dois tons.",
+        "ru": "Ретро-подбор двух тонов.",
+        "ur": "ریٹرو دو لہجے اٹھانا۔"
+      },
+      "category": "ui",
+      "mood": [
+        "happy",
+        "playful"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-sci-fi-laser",
+      "label": {
+        "en": "Sci-fi laser",
+        "zh-Hant": "科幻雷射",
+        "hi": "Sci-fi लेज़र",
+        "es": "Láser sci-fi",
+        "fr": "Laser science-fiction",
+        "ar": "ليزر خيال علمي",
+        "bn": "সাই-ফাই লেজার",
+        "pt": "Laser de ficção científica",
+        "ru": "Лазер в sci-fi",
+        "ur": "سائنس فائی لیزر"
+      },
+      "prompt": "sci-fi laser blast, quick descending zap, clean",
+      "seconds": 3,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Quick descending zap.",
+        "zh-Hant": "快速下降能量聲。",
+        "hi": "त्वरित नीचे उतरता zap।",
+        "es": "Zap rápido descendente.",
+        "fr": "Zap descendant rapide.",
+        "ar": "زاب هابط سريع.",
+        "bn": "দ্রুত নেমে যাওয়া জ্যাপ।",
+        "pt": "Zap descendente rápido.",
+        "ru": "Быстрый нисходящий «зап».",
+        "ur": "تیز نزولی زیپ۔"
+      },
+      "category": "scifi",
+      "mood": [
+        "futuristic",
+        "epic"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-spaceship-hum",
+      "label": {
+        "en": "Spaceship hum",
+        "zh-Hant": "太空船引擎",
+        "hi": "अंतरिक्ष यान गुनगुनाहट",
+        "es": "Zumbido de nave espacial",
+        "fr": "Bourdonnement de vaisseau spatial",
+        "ar": "طنين مركبة فضائية",
+        "bn": "মহাকাশযানের গুঞ্জন",
+        "pt": "Zumbido de nave espacial",
+        "ru": "Гул звездолёта",
+        "ur": "خلائی جہاز گونج"
+      },
+      "prompt": "spaceship engine hum, low steady pulse, subtle vibration, loopable",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Loopable low engine pulse.",
+        "zh-Hant": "可循環低頻引擎脈動。",
+        "hi": "Loopable निम्न इंजन पल्स।",
+        "es": "Pulso grave de motor, en loop.",
+        "fr": "Pulsation grave de moteur en boucle.",
+        "ar": "نبض محرك منخفض قابل للتكرار.",
+        "bn": "লুপযোগ্য নিচু ইঞ্জিনের পালস।",
+        "pt": "Pulso de motor grave em loop.",
+        "ru": "Зацикливающийся низкий пульс двигателя.",
+        "ur": "لوپ کے قابل کم انجن نبض۔"
+      },
+      "category": "scifi",
+      "mood": [
+        "futuristic",
+        "calm"
+      ],
+      "loop": true
+    },
+    {
+      "id": "sfx-alarm-clock",
+      "label": {
+        "en": "Alarm clock",
+        "zh-Hant": "鬧鐘",
+        "hi": "अलार्म घड़ी",
+        "es": "Despertador",
+        "fr": "Réveil",
+        "ar": "منبّه",
+        "bn": "অ্যালার্ম ঘড়ি",
+        "pt": "Despertador",
+        "ru": "Будильник",
+        "ur": "الارم گھڑی"
+      },
+      "prompt": "digital alarm clock beeping, urgent repeated beeps, indoor",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Urgent repeated digital beeps.",
+        "zh-Hant": "急促重複數位嗶聲。",
+        "hi": "तत्काल दोहराए जाने वाले डिजिटल बीप।",
+        "es": "Pitidos digitales repetidos y urgentes.",
+        "fr": "Bips numériques répétés et urgents.",
+        "ar": "صفارات رقمية متكررة ملحّة.",
+        "bn": "জরুরি পুনরাবৃত্ত ডিজিটাল বিপ।",
+        "pt": "Bipes digitais repetidos urgentes.",
+        "ru": "Срочные повторяющиеся цифровые сигналы.",
+        "ur": "بار بار فوری ڈیجیٹل بیپس۔"
+      },
+      "category": "alarm",
+      "mood": [
+        "tense",
+        "dramatic"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-heartbeat",
+      "label": {
+        "en": "Heartbeat",
+        "zh-Hant": "心跳",
+        "hi": "दिल की धड़कन",
+        "es": "Latido",
+        "fr": "Battements de cœur",
+        "ar": "نبض قلب",
+        "bn": "হৃদস্পন্দন",
+        "pt": "Batimento cardíaco",
+        "ru": "Сердцебиение",
+        "ur": "دل کی دھڑکن"
+      },
+      "prompt": "slow heartbeat thumping, low muffled pulse, tense",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Loopable slow muffled heartbeat.",
+        "zh-Hant": "可循環緩慢悶沉心跳。",
+        "hi": "Loopable धीमी धीमी दिल की धड़कन।",
+        "es": "Latido lento y amortiguado, en loop.",
+        "fr": "Battements lents et étouffés en boucle.",
+        "ar": "نبض قلب بطيء مكتوم قابل للتكرار.",
+        "bn": "লুপযোগ্য ধীর মাফল হৃদস্পন্দন।",
+        "pt": "Batimento lento e abafado em loop.",
+        "ru": "Зацикливающееся медленное приглушённое сердцебиение.",
+        "ur": "لوپ کے قابل آہستہ دبا دل دھڑکن۔"
+      },
+      "category": "alarm",
+      "mood": [
+        "tense",
+        "dark"
+      ],
+      "loop": true
+    },
+    {
+      "id": "sfx-horror-creak",
+      "label": {
+        "en": "Horror door creak",
+        "zh-Hant": "恐怖門吱呀",
+        "hi": "हॉरर दरवाज़ा चरमराहट",
+        "es": "Chirrido de puerta de terror",
+        "fr": "Grincement de porte d'horreur",
+        "ar": "صرير باب رعب",
+        "bn": "হরর দরজার ক্যাঁচক্যাঁচ শব্দ",
+        "pt": "Ranger de porta de terror",
+        "ru": "Хоррор-скрип двери",
+        "ur": "ہارر دروازہ چیں چیں"
+      },
+      "prompt": "old wooden door slow creak, eerie, quiet room",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Slow eerie wooden creak.",
+        "zh-Hant": "緩慢詭異木門聲。",
+        "hi": "धीमी भयानक लकड़ी की चरमराहट।",
+        "es": "Crujido lento y siniestro de madera.",
+        "fr": "Grincement lent et inquiétant du bois.",
+        "ar": "صرير خشبي غريب بطيء.",
+        "bn": "ধীর ভূতুড়ে কাঠের ক্যাঁচক্যাঁচ শব্দ।",
+        "pt": "Ranger lento e sinistro em madeira.",
+        "ru": "Медленный жуткий скрип дерева.",
+        "ur": "آہستہ پراسرار لکڑی چیں چیں۔"
+      },
+      "category": "impact",
+      "mood": [
+        "dark",
+        "tense",
+        "mysterious"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-applause",
+      "label": {
+        "en": "Applause",
+        "zh-Hant": "掌聲",
+        "hi": "तालियाँ",
+        "es": "Aplausos",
+        "fr": "Applaudissements",
+        "ar": "تصفيق",
+        "bn": "করতালি",
+        "pt": "Aplausos",
+        "ru": "Аплодисменты",
+        "ur": "تالیاں"
+      },
+      "prompt": "small audience applause, natural clapping, medium length",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Small natural audience applause.",
+        "zh-Hant": "小型自然觀眾掌聲。",
+        "hi": "छोटी स्वाभाविक दर्शक तालियाँ।",
+        "es": "Aplauso natural de público reducido.",
+        "fr": "Applaudissements naturels d'un petit public.",
+        "ar": "تصفيق جمهور طبيعي صغير.",
+        "bn": "ছোট স্বাভাবিক দর্শকদের করতালি।",
+        "pt": "Aplauso natural de pequena plateia.",
+        "ru": "Небольшие естественные аплодисменты зала.",
+        "ur": "چھوٹی قدرتی سامعین تالیاں۔"
+      },
+      "category": "foley",
+      "mood": [
+        "happy",
+        "uplifting"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-stadium-cheer",
+      "label": {
+        "en": "Stadium cheer",
+        "zh-Hant": "球場歡呼",
+        "hi": "स्टेडियम जयकार",
+        "es": "Animación de estadio",
+        "fr": "Clameur de stade",
+        "ar": "هتاف ملعب",
+        "bn": "স্টেডিয়ামে চিয়ার",
+        "pt": "Aclamação de estádio",
+        "ru": "Рёв стадиона",
+        "ur": "اسٹیڈیم چیئر"
+      },
+      "prompt": "stadium crowd cheer, distant roar, sports ambience, loopable",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Loopable distant crowd roar.",
+        "zh-Hant": "可循環遠處人群歡呼。",
+        "hi": "Loopable दूर की भीड़ की गर्जना।",
+        "es": "Rugido de multitud lejano, en loop.",
+        "fr": "Brouhaha de foule lointain en boucle.",
+        "ar": "هدير جمهور بعيد قابل للتكرار.",
+        "bn": "লুপযোগ্য দূরের জনতার গর্জন।",
+        "pt": "Rugido distante de multidão em loop.",
+        "ru": "Зацикливающийся далёкий рёв толпы.",
+        "ur": "لوپ کے قابل دور ہجوم شور۔"
+      },
+      "category": "ambience",
+      "mood": [
+        "epic",
+        "happy"
+      ],
+      "loop": true
+    },
+    {
+      "id": "sfx-car-passby",
+      "label": {
+        "en": "Car pass-by",
+        "zh-Hant": "汽車經過",
+        "hi": "कार गुज़रना",
+        "es": "Coche al pasar",
+        "fr": "Passage de voiture",
+        "ar": "مرور سيارة",
+        "bn": "গাড়ির পাশ দিয়ে যাওয়া",
+        "pt": "Carro a passar",
+        "ru": "Проезд машины",
+        "ur": "گاڑی گزرنا"
+      },
+      "prompt": "car pass-by on wet road, engine rev, doppler swoosh",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Wet-road doppler pass.",
+        "zh-Hant": "濕路面都卜勒經過聲。",
+        "hi": "गीली सड़क डॉपलर गुजर।",
+        "es": "Paso doppler en carretera mojada.",
+        "fr": "Passage effet Doppler sur route mouillée.",
+        "ar": "مرور دوبلر على طريق مبلل.",
+        "bn": "ভেজা রাস্তায় ডপলার পাস।",
+        "pt": "Passagem Doppler em estrada molhada.",
+        "ru": "Доплеровский проезд по мокрой дороге.",
+        "ur": "گیلی سڑک ڈوپلر گزر۔"
+      },
+      "category": "transport",
+      "mood": [
+        "epic",
+        "dramatic"
+      ],
+      "loop": false
+    },
+    {
+      "id": "sfx-train-rumble",
+      "label": {
+        "en": "Train rumble",
+        "zh-Hant": "火車車廂",
+        "hi": "रेल गड़गड़ाहट",
+        "es": "Traqueteo de tren",
+        "fr": "Grondement de train",
+        "ar": "هدير قطار",
+        "bn": "ট্রেনের গড়গড় শব্দ",
+        "pt": "Rumor de comboio",
+        "ru": "Гул поезда",
+        "ur": "ٹرین گڑگڑاہٹ"
+      },
+      "prompt": "train interior rumble, steady tracks, rhythmic clatter, loopable",
+      "seconds": 10,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Loopable interior track clatter.",
+        "zh-Hant": "可循環車廂軌道震動。",
+        "hi": "Loopable अंदर ट्रैक खड़खड़ाहट।",
+        "es": "Ruido interior de vías, en loop.",
+        "fr": "Cliquetis intérieur des voies en boucle.",
+        "ar": "قعقعة مسار داخلية قابلة للتكرار.",
+        "bn": "লুপযোগ্য ভেতরের ট্র্যাকের খটখট শব্দ।",
+        "pt": "Estrondo interior de carris em loop.",
+        "ru": "Зацикливающийся стук колёс в салоне.",
+        "ur": "لوپ کے قابل اندرونی پٹری کھڑکھڑاہٹ۔"
+      },
+      "category": "transport",
+      "mood": [
+        "calm",
+        "dramatic"
+      ],
+      "loop": true
+    },
+    {
+      "id": "sfx-abstract-swell",
+      "label": {
+        "en": "Abstract swell",
+        "zh-Hant": "抽象音浪",
+        "hi": "अमूर्त सूजन",
+        "es": "Hinchado abstracto",
+        "fr": "Gonflement abstrait",
+        "ar": "تضخم تجريدي",
+        "bn": "বিমূর্ত সোয়েল",
+        "pt": "Ondulação abstrata",
+        "ru": "Абстрактный всплеск",
+        "ur": "تجریدی ابھار"
+      },
+      "prompt": "abstract reversed swell, shimmering texture, surreal, short",
+      "seconds": 5,
+      "steps": 8,
+      "cfg": 1.0,
+      "hint": {
+        "en": "Reversed shimmering swell.",
+        "zh-Hant": "反向閃爍音浪。",
+        "hi": "उलटी झिलमिलाती सूजन।",
+        "es": "Hinchado brillante en reversa.",
+        "fr": "Gonflement scintillant inversé.",
+        "ar": "تضخم لامع معكوس.",
+        "bn": "বিপরীত করা ঝিলমিল সোয়েল।",
+        "pt": "Ondulação cintilante invertida.",
+        "ru": "Реверсный мерцающий нарастающий звук.",
+        "ur": "الٹی چمکتی ابھار۔"
+      },
+      "category": "scifi",
+      "mood": [
+        "dreamy",
+        "mysterious"
+      ],
+      "loop": false
     }
   ]
 }

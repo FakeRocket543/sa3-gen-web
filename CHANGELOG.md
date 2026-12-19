@@ -7,6 +7,16 @@ from the commit history (`git log`).
 
 ## [Unreleased]
 
+### Changed
+- **Template library aligned with the sa3gen-mlx app (2026-12-19)** —
+  `templates.json` now carries the Swift app's consolidated catalog:
+  `39` music + `33` sfx (up from 17 + 20; the Swift 71 entries plus the
+  sfx `custom` starter the sfx tab's dropdown needs). Ported entries keep
+  their 10 UI languages and carry the shared facet metadata (`category`,
+  `mood`, `genre`, `bpm`, `loop`, `vocals`); legacy sfx ids were
+  superseded by the `sfx-*` scheme (e.g. `ocean` → `sfx-ocean`,
+  `bird` → `sfx-birds`).
+
 ### Added
 - **10-language UI (2026-12-14)** — eight new locales (`hi`, `es`, `fr`,
   `ar`, `bn`, `pt`, `ru`, `ur`) join `en` + `zh-Hant` (top languages by
