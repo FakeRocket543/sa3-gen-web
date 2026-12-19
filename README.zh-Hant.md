@@ -13,6 +13,7 @@
 - **貼近真實用途的模板** — 企業形象片、Podcast 片頭、紀錄片訪談、腳步聲、雨聲……每個模板都帶有建議參數，以及一行說明它適合什麼。
 - **10 種語言介面** — English、繁體中文、हिन्दी、Español、Français、العربية、বাংলা、Português、Русский、اردو（以總使用人口計的前十名語言），可在「設定」即時切換（就我們所知，目前唯一有繁中介面的 SA3 UI）。全新安裝預設為繁體中文。
 - **歷程與音檔庫** — 每次生成都連同完整參數一起留存，可重播、可接續生成、可批次打包下載 zip、可批次刪除。
+- **給 Agent 的 MCP 介面** — 以 stdio JSON-RPC 提供同一套模板與生成引擎，並帶持久化的工作佇列，供 agent harness 掛載（見 [docs/MCP.md](docs/MCP.md)）。
 - **本機執行、隱私自保** — 直接跑在自己安裝的 Stable Audio 3 上：Apple Silicon 用 MLX（Metal GPU），Windows／Linux 用 TFLite（CPU），Windows 的 NVIDIA 顯卡可改走 PyTorch CUDA。沒有雲端、沒有 API key。
 
 搭配文件：研究／教學頁 [`index.html`](index.html)（繁體中文）深入說明整體管線、參數、prompt 工程與實測數據，用瀏覽器直接開啟即可。
@@ -162,6 +163,7 @@ npm test
 ```
 ├── install.sh / install.ps1 / run.sh / run.bat   # 跨平台安裝與啟動
 ├── ui/sa3_template_ui.py   # 應用本體（Gradio）
+├── ui/sa3_mcp.py + ui/sa3_core.py                # 給 agent 的 stdio MCP server＋共用核心（不依賴 Gradio）
 ├── ui/i18n.py + ui/locales/                      # 10 種語言：en, zh-Hant, hi, es, fr, ar, bn, pt, ru, ur
 ├── templates.json          # 10 種語言模板庫（音樂 + 音效；prompt 維持英文）
 ├── index.html              # 繁中深度教學頁

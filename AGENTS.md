@@ -124,3 +124,37 @@ output/history.jsonl             # one record per generation (template/params/se
 settings.json                    # theme/mode/language/sa3_repo — gitignored, per-machine
 SA3_DATA_DIR                     # env var relocating all of the above (tests, portable installs)
 ```
+
+## 8. MCP server (`sa3-mcp`)
+
+`ui/sa3_mcp.py` is a standalone stdio MCP server for agent harnesses. It does
+NOT import Gradio (system `python3` is enough) and shares everything with the
+UI through `ui/sa3_core.py`. Protocol: newline-delimited JSON-RPC 2.0 on
+stdin/stdout; stdout is protocol-only, logs go to stderr.
+
+Mount (omp / Claude Code style, stdio):
+
+```json
+{"mcpServers": {"sa3": {"type": "stdio", "command": "python3",
+  "args": ["/abs/path/to/sa3-medium/ui/sa3_mcp.py"], "enabled": true, "timeout": 60000}}}
+```
+
+Tools (aligned with the macOS app's `sa3-mcp` where this repo can back them):
+`sa3_templates_list`, `sa3_generate_submit`, `sa3_batch_submit`,
+`sa3_job_status`, `sa3_queue_status`, `sa3_job_cancel`, `sa3_job_retry`,
+`sa3_library_list`, `sa3_library_import`, `sa3_library_save`, `sa3_export`.
+Not ported: `sa3_weights_status`, `sa3_download_weights` (weights belong to
+the external runtime) and `sa3_cloud_status` (no cloud backend). Full
+reference: `docs/MCP.md`.
+
+Configuration: `--out-dir`/`SA3_MCP_OUT_DIR` (default `output/mcp`),
+`--queue-dir`/`SA3_QUEUE_DIR` (persisted `generation-queue.json`),
+`SA3_LIBRARY_DIR` (default `output/library`), `SA3_TEMPLATES_JSON`,
+`SA3_REPO`/`SA3_PYTHON`, and the test seam
+`--fake-generate`/`SA3_MCP_FAKE_GENERATE=1` (silent WAVs, no runtime).
+
+Verify:
+
+```bash
+npm run test:mcp    # python3 -m unittest discover -s tests/mcp -v
+```

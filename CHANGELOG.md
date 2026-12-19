@@ -18,6 +18,13 @@ from the commit history (`git log`).
   `bird` → `sfx-birds`).
 
 ### Added
+- **MCP server `sa3-mcp` (2026-12-19)** — `ui/sa3_mcp.py` exposes the
+  template catalog, background generation (serial FIFO queue persisted to
+  `generation-queue.json`), job status/cancel/retry, the audio library and
+  export over stdio JSON-RPC, aligned with the sa3gen-mlx server where this
+  repo can back it (weights and cloud tools are not ported). The non-Gradio
+  core moved to `ui/sa3_core.py` so the UI and the server share it; tests:
+  `npm run test:mcp`; reference: `docs/MCP.md`.
 - **10-language UI (2026-12-14)** — eight new locales (`hi`, `es`, `fr`,
   `ar`, `bn`, `pt`, `ru`, `ur`) join `en` + `zh-Hant` (top languages by
   total speakers): 102 UI keys per locale with

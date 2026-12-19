@@ -13,6 +13,7 @@ Most other Stable Audio 3 UIs are parameter-first: they assume you already under
 - **Templates for real use cases** — corporate video, podcast intro, documentary interview, footsteps, rain ambience… each carries recommended parameters and a one-line hint explaining what it's for.
 - **10-language UI** — English, 繁體中文, हिन्दी, Español, Français, العربية, বাংলা, Português, Русский, اردو (top languages by total speakers), switchable live in Settings (the only zh-Hant SA3 UI we know of). A fresh install starts in 繁體中文.
 - **History & Library** — every generation is archived with its full parameter set, replayable, continuable, batch-downloadable as zip, batch-deletable.
+- **Agent-ready MCP server** — the same template catalog and generation engine over stdio JSON-RPC for agent harnesses, plus a persisted job queue (see [docs/MCP.md](docs/MCP.md)).
 - **Local & private** — runs against your own Stable Audio 3 install on Apple Silicon (MLX, Metal GPU) or Windows/Linux (TFLite CPU, or PyTorch CUDA on NVIDIA). No cloud, no API keys.
 
 Companions: the research/tutorial page [`index.html`](index.html) (zh-Hant) explains the underlying pipeline, parameters, prompt engineering and benchmark data in depth — open it in any browser.
@@ -162,6 +163,7 @@ The sample WAVs in `assets/audio/` were generated locally with Stable Audio 3 an
 ```
 ├── install.sh / install.ps1 / run.sh / run.bat   # cross-platform bootstrap
 ├── ui/sa3_template_ui.py   # the app (Gradio)
+├── ui/sa3_mcp.py + ui/sa3_core.py                # stdio MCP server for agents + shared non-Gradio core
 ├── ui/i18n.py + ui/locales/                      # 10 languages: en, zh-Hant, hi, es, fr, ar, bn, pt, ru, ur
 ├── templates.json          # 10-language template library (music + sfx; prompts stay English)
 ├── index.html              # zh-Hant deep-dive tutorial page

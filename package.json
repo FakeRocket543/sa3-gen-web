@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "playwright test",
+    "test:mcp": "python3 -m unittest discover -s tests/mcp -v",
     "test:headed": "playwright test --headed",
     "update-snapshots": "playwright test --update-snapshots"
   },
